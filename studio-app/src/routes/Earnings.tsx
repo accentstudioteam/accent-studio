@@ -3,6 +3,8 @@ import { STATUS_WORD, TIER_WORD, ap, cancelPayout, money, monthName, myEarnings,
 import { when } from "@/lib/verify";
 import { Notice, Page, TopBar } from "@/components/ankara-ui";
 import { ProvisionalBlock } from "@/components/provisional";
+import { myReceipt, type Receipt } from "@/lib/receipt";
+import { openReceipt } from "@/lib/receiptDoc";
 
 interface Props {
   onBack: () => void;
@@ -28,6 +30,8 @@ export function Earnings({ onBack, embedded }: Props) {
   const [rail, setRail] = useState<string>("");
   const [busy, setBusy] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
+  const [receipt, setReceipt] = useState<Receipt | null>(null);
+  const [receiptLoading, setReceiptLoading] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -69,6 +73,72 @@ export function Earnings({ onBack, embedded }: Props) {
     }
     setBusy(false);
   };
+
+  const viewReceipt = async (pid: string) => {
+    setReceiptLoading(true);
+    setErr(null);
+    try {
+      setReceipt(await myReceipt(pid));
+    } catch (x) {
+      setErr(x instanceof Error ? x.message.replace(/^.*?: /, "") : "Couldn't load receipt.");
+    }
+    setReceiptLoading(false);
+  };
+
+  if (receipt) {
+    const rAlias = receipt.alias ?? receipt.speaker_id;
+    const rHrs = (Number(receipt.total_seconds) / 3600).toFixed(2);
+    const rRail = receipt.rail === "ng_bank" ? "Nigerian bank transfer" : receipt.rail.replace(/_/g, " ");
+    const fmtMins = (s: number) => { const m = Math.round(Number(s) / 60); return m < 1 ? "<1 min" : `${m} min`; };
+    const detail = (
+      <>
+        <div className="blk blk-gold pat-rings-6 bal">
+          <span className="sticker sticker-gold">Receipt</span>
+          <div className="lab">Paid</div>
+          <div className="money"><span className="naira">{money(receipt.amount_usd)}</span></div>
+          <p style={{ fontSize: 13, lineHeight: 1.4, marginTop: 8, fontWeight: 500 }}>
+            {rRail}{receipt.reference ? ` · ${receipt.reference}` : ""} · {when(receipt.paid_at)}
+          </p>
+          <div className="chips" style={{ marginTop: 8 }}>
+            <span className="chip chip-ink">{receipt.rally_count} rallies</span>
+            <span className="chip chip-cream">{rHrs} hours</span>
+          </div>
+        </div>
+
+        <div className="sec-h"><h3>Rallies covered</h3><span className="lab muted">{receipt.rally_count}</span></div>
+        <ul className="card lines">
+          {receipt.lines.map((l, i) => (
+            <li key={l.session_id}>
+              <span className="d">{i + 1}</span>
+              <span className="t">
+                {l.title}
+                <small className="mono muted" style={{ display: "block", fontWeight: 400 }}>{fmtMins(l.verified_seconds)} · {money(l.amount_usd)}</small>
+              </span>
+              <span className="amt">{money(l.amount_usd)}</span>
+              <span className="chip chip-mint">paid</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="card pad" style={{ marginTop: 14 }}>
+          <div className="eyebrow">About your recordings</div>
+          <p className="note-p" style={{ marginTop: 8 }}>
+            This payment confirms that the recordings listed above have been licensed. Under clause 6 of the Contributor Agreement you signed, these recordings may be included in deliveries to buyers. If you later withdraw your consent, no new deliveries will include your recordings, but deliveries already made remain covered by that clause. You may withdraw at any time from Settings or by emailing privacy@accentstudio.io.
+          </p>
+        </div>
+
+        <button className="btn btn-mint btn-block" type="button" style={{ marginTop: 14 }} onClick={() => openReceipt(receipt)}>Save as PDF</button>
+        <p className="note-p" style={{ marginTop: 8, textAlign: "center" }}>Opens a printable page. Use your browser&rsquo;s print dialog to save it.</p>
+      </>
+    );
+    if (embedded) return detail;
+    return (
+      <Page>
+        <TopBar onBack={() => setReceipt(null)} backLabel="Back to earnings" eyebrow={`Receipt · ${when(receipt.paid_at)}`} title={`${money(receipt.amount_usd)} paid.`} />
+        {detail}
+      </Page>
+    );
+  }
 
   const railOf = (k: string) => e?.rails.find((r) => r.key === k);
   const min = railOf(rail)?.min ?? null;
@@ -130,11 +200,11 @@ export function Earnings({ onBack, embedded }: Props) {
               <div className="sec-h"><h3>Past payouts</h3></div>
               <ul className="card lines">
                 {past.map((p) => (
-                  <li key={p.id}>
+                  <li key={p.id} style={p.status === "paid" ? { cursor: "pointer" } : undefined} onClick={p.status === "paid" ? () => void viewReceipt(p.id) : undefined}>
                     <span className="d">{when(p.paid_at ?? p.requested_at)}</span>
-                    <span className="t">{railOf(p.rail)?.name ?? p.rail}{p.reference ? ` · ${p.reference}` : ""}</span>
+                    <span className="t">{railOf(p.rail)?.name ?? p.rail}{p.reference ? ` · ${p.reference}` : ""}{p.status === "paid" ? <small className="muted" style={{ display: "block", fontWeight: 400 }}>Tap to view receipt</small> : ""}</span>
                     <span className="amt">{money(p.amount_usd)}</span>
-                    <span className={`chip ${p.status === "paid" ? "chip-mint" : "chip-cream"}`}>{p.status}</span>
+                    <span className={`chip ${p.status === "paid" ? "chip-mint" : "chip-cream"}`}>{receiptLoading ? "…" : p.status === "paid" ? "receipt" : p.status}</span>
                   </li>
                 ))}
               </ul>
