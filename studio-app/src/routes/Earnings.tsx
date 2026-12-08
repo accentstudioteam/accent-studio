@@ -198,16 +198,18 @@ export function Earnings({ onBack, embedded }: Props) {
           {past.length > 0 && (
             <>
               <div className="sec-h"><h3>Past payouts</h3></div>
-              <ul className="card lines">
-                {past.map((p) => (
-                  <li key={p.id} style={p.status === "paid" ? { cursor: "pointer" } : undefined} onClick={p.status === "paid" ? () => void viewReceipt(p.id) : undefined}>
-                    <span className="d">{when(p.paid_at ?? p.requested_at)}</span>
-                    <span className="t">{railOf(p.rail)?.name ?? p.rail}{p.reference ? ` · ${p.reference}` : ""}{p.status === "paid" ? <small className="muted" style={{ display: "block", fontWeight: 400 }}>Tap to view receipt</small> : ""}</span>
-                    <span className="amt">{money(p.amount_usd)}</span>
-                    <span className={`chip ${p.status === "paid" ? "chip-mint" : "chip-cream"}`}>{receiptLoading ? "…" : p.status === "paid" ? "receipt" : p.status}</span>
-                  </li>
-                ))}
-              </ul>
+              {past.map((p) => (
+                <div key={p.id} className="card pad" style={{ marginBottom: 10 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                    <span style={{ fontWeight: 600 }}>{money(p.amount_usd)}</span>
+                    <span className={`chip ${p.status === "paid" ? "chip-mint" : "chip-cream"}`}>{p.status}</span>
+                  </div>
+                  <p className="note-p" style={{ margin: "4px 0 0" }}>{railOf(p.rail)?.name ?? p.rail}{p.reference ? ` · ${p.reference}` : ""} · {when(p.paid_at ?? p.requested_at)}</p>
+                  {p.status === "paid" && (
+                    <button className="btn btn-mint btn-block" type="button" style={{ marginTop: 10 }} disabled={receiptLoading} onClick={() => void viewReceipt(p.id)}>{receiptLoading ? "Loading…" : "View receipt & download PDF"}</button>
+                  )}
+                </div>
+              ))}
             </>
           )}
 
