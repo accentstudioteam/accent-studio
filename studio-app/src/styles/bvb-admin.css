@@ -42,18 +42,34 @@
 
 /* Buttons: sizes and colour variants on the midnight theme.
    Fills are pinned to brand hexes: --mint/--gold/--coral mean different
-   things in the studio-ank scope this page renders inside. */
-.bvb-btn-sm { font-size: 13px; padding: 9px 16px; }
-.bvb-btn-xs { font-size: 12px; padding: 7px 12px; }
-.bvb-btn-mint { background: #45e0a0; color: #0d0b08; border-color: #45e0a0; }
-.bvb-btn-gold { background: #e0a24e; color: #0d0b08; border-color: #e0a24e; }
-.bvb-btn-coral { background: #e08a5c; color: #0d0b08; border-color: #e08a5c; }
-.bvb-btn-ink { background: var(--ink); color: var(--bg0, #0d0b08); }
-.bvb-btn-ghost { background: transparent; color: var(--mut); border-color: var(--line); }
-.bvb-btn-ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--ink); }
+   things in the studio-ank scope this page renders inside. Every rule
+   is doubled with an .ankara scope because the .ankara button reset
+   (border 0, background none, padding 0) outranks single-class rules. */
+.ankara .bvb-btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  padding: 14px 24px;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--card2);
+}
+.ankara .bvb-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.bvb-btn-sm, .ankara .bvb-btn-sm { font-size: 13px; padding: 9px 16px; }
+.bvb-btn-xs, .ankara .bvb-btn-xs { font-size: 12px; padding: 7px 12px; }
+.bvb-btn-mint, .ankara .bvb-btn-mint { background: #45e0a0; color: #0d0b08; border-color: #45e0a0; }
+.bvb-btn-gold, .ankara .bvb-btn-gold { background: #e0a24e; color: #0d0b08; border-color: #e0a24e; }
+.bvb-btn-coral, .ankara .bvb-btn-coral { background: #e08a5c; color: #0d0b08; border-color: #e08a5c; }
+.bvb-btn-ink, .ankara .bvb-btn-ink { background: var(--ink); color: var(--bg0, #0d0b08); }
+.bvb-btn-ghost, .ankara .bvb-btn-ghost { background: transparent; color: var(--mut); border-color: var(--line); }
+.bvb-btn-ghost:hover:not(:disabled), .ankara .bvb-btn-ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--ink); }
 
 /* Chips */
-.bvb-chip {
+.bvb-chip, .ankara .bvb-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -67,14 +83,14 @@
   background: var(--card);
   color: var(--ink2);
 }
-button.bvb-chip { cursor: pointer; }
-button.bvb-chip:hover { border-color: var(--ink); color: var(--ink); }
-.bvb-chip.on { background: #45e0a0; border-color: #45e0a0; color: #0d0b08; }
-.bvb-chip-xs { font-size: 10px; padding: 3px 8px; border-width: 1px; }
-.bvb-chip-mint { border-color: #45e0a0; color: #45e0a0; background: transparent; }
-.bvb-chip-gold { border-color: #e0a24e; color: #e0a24e; background: transparent; }
-.bvb-chip-coral { border-color: #e08a5c; color: #e08a5c; background: transparent; }
-.bvb-chip-cream { border-color: var(--line); color: var(--mut); background: transparent; }
+button.bvb-chip, .ankara button.bvb-chip { cursor: pointer; }
+button.bvb-chip:hover, .ankara button.bvb-chip:hover { border-color: var(--ink); color: var(--ink); }
+.bvb-chip.on, .ankara .bvb-chip.on { background: #45e0a0; border-color: #45e0a0; color: #0d0b08; }
+.bvb-chip-xs, .ankara .bvb-chip-xs { font-size: 10px; padding: 3px 8px; border-width: 1px; }
+.bvb-chip-mint, .ankara .bvb-chip-mint { border-color: #45e0a0; color: #45e0a0; background: transparent; }
+.bvb-chip-gold, .ankara .bvb-chip-gold { border-color: #e0a24e; color: #e0a24e; background: transparent; }
+.bvb-chip-coral, .ankara .bvb-chip-coral { border-color: #e08a5c; color: #e08a5c; background: transparent; }
+.bvb-chip-cream, .ankara .bvb-chip-cream { border-color: var(--line); color: var(--mut); background: transparent; }
 
 .bvb-admin-err {
   background: var(--card);
@@ -109,7 +125,7 @@ button.bvb-chip:hover { border-color: var(--ink); color: var(--ink); }
   border-color: var(--acc);
 }
 
-.bvb-admin-row-head {
+.bvb-admin-row-head, .ankara .bvb-admin-row-head {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -123,7 +139,7 @@ button.bvb-chip:hover { border-color: var(--ink); color: var(--ink); }
   cursor: pointer;
   text-align: left;
 }
-.bvb-admin-row-head:hover {
+.bvb-admin-row-head:hover, .ankara .bvb-admin-row-head:hover {
   background: var(--card2);
 }
 
