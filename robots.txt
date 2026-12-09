@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /studio
 Disallow: /bvb/study
+Disallow: /bvb/volunteer
 Disallow: /bvb/admin
 Sitemap: https://accentstudio.io/sitemap.xml

@@ -98,11 +98,30 @@ function fileExtFromMime(mime: string): string {
   return "webm";
 }
 
-export function BVBStudy() {
+const VOLUNTEER_CODE_KEY = "bvb_volunteer_code";
+
+function getVolunteerCode(): string {
+  try {
+    const existing = localStorage.getItem(VOLUNTEER_CODE_KEY);
+    if (existing) return existing;
+  } catch {
+    // storage unavailable: fall through to a per-session code
+  }
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const code = "vol_" + Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+  try {
+    localStorage.setItem(VOLUNTEER_CODE_KEY, code);
+  } catch {
+    // per-session only; resume across reloads will not work but recording still does
+  }
+  return code;
+}
+
+export function BVBStudy({ volunteer = false }: { volunteer?: boolean }) {
   const params = new URLSearchParams(window.location.search);
-  const prolificPid = params.get("PROLIFIC_PID") ?? "";
-  const studyId = params.get("STUDY_ID") ?? "";
-  const sessionId = params.get("SESSION_ID") ?? "";
+  const [prolificPid] = useState(() => (volunteer ? getVolunteerCode() : params.get("PROLIFIC_PID") ?? ""));
+  const studyId = volunteer ? "volunteer" : params.get("STUDY_ID") ?? "";
+  const sessionId = volunteer ? "" : params.get("SESSION_ID") ?? "";
 
   const [screen, setScreen] = useState<Screen>(prolificPid ? "welcome" : "missing_pid");
   const [participant, setParticipant] = useState<BVBParticipant | null>(null);
@@ -178,7 +197,9 @@ export function BVBStudy() {
     setLoading(true);
     setError(null);
     try {
-      const { participant: p, resumed } = await findOrCreateParticipant(prolificPid, studyId, sessionId);
+      const { participant: p, resumed } = await findOrCreateParticipant(
+        prolificPid, studyId, sessionId, volunteer ? "volunteer" : "prolific",
+      );
       setParticipant(p);
       if (resumed && p.status === "completed") {
         goToScreen("already_completed");
@@ -199,7 +220,7 @@ export function BVBStudy() {
       setError("Could not connect. Check your internet and try again.");
     }
     setLoading(false);
-  }, [prolificPid, studyId, sessionId, goToScreen]);
+  }, [prolificPid, studyId, sessionId, volunteer, goToScreen]);
 
   const handleConsent = useCallback(async () => {
     if (!participant) return;
@@ -291,12 +312,12 @@ export function BVBStudy() {
       await updateParticipant(prolificPid, participant.id, {
         status: "completed",
         completed_at: new Date().toISOString(),
-        completion_code_issued: COMPLETION_CODE,
+        completion_code_issued: volunteer ? null : COMPLETION_CODE,
       });
     } catch {
       // non-fatal
     }
-  }, [participant, prolificPid]);
+  }, [participant, prolificPid, volunteer]);
 
   useEffect(() => {
     if (screen === "complete") void handleComplete();
@@ -324,13 +345,13 @@ export function BVBStudy() {
         {error && <div className="bvb-error" role="alert">{error}</div>}
 
         {screen === "missing_pid" && <MissingPID />}
-        {screen === "welcome" && <Welcome onStart={handleStart} loading={loading} />}
-        {screen === "already_completed" && <AlreadyCompleted />}
+        {screen === "welcome" && <Welcome onStart={handleStart} loading={loading} volunteer={volunteer} />}
+        {screen === "already_completed" && <AlreadyCompleted volunteer={volunteer} />}
         {screen === "consent" && (
           <Consent
             c1={c1} c2={c2} c3={c3} c4={c4} c5={c5}
             setC1={setC1} setC2={setC2} setC3={setC3} setC4={setC4} setC5={setC5}
-            onSubmit={handleConsent} loading={loading}
+            onSubmit={handleConsent} loading={loading} volunteer={volunteer}
           />
         )}
         {screen === "background" && (
@@ -377,7 +398,7 @@ export function BVBStudy() {
             onComplete={handleFreeSpeechComplete}
           />
         )}
-        {screen === "complete" && <Complete />}
+        {screen === "complete" && <Complete volunteer={volunteer} volunteerCode={prolificPid} />}
       </main>
 
       <footer className="bvb-footer">
@@ -406,7 +427,16 @@ function MissingPID() {
   );
 }
 
-function AlreadyCompleted() {
+function AlreadyCompleted({ volunteer }: { volunteer: boolean }) {
+  if (volunteer) {
+    return (
+      <div className="bvb-card">
+        <h1>Already completed</h1>
+        <p>This browser has already completed a recording session. Each person can only record once, and thank you again for helping.</p>
+        <p>If you think this is a mistake, or a different person wants to record on this device, email us at <a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a>.</p>
+      </div>
+    );
+  }
   return (
     <div className="bvb-card">
       <h1>Already completed</h1>
@@ -421,15 +451,23 @@ function AlreadyCompleted() {
   );
 }
 
-function Welcome({ onStart, loading }: { onStart: () => void; loading: boolean }) {
+function Welcome({ onStart, loading, volunteer }: { onStart: () => void; loading: boolean; volunteer: boolean }) {
   return (
     <div className="bvb-card">
-      <h1>British Voices Bank recording study</h1>
-      <p>Thank you for taking part. This study is part of research by Accent AI Studio Ltd into how well speech recognition works across British accents and community languages.</p>
+      <h1>{volunteer ? "Help our case study" : "British Voices Bank recording study"}</h1>
+      {volunteer ? (
+        <p>Thank you for lending your voice. This recording session is part of research by Accent AI Studio Ltd into how well speech recognition works across British accents and community languages.</p>
+      ) : (
+        <p>Thank you for taking part. This study is part of research by Accent AI Studio Ltd into how well speech recognition works across British accents and community languages.</p>
+      )}
       <div className="bvb-info-box">
         <p><strong>What you will do:</strong> read 19 short medical sentences aloud, then speak freely for about a minute.</p>
         <p><strong>Time:</strong> about 12 minutes.</p>
-        <p><strong>Payment:</strong> through Prolific, as described in the study listing.</p>
+        {volunteer ? (
+          <p><strong>Payment:</strong> none. This is a voluntary contribution, and you can stop at any point.</p>
+        ) : (
+          <p><strong>Payment:</strong> through Prolific, as described in the study listing.</p>
+        )}
         <p><strong>What you need:</strong> a phone or computer with a working microphone, and a quiet place.</p>
       </div>
       <p>Your recordings will be used to test whether speech recognition systems make more errors on some accents than others. This matters because these systems are being used in NHS settings where mistakes can affect patient safety.</p>
@@ -443,14 +481,17 @@ function Welcome({ onStart, loading }: { onStart: () => void; loading: boolean }
 function Consent({
   c1, c2, c3, c4, c5,
   setC1, setC2, setC3, setC4, setC5,
-  onSubmit, loading,
+  onSubmit, loading, volunteer,
 }: {
   c1: boolean; c2: boolean; c3: boolean; c4: boolean; c5: boolean;
   setC1: (v: boolean) => void; setC2: (v: boolean) => void; setC3: (v: boolean) => void;
   setC4: (v: boolean) => void; setC5: (v: boolean) => void;
-  onSubmit: () => void; loading: boolean;
+  onSubmit: () => void; loading: boolean; volunteer: boolean;
 }) {
   const required = c1 && c2 && c3;
+  const declineTail = volunteer
+    ? "I understand I can decline this and still take part."
+    : "I understand I can decline this and still take part and still be paid.";
   return (
     <div className="bvb-card">
       <h1>Participant information and consent</h1>
@@ -477,7 +518,7 @@ function Consent({
         <div className="bvb-consent-label">Optional</div>
         <label className="bvb-check">
           <input type="checkbox" checked={c4} onChange={(e) => setC4(e.target.checked)} />
-          <span>I consent to my recordings being included in a dataset that may be licensed commercially to organisations building speech technology. I understand I can decline this and still take part and still be paid.</span>
+          <span>I consent to my recordings being included in a dataset that may be licensed commercially to organisations building speech technology. {declineTail}</span>
         </label>
       </div>
 
@@ -488,15 +529,23 @@ function Consent({
           <span>
             I consent to my recordings being deposited into the British Voices Bank, an openly licensed public archive.{" "}
             <strong>I understand that once a recording is published openly it cannot be withdrawn, because anyone who has downloaded it keeps their copy permanently.</strong>{" "}
-            I understand nothing is deposited for at least twelve months, that I will be told before it happens, and that I can change my mind at any point before deposit. I understand I can decline this and still take part and still be paid.
+            I understand nothing is deposited for at least twelve months, that I will be told before it happens, and that I can change my mind at any point before deposit. {declineTail}
           </span>
         </label>
       </div>
 
       <div className="bvb-info-box" style={{ marginTop: 20 }}>
-        <p><strong>What we collect:</strong> your Prolific ID, voice recordings, accent and language information, and device details. We do not collect your name, email or payment details.</p>
+        {volunteer ? (
+          <p><strong>What we collect:</strong> a random participant code (shown to you at the end), voice recordings, accent and language information, and device details. We do not collect your name, email or payment details.</p>
+        ) : (
+          <p><strong>What we collect:</strong> your Prolific ID, voice recordings, accent and language information, and device details. We do not collect your name, email or payment details.</p>
+        )}
         <p><strong>How long we keep it:</strong> recordings are retained for the duration of the research programme. If you withdraw, recordings not yet deposited into the Bank are deleted.</p>
-        <p><strong>Withdrawal:</strong> you may withdraw at any time by contacting us at <a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a> with your Prolific ID. Withdrawing does not affect your payment.</p>
+        {volunteer ? (
+          <p><strong>Withdrawal:</strong> you may withdraw at any time by contacting us at <a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a> with your participant code.</p>
+        ) : (
+          <p><strong>Withdrawal:</strong> you may withdraw at any time by contacting us at <a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a> with your Prolific ID. Withdrawing does not affect your payment.</p>
+        )}
         <p><strong>Data controller:</strong> Accent AI Studio Ltd (Company 17536012).</p>
       </div>
 
@@ -922,8 +971,8 @@ function UploadStatus() {
   );
 }
 
-function Complete() {
-  const code = COMPLETION_CODE;
+function Complete({ volunteer, volunteerCode }: { volunteer: boolean; volunteerCode: string }) {
+  const code = volunteer ? "" : COMPLETION_CODE;
   const [bgUploads, setBgUploads] = useState({ pending: 0, failed: 0, uploaded: 0 });
 
   useEffect(() => {
@@ -957,7 +1006,7 @@ function Complete() {
       )}
       {bgUploads.failed > 0 && (
         <div className="bvb-info-box">
-          <p>{bgUploads.failed} recording{bgUploads.failed > 1 ? "s" : ""} could not be uploaded. This does not affect your payment.</p>
+          <p>{bgUploads.failed} recording{bgUploads.failed > 1 ? "s" : ""} could not be uploaded.{volunteer ? "" : " This does not affect your payment."}</p>
         </div>
       )}
 
@@ -970,7 +1019,15 @@ function Complete() {
           </a>
         </>
       )}
-      {!code && <p>Your submission has been recorded. You may now close this page.</p>}
+      {volunteer && (
+        <>
+          <p>If you ever want to ask about your recordings or withdraw them, quote this participant code in an email to <a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a>:</p>
+          <div className="bvb-completion-code">{volunteerCode}</div>
+          <p>Know someone else with a strong accent? Send them this link: <strong>accentstudio.io/bvb/volunteer</strong></p>
+          <p>You may now close this page.</p>
+        </>
+      )}
+      {!volunteer && !code && <p>Your submission has been recorded. You may now close this page.</p>}
     </div>
   );
 }

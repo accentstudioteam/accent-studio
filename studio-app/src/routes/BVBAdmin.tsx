@@ -24,6 +24,7 @@ interface Participant {
   age_band: string | null;
   gender: string | null;
   status: string;
+  source: string;
   recordings_uploaded: number;
   consent_corpus_optional: boolean;
   consent_bvb_deposit: boolean;
@@ -77,6 +78,7 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
   const [qcDraft, setQcDraft] = useState<Record<string, { status: QCStatus; note: string }>>({});
   const [saving, setSaving] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | string>("all");
+  const [sourceFilter, setSourceFilter] = useState<"all" | "prolific" | "volunteer">("all");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -124,9 +126,17 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
   }, [cohorts]);
 
   const visibleParticipants = useMemo(() => {
-    if (filter === "all") return participants;
-    return participants.filter((p) => p.study_id === filter);
-  }, [participants, filter]);
+    return participants.filter(
+      (p) =>
+        (filter === "all" || p.study_id === filter) &&
+        (sourceFilter === "all" || (p.source ?? "prolific") === sourceFilter),
+    );
+  }, [participants, filter, sourceFilter]);
+
+  const sourceCounts = useMemo(() => {
+    const prolific = participants.filter((p) => (p.source ?? "prolific") === "prolific").length;
+    return { prolific, volunteer: participants.length - prolific };
+  }, [participants]);
 
   const recordingsFor = useCallback(
     (pid: string) => recordings.filter((r) => r.participant_id === pid),
@@ -161,9 +171,9 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
   };
 
   const exportCsv = () => {
-    const header = "prolific_pid,study_id,cohort,accent_group,self_described_accent,region_current,region_raised,first_language,age_band,gender,status,recordings_uploaded,consent_corpus,consent_bvb,headset,environment,started,completed";
+    const header = "participant_code,source,study_id,cohort,accent_group,self_described_accent,region_current,region_raised,first_language,age_band,gender,status,recordings_uploaded,consent_corpus,consent_bvb,headset,environment,started,completed";
     const lines = participants.map((p) =>
-      [p.prolific_pid, p.study_id ?? "", cohortMap[p.study_id ?? ""] ?? "", p.accent_group ?? "", p.self_described_accent ?? "", p.region_current ?? "", p.region_raised ?? "", p.first_language ?? "", p.age_band ?? "", p.gender ?? "", p.status, p.recordings_uploaded, p.consent_corpus_optional, p.consent_bvb_deposit, p.headset_used ?? "", p.recording_environment ?? "", p.started_at, p.completed_at ?? ""]
+      [p.prolific_pid, p.source ?? "prolific", p.study_id ?? "", cohortMap[p.study_id ?? ""] ?? "", p.accent_group ?? "", p.self_described_accent ?? "", p.region_current ?? "", p.region_raised ?? "", p.first_language ?? "", p.age_band ?? "", p.gender ?? "", p.status, p.recordings_uploaded, p.consent_corpus_optional, p.consent_bvb_deposit, p.headset_used ?? "", p.recording_environment ?? "", p.started_at, p.completed_at ?? ""]
         .map((v) => `"${String(v).replace(/"/g, '""')}"`)
         .join(","),
     );
@@ -221,6 +231,34 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
           </div>
         </div>
 
+        {/* Source filter chips: paid Prolific study vs case study volunteers */}
+        <div className="bvb-admin-bar" role="group" aria-label="Source filter">
+          <button
+            type="button"
+            aria-pressed={sourceFilter === "all"}
+            className={`bvb-chip${sourceFilter === "all" ? " on" : ""}`}
+            onClick={() => setSourceFilter("all")}
+          >
+            All sources {participants.length}
+          </button>
+          <button
+            type="button"
+            aria-pressed={sourceFilter === "prolific"}
+            className={`bvb-chip${sourceFilter === "prolific" ? " on" : ""}`}
+            onClick={() => setSourceFilter("prolific")}
+          >
+            Prolific {sourceCounts.prolific}
+          </button>
+          <button
+            type="button"
+            aria-pressed={sourceFilter === "volunteer"}
+            className={`bvb-chip${sourceFilter === "volunteer" ? " on" : ""}`}
+            onClick={() => setSourceFilter("volunteer")}
+          >
+            Volunteers {sourceCounts.volunteer}
+          </button>
+        </div>
+
         {/* Cohort filter chips */}
         {cohorts.length > 0 && (
           <div className="bvb-admin-bar" role="group" aria-label="Cohort filter">
@@ -265,7 +303,10 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
           {visibleParticipants.map((p) => {
             const recs = recordingsFor(p.id);
             const isOpen = openPid === p.id;
-            const cohortLabel = cohortMap[p.study_id ?? ""] ?? p.study_id ?? "No cohort";
+            const isVolunteer = (p.source ?? "prolific") === "volunteer";
+            const cohortLabel = isVolunteer
+              ? "Case study"
+              : cohortMap[p.study_id ?? ""] ?? p.study_id ?? "No cohort";
 
             return (
               <div key={p.id} className={`bvb-admin-row${isOpen ? " open" : ""}`}>
@@ -274,6 +315,7 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
                   <span className={`bvb-chip${p.status === "completed" ? " bvb-chip-mint" : p.status === "started" ? " bvb-chip-gold" : " bvb-chip-cream"}`}>
                     {p.status}
                   </span>
+                  {isVolunteer && <span className="bvb-chip bvb-chip-xs bvb-chip-lilac">volunteer</span>}
                   <span className="bvb-admin-meta">{cohortLabel}</span>
                   <span className="bvb-admin-meta">{p.accent_group ?? "--"}</span>
                   <span className="bvb-admin-meta">{recs.length} rec{recs.length !== 1 ? "s" : ""}</span>

@@ -94,6 +94,7 @@ button.bvb-chip:hover, .ankara button.bvb-chip:hover { border-color: var(--fg, v
 .bvb-chip-gold, .ankara .bvb-chip-gold { border-color: #e0a24e; color: #e0a24e; background: transparent; }
 .bvb-chip-coral, .ankara .bvb-chip-coral { border-color: #e08a5c; color: #e08a5c; background: transparent; }
 .bvb-chip-cream, .ankara .bvb-chip-cream { border-color: var(--line); color: var(--mut); background: transparent; }
+.bvb-chip-lilac, .ankara .bvb-chip-lilac { border-color: #8b6ee8; color: #8b6ee8; background: transparent; }
 
 .bvb-admin-err {
   background: var(--card);

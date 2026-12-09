@@ -40,6 +40,7 @@ export async function findOrCreateParticipant(
   prolificPid: string,
   studyId: string | null,
   sessionId: string | null,
+  source: "prolific" | "volunteer" = "prolific",
 ): Promise<{ participant: BVBParticipant; resumed: boolean }> {
   const existing = await fetch(
     `${BASE}/bvb_participants?prolific_pid=eq.${encodeURIComponent(prolificPid)}&select=id,prolific_pid,study_id,session_id,status`,
@@ -77,6 +78,7 @@ export async function findOrCreateParticipant(
       prolific_pid: prolificPid,
       study_id: studyId,
       session_id: sessionId,
+      source,
       user_agent: navigator.userAgent,
       device_type: /iPhone|iPad|iPod/i.test(navigator.userAgent) ? "ios" : /Android/i.test(navigator.userAgent) ? "android" : "desktop",
       browser: detectBrowser(),

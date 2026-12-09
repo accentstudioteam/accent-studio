@@ -96,6 +96,10 @@
       "destination": "/studio"
     },
     {
+      "source": "/bvb/volunteer",
+      "destination": "/studio"
+    },
+    {
       "source": "/bvb/admin",
       "destination": "/studio"
     }

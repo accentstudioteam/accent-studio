@@ -20,6 +20,12 @@ export function App() {
     return <BVBStudy />;
   }
 
+  // Volunteer flavour of the same flow at /bvb/volunteer: friends and case
+  // study helpers, no Prolific, a generated participant code instead.
+  if (typeof window !== "undefined" && /\/bvb\/volunteer\/?$/.test(window.location.pathname)) {
+    return <BVBStudy volunteer />;
+  }
+
   // Public player application (the waitlist) at /apply. Vercel rewrites that
   // path to this shell; no sign-in involved.
   if (typeof window !== "undefined" && /\/apply\/?$/.test(window.location.pathname)) {
