@@ -144,14 +144,14 @@ export async function uploadBVBRecording(
     xhr.timeout = 120_000;
     xhr.setRequestHeader("apikey", SUPABASE_KEY);
     xhr.setRequestHeader("Authorization", `Bearer ${SUPABASE_KEY}`);
-    xhr.setRequestHeader("Content-Type", contentType);
+    xhr.setRequestHeader("Content-Type", contentType.split(";")[0]);
     xhr.setRequestHeader("x-upsert", "true");
     xhr.upload.onprogress = (ev) => {
       if (ev.lengthComputable) onProgress(Math.min(99, Math.round((ev.loaded / ev.total) * 100)));
     };
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300) resolve({ bytes: blob.size });
-      else reject(new Error(`Upload failed: ${xhr.status}`));
+      else reject(new Error(`Upload failed: ${xhr.status} ${xhr.responseText?.slice(0, 200)}`));
     };
     xhr.onerror = () => reject(new Error("Upload failed: network error"));
     xhr.ontimeout = () => reject(new Error("Upload timed out"));

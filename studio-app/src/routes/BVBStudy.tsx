@@ -657,12 +657,6 @@ function MicCheck({
 
       {micPermission !== "denied" && (
         <>
-          <div className="bvb-meter">
-            {recorder.levels.map((l, i) => (
-              <div key={i} className="bvb-meter-bar" style={{ height: `${Math.max(4, l * 100)}%` }} />
-            ))}
-          </div>
-
           {recorder.status === "idle" && (
             <button className="bvb-btn bvb-btn-record" onClick={recorder.start}>
               Record a test
@@ -672,10 +666,13 @@ function MicCheck({
           {recorder.status === "requesting" && <p className="bvb-hint">Waiting for microphone permission...</p>}
 
           {recorder.status === "recording" && (
-            <div className="bvb-recording-controls">
-              <span className="bvb-timer">{formatClock(recorder.seconds)}</span>
-              <button className="bvb-btn bvb-btn-stop" onClick={recorder.stop}>Stop</button>
-            </div>
+            <>
+              <Meter levels={recorder.levels} />
+              <div className="bvb-recording-controls">
+                <span className="bvb-timer">{formatClock(recorder.seconds)}</span>
+                <button className="bvb-btn bvb-btn-stop" onClick={recorder.stop}>Stop</button>
+              </div>
+            </>
           )}
 
           {recorder.status === "done" && recorder.url && (
@@ -716,10 +713,13 @@ function Practice({ onDone }: { onDone: () => void }) {
         <button className="bvb-btn bvb-btn-record" onClick={recorder.start}>Record</button>
       )}
       {recorder.status === "recording" && (
-        <div className="bvb-recording-controls">
-          <span className="bvb-timer">{formatClock(recorder.seconds)}</span>
-          <button className="bvb-btn bvb-btn-stop" onClick={recorder.stop}>Stop</button>
-        </div>
+        <>
+          <Meter levels={recorder.levels} />
+          <div className="bvb-recording-controls">
+            <span className="bvb-timer">{formatClock(recorder.seconds)}</span>
+            <button className="bvb-btn bvb-btn-stop" onClick={recorder.stop}>Stop</button>
+          </div>
+        </>
       )}
       {recorder.status === "done" && recorder.url && (
         <>
@@ -732,12 +732,6 @@ function Practice({ onDone }: { onDone: () => void }) {
           </div>
         </>
       )}
-
-      <div className="bvb-meter">
-        {recorder.levels.map((l, i) => (
-          <div key={i} className="bvb-meter-bar" style={{ height: `${Math.max(4, l * 100)}%` }} />
-        ))}
-      </div>
     </div>
   );
 }
@@ -804,20 +798,17 @@ function Utterances({
       </div>
       <p className="bvb-instruction">Say it naturally, as if telling a doctor, not reading it out flatly.</p>
 
-      <div className="bvb-meter">
-        {recorder.levels.map((l, i) => (
-          <div key={i} className="bvb-meter-bar" style={{ height: `${Math.max(4, l * 100)}%` }} />
-        ))}
-      </div>
-
       {recorder.status === "idle" && (
         <button className="bvb-btn bvb-btn-record" onClick={recorder.start}>Record</button>
       )}
       {recorder.status === "recording" && (
-        <div className="bvb-recording-controls">
-          <span className="bvb-timer">{formatClock(recorder.seconds)}</span>
-          <button className="bvb-btn bvb-btn-stop" onClick={recorder.stop}>Stop</button>
-        </div>
+        <>
+          <Meter levels={recorder.levels} />
+          <div className="bvb-recording-controls">
+            <span className="bvb-timer">{formatClock(recorder.seconds)}</span>
+            <button className="bvb-btn bvb-btn-stop" onClick={recorder.stop}>Stop</button>
+          </div>
+        </>
       )}
       {recorder.status === "done" && recorder.url && (
         <>
@@ -873,25 +864,22 @@ function FreeSpeech({
       <p className="bvb-utterance-text">In your own words, tell us about the last time you felt unwell and went to see a doctor or a nurse. What was wrong, what you told them, and what happened.</p>
       <p className="bvb-instruction">Speak naturally for 60 to 90 seconds. You can stop any time after 30 seconds.</p>
 
-      <div className="bvb-meter">
-        {recorder.levels.map((l, i) => (
-          <div key={i} className="bvb-meter-bar" style={{ height: `${Math.max(4, l * 100)}%` }} />
-        ))}
-      </div>
-
       {recorder.status === "idle" && (
         <button className="bvb-btn bvb-btn-record" onClick={recorder.start}>Record</button>
       )}
       {recorder.status === "recording" && (
-        <div className="bvb-recording-controls">
-          <span className="bvb-timer">{formatClock(recorder.seconds)}</span>
-          {recorder.seconds >= minSeconds && (
-            <button className="bvb-btn bvb-btn-stop" onClick={recorder.stop}>Stop</button>
-          )}
-          {recorder.seconds < minSeconds && (
-            <p className="bvb-hint">Keep going... you can stop after {minSeconds - Math.floor(recorder.seconds)}s</p>
-          )}
-        </div>
+        <>
+          <Meter levels={recorder.levels} />
+          <div className="bvb-recording-controls">
+            <span className="bvb-timer">{formatClock(recorder.seconds)}</span>
+            {recorder.seconds >= minSeconds && (
+              <button className="bvb-btn bvb-btn-stop" onClick={recorder.stop}>Stop</button>
+            )}
+            {recorder.seconds < minSeconds && (
+              <p className="bvb-hint">Keep going... you can stop after {minSeconds - Math.floor(recorder.seconds)}s</p>
+            )}
+          </div>
+        </>
       )}
       {recorder.status === "done" && recorder.url && (
         <>
@@ -904,6 +892,18 @@ function FreeSpeech({
       )}
 
       <UploadStatus />
+    </div>
+  );
+}
+
+const METER_BARS = 28;
+function Meter({ levels }: { levels: number[] }) {
+  const bars = Array.from({ length: METER_BARS }, (_, i) => levels[levels.length - METER_BARS + i] ?? 0);
+  return (
+    <div className="bvb-meter">
+      {bars.map((l, i) => (
+        <div key={i} className="bvb-meter-bar" style={{ height: `${Math.max(4, l * 100)}%` }} />
+      ))}
     </div>
   );
 }
