@@ -86,7 +86,6 @@ export function Earnings({ onBack, embedded }: Props) {
   };
 
   if (receipt) {
-    const rAlias = receipt.alias ?? receipt.speaker_id;
     const rHrs = (Number(receipt.total_seconds) / 3600).toFixed(2);
     const rRail = receipt.rail === "ng_bank" ? "Nigerian bank transfer" : receipt.rail.replace(/_/g, " ");
     const fmtMins = (s: number) => { const m = Math.round(Number(s) / 60); return m < 1 ? "<1 min" : `${m} min`; };
