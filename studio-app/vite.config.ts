@@ -1,12 +1,26 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
+
+function bvbDevRewrite(): Plugin {
+  return {
+    name: "bvb-dev-rewrite",
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        if (req.url && /^\/bvb\/(study|admin)/.test(req.url)) {
+          req.url = "/studio/";
+        }
+        next();
+      });
+    },
+  };
+}
 
 // The app is served under /studio on the same domain as the static landing.
 // base must match so asset URLs resolve correctly once deployed.
 export default defineConfig({
   base: "/studio/",
-  plugins: [react()],
+  plugins: [react(), bvbDevRewrite()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

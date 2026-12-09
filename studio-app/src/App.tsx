@@ -5,6 +5,7 @@ import { Onboarding } from "@/routes/Onboarding";
 import { Studio } from "@/routes/Studio";
 import { Prototype } from "@/prototype/Prototype";
 import { Apply } from "@/routes/Apply";
+import { BVBStudy } from "@/routes/BVBStudy";
 import { Join } from "@/routes/Join";
 import { Player } from "@/routes/Player";
 import { demoRole, isDemo } from "@/lib/demo";
@@ -12,6 +13,11 @@ import { LinguistDemo } from "@/routes/LinguistDemo";
 
 export function App() {
   const { session, profile, loading } = useAuth();
+
+  // BVB study recording tool at /bvb/study. Prolific participants only, no auth.
+  if (typeof window !== "undefined" && /\/bvb\/study\/?$/.test(window.location.pathname)) {
+    return <BVBStudy />;
+  }
 
   // Public player application (the waitlist) at /apply. Vercel rewrites that
   // path to this shell; no sign-in involved.

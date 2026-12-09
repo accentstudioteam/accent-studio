@@ -52,7 +52,24 @@
       ]
     },
     {
-      "source": "/((?!studio|apply).*)",
+      "source": "/bvb(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(self), geolocation=()"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/((?!studio|apply|bvb).*)",
       "headers": [
         {
           "key": "X-Frame-Options",
@@ -72,6 +89,14 @@
     },
     {
       "source": "/apply",
+      "destination": "/studio"
+    },
+    {
+      "source": "/bvb/study",
+      "destination": "/studio"
+    },
+    {
+      "source": "/bvb/admin",
       "destination": "/studio"
     }
   ]
