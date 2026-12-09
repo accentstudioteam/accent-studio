@@ -5,6 +5,7 @@ import { AuthProvider } from "@/auth/AuthProvider";
 import { App } from "@/App";
 import "@/styles/tokens.css";
 import "@/styles/bvb-study.css";
+import "@/styles/bvb-admin.css";
 
 // Appearance before React paints, so a saved dark choice never flashes light.
 applyTheme(readTheme());

@@ -6,6 +6,7 @@ import { Studio } from "@/routes/Studio";
 import { Prototype } from "@/prototype/Prototype";
 import { Apply } from "@/routes/Apply";
 import { BVBStudy } from "@/routes/BVBStudy";
+import { BVBAdmin } from "@/routes/BVBAdmin";
 import { Join } from "@/routes/Join";
 import { Player } from "@/routes/Player";
 import { demoRole, isDemo } from "@/lib/demo";
@@ -47,6 +48,13 @@ export function App() {
   }
 
   if (!session) return <SignIn />;
+
+  // BVB admin dashboard at /bvb/admin. Auth-gated, admin only.
+  const bvbAdmin = typeof window !== "undefined" && /\/bvb\/admin\/?$/.test(window.location.pathname);
+  if (bvbAdmin && profile?.is_admin) {
+    return <BVBAdmin onBack={() => { window.location.href = "/studio"; }} />;
+  }
+  if (bvbAdmin) return <Blocked />;
 
   // Founders and linguists: the studio. Everyone else who is allowlisted is a
   // signed contributor and gets the player app. Row-level security is the real
