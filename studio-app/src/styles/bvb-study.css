@@ -120,6 +120,10 @@
 .bvb-btn-primary:hover:not(:disabled) {
   opacity: 0.9;
 }
+.bvb-card a.bvb-btn-primary {
+  color: var(--bg0);
+  text-decoration: none;
+}
 .bvb-btn-record {
   background: #e05050;
   color: #fff;
