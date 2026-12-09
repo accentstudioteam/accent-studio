@@ -191,7 +191,7 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
           </div>
         </div>
 
-        {err && <div className="notice notice-coral">{err}</div>}
+        {err && <div className="bvb-admin-err">{err}</div>}
 
         {/* Stats row */}
         <div className="bvb-admin-stats">
@@ -227,7 +227,7 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
             <button
               type="button"
               aria-pressed={filter === "all"}
-              className={`chip num${filter === "all" ? " on" : ""}`}
+              className={`bvb-chip${filter === "all" ? " on" : ""}`}
               onClick={() => setFilter("all")}
             >
               All {participants.length}
@@ -239,7 +239,7 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
                   key={c.id}
                   type="button"
                   aria-pressed={filter === c.study_id}
-                  className={`chip num${filter === c.study_id ? " on" : ""}`}
+                  className={`bvb-chip${filter === c.study_id ? " on" : ""}`}
                   onClick={() => setFilter(c.study_id)}
                 >
                   {c.cohort_label} {n}/{c.target_speakers}
@@ -250,16 +250,16 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
         )}
 
         <div className="bvb-admin-actions">
-          <button type="button" className="btn btn-sm" onClick={() => void load()} disabled={loading}>
+          <button type="button" className="bvb-btn bvb-btn-sm" onClick={() => void load()} disabled={loading}>
             {loading ? "Loading..." : "Refresh"}
           </button>
-          <button type="button" className="btn btn-sm" onClick={exportCsv} disabled={participants.length === 0}>
+          <button type="button" className="bvb-btn bvb-btn-sm" onClick={exportCsv} disabled={participants.length === 0}>
             Export CSV
           </button>
         </div>
 
         {/* Participant list */}
-        {loading && participants.length === 0 && <div className="sys">Loading BVB data...</div>}
+        {loading && participants.length === 0 && <div className="bvb-admin-empty">Loading BVB data...</div>}
 
         <div className="bvb-admin-list">
           {visibleParticipants.map((p) => {
@@ -271,7 +271,7 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
               <div key={p.id} className={`bvb-admin-row${isOpen ? " open" : ""}`}>
                 <button type="button" className="bvb-admin-row-head" onClick={() => setOpenPid(isOpen ? null : p.id)}>
                   <span className="bvb-admin-pid">{p.prolific_pid.slice(0, 8)}...</span>
-                  <span className={`chip chip-sm${p.status === "completed" ? " chip-mint" : p.status === "started" ? " chip-gold" : " chip-cream"}`}>
+                  <span className={`bvb-chip${p.status === "completed" ? " bvb-chip-mint" : p.status === "started" ? " bvb-chip-gold" : " bvb-chip-cream"}`}>
                     {p.status}
                   </span>
                   <span className="bvb-admin-meta">{cohortLabel}</span>
@@ -308,10 +308,10 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
                           <div className="bvb-admin-rec-head">
                             <span className="bvb-admin-rec-code">{utt?.code ?? "FREE"}</span>
                             <span className="bvb-admin-rec-dur">{dur(r.duration_ms)}</span>
-                            <span className={`chip chip-xs${r.upload_status === "uploaded" ? " chip-mint" : r.upload_status === "failed" ? " chip-coral" : " chip-cream"}`}>
+                            <span className={`bvb-chip bvb-chip-xs${r.upload_status === "uploaded" ? " bvb-chip-mint" : r.upload_status === "failed" ? " bvb-chip-coral" : " bvb-chip-cream"}`}>
                               {r.upload_status}
                             </span>
-                            <span className={`chip chip-xs${r.qc_status === "approved" ? " chip-mint" : r.qc_status === "flagged" ? " chip-gold" : r.qc_status === "rejected" ? " chip-coral" : ""}`}>
+                            <span className={`bvb-chip bvb-chip-xs${r.qc_status === "approved" ? " bvb-chip-mint" : r.qc_status === "flagged" ? " bvb-chip-gold" : r.qc_status === "rejected" ? " bvb-chip-coral" : ""}`}>
                               {r.qc_status}
                             </span>
                             {r.peak_dbfs != null && (
@@ -326,7 +326,7 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
                               {audio[r.storage_path] ? (
                                 <audio src={audio[r.storage_path]} controls style={{ width: "100%", marginTop: 6 }} />
                               ) : (
-                                <button type="button" className="btn btn-xs" onClick={() => void play(r.storage_path)}>
+                                <button type="button" className="bvb-btn bvb-btn-xs" onClick={() => void play(r.storage_path)}>
                                   Play
                                 </button>
                               )}
@@ -339,7 +339,7 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
                                 <button
                                   key={s}
                                   type="button"
-                                  className={`btn btn-xs${draft.status === s ? ` btn-${s === "approved" ? "mint" : s === "flagged" ? "gold" : s === "rejected" ? "coral" : "outline"}` : " btn-outline"}`}
+                                  className={`bvb-btn bvb-btn-xs ${draft.status === s ? (s === "approved" ? "bvb-btn-mint" : s === "flagged" ? "bvb-btn-gold" : s === "rejected" ? "bvb-btn-coral" : "bvb-btn-ink") : "bvb-btn-ghost"}`}
                                   onClick={() => setQcDraft((d) => ({ ...d, [r.id]: { ...draft, status: s } }))}
                                 >
                                   {s}
@@ -355,7 +355,7 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
                             />
                             <button
                               type="button"
-                              className="btn btn-xs btn-mint"
+                              className="bvb-btn bvb-btn-xs bvb-btn-mint"
                               disabled={saving === r.id || (draft.status === r.qc_status && (draft.note || "") === (r.qc_note || ""))}
                               onClick={() => void saveQC(r.id)}
                             >

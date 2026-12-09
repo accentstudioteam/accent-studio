@@ -40,6 +40,51 @@
   margin-bottom: 16px;
 }
 
+/* Buttons: sizes and colour variants on the midnight theme */
+.bvb-btn-sm { font-size: 13px; padding: 9px 16px; }
+.bvb-btn-xs { font-size: 12px; padding: 7px 12px; }
+.bvb-btn-mint { background: var(--mint); color: var(--bg0); border-color: var(--mint); }
+.bvb-btn-gold { background: var(--gold); color: var(--bg0); border-color: var(--gold); }
+.bvb-btn-coral { background: var(--coral); color: var(--bg0); border-color: var(--coral); }
+.bvb-btn-ink { background: var(--ink); color: var(--bg0); }
+.bvb-btn-ghost { background: transparent; color: var(--mut); border-color: var(--line); }
+.bvb-btn-ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--ink); }
+
+/* Chips */
+.bvb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 6px 12px;
+  border: 2px solid var(--line);
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--ink2);
+}
+button.bvb-chip { cursor: pointer; }
+button.bvb-chip:hover { border-color: var(--ink); color: var(--ink); }
+.bvb-chip.on { background: var(--acc); border-color: var(--acc); color: var(--bg0); }
+.bvb-chip-xs { font-size: 10px; padding: 3px 8px; border-width: 1px; }
+.bvb-chip-mint { border-color: var(--mint); color: var(--mint); background: transparent; }
+.bvb-chip-gold { border-color: var(--gold); color: var(--gold); background: transparent; }
+.bvb-chip-coral { border-color: var(--coral); color: var(--coral); background: transparent; }
+.bvb-chip-cream { border-color: var(--line); color: var(--mut); background: transparent; }
+
+.bvb-admin-err {
+  background: var(--card);
+  border: 2px solid var(--coral);
+  border-left-width: 6px;
+  border-radius: 2px;
+  color: var(--coral);
+  font-size: 13px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+
 .bvb-admin-actions {
   display: flex;
   gap: 8px;
