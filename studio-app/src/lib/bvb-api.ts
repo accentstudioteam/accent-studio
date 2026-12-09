@@ -145,7 +145,6 @@ export async function uploadBVBRecording(
     xhr.setRequestHeader("apikey", SUPABASE_KEY);
     xhr.setRequestHeader("Authorization", `Bearer ${SUPABASE_KEY}`);
     xhr.setRequestHeader("Content-Type", contentType.split(";")[0]);
-    xhr.setRequestHeader("x-upsert", "true");
     xhr.upload.onprogress = (ev) => {
       if (ev.lengthComputable) onProgress(Math.min(99, Math.round((ev.loaded / ev.total) * 100)));
     };
