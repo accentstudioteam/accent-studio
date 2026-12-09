@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The British Voices Bank — Open voice data for under-represented languages</title>
-<meta name="description" content="A UK-national, open-licensed, consensually sourced voice-data archive for under-represented languages. Free for researchers, educators, public bodies, and small developers. Built by Accent AI Studio.">
+<meta name="description" content="A UK-national, consensually sourced voice-data archive for under-represented languages, to be released under CC BY 4.0. Free for any use, including commercial, with attribution. Built by Accent AI Studio.">
 <meta property="og:title" content="The British Voices Bank — Open voice data for under-represented languages">
-<meta property="og:description" content="A UK-national archive of consensually sourced, linguistically verified voice data for under-represented languages. Free to researchers, educators, public bodies, and small developers.">
+<meta property="og:description" content="A UK-national archive of consensually sourced, linguistically verified voice data for under-represented languages, to be released under CC BY 4.0. Free for any use, including commercial, with attribution.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://accentstudio.io/british-voices-bank">
 <meta property="og:image" content="https://accentstudio.io/brand/png/social/accent-studio-og-1200x630.png">
@@ -201,6 +201,18 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 .lang .meta{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
 .lang .bar{height:5px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden}
 .lang .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:100px;transition:width 1.4s var(--ease) .4s}
+
+/* tiers (section 03) */
+.tier{margin-top:clamp(30px,4.5vh,50px)}
+.tier-eyebrow{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:6px}
+.tier h3{font-family:var(--disp);font-weight:800;font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.01em;margin-bottom:4px}
+.tier-intro{font-size:.92rem;color:var(--mut);max-width:72ch;line-height:1.6}
+.tier-note{font-size:.84rem;color:var(--faint);max-width:78ch;line-height:1.6;margin-top:12px}
+.pill-group{margin-top:18px}
+.pill-h{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:100px;padding:8px 14px;font-size:.88rem;color:var(--ink2)}
+.pill .bm{font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accink);background:var(--acc);border-radius:100px;padding:3px 8px;font-weight:600;white-space:nowrap}
 .lang.in .bar i{width:var(--pct)}
 .growth{margin-top:clamp(28px,4vh,44px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;text-align:center}
 .growth .mile{display:flex;flex-direction:column;gap:6px}
@@ -407,13 +419,13 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
       <span class="tag">Open voice data</span>
     </div>
     <h1>Open data for<br>the <span class="it">languages</span><br>the world forgot.</h1>
-    <p class="sub">A UK-national archive of consensually sourced, linguistically verified voice data. Free for research, education, and public-interest AI.</p>
+    <p class="sub">A UK-national archive of consensually sourced, linguistically verified voice data. Openly licensed. Free for any use, including commercial, with attribution.</p>
     <div class="cta">
       <a class="btn btn-a" href="#register">Register interest <span class="ar">→</span></a>
       <a class="btn btn-g" href="#how">How it works <span class="ar">→</span></a>
     </div>
     <div class="proof">
-      <span><b>CC BY 4.0</b></span>
+      <span><b>CC BY 4.0 · Planned</b></span>
       <span><b>Consent-first</b></span>
       <span><b>Linguist verified</b></span>
     </div>
@@ -464,15 +476,15 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
   </div>
   <div class="stat-row stag">
     <div class="stat-card">
-      <div class="n" data-count="2000" data-suffix="+">0</div>
+      <div class="n" data-count="2000" data-suffix="+">2,000+</div>
       <div class="l">Languages spoken<br>across Africa</div>
     </div>
     <div class="stat-card">
-      <div class="n" data-count="20" data-prefix="<">&lt; 0</div>
+      <div class="n" data-count="20" data-prefix="<">&lt;20</div>
       <div class="l">Represented in<br>modern voice AI</div>
     </div>
     <div class="stat-card">
-      <div class="n" data-raw="1 in 10">0</div>
+      <div class="n" data-raw="1 in 10">1 in 10</div>
       <div class="l">World's languages in<br>open voice datasets</div>
     </div>
   </div>
@@ -504,15 +516,26 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <div class="step">
       <div class="num">03</div>
       <h3>Deposited</h3>
-      <p>A minimum of 20% of our annual commercial production is deposited into the Bank, by language family and dialect.</p>
-      <span class="tg">20% commitment · public pledge</span>
+      <p>A minimum of 20% of our annual commercial production, measured in verified hours, is deposited into the Bank after a twelve month embargo from first commercial delivery.</p>
+      <span class="tg">20% of verified hours · 12 month embargo</span>
     </div>
     <div class="step">
       <div class="num">04</div>
       <h3>Openly licensed</h3>
-      <p>Released under CC BY 4.0. Available via API, bulk download, and curated collections. Free to approved users.</p>
-      <span class="tg">API · bulk · curated sets</span>
+      <p>Bank data will be released under CC BY 4.0. Free for any use, including commercial, with attribution. No approval process and no usage thresholds. Available via API, bulk download and curated collections.</p>
+      <span class="tg">CC BY 4.0 · no approval needed</span>
     </div>
+  </div>
+</div>
+</section>
+
+<!-- ========== TWO THINGS, KEPT SEPARATE ========== -->
+<section class="sec" id="boundary" style="padding-top:0">
+<div class="wrap">
+  <div class="shead-block rv">
+    <h2>Two things, kept <span class="it">separate.</span></h2>
+    <p class="lead">The British Voices Bank is an openly licensed public archive. Anyone can download it and use it for anything, including commercially, with attribution.</p>
+    <p class="lead">Our commissioned corpus is what we produce for paying customers. It is not open, it is not in the Bank, and we do not call it the Bank. The commercial work is what funds the deposits.</p>
   </div>
 </div>
 </section>
@@ -523,21 +546,76 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 <div class="wrap">
   <div class="shead-block rv">
     <div class="eyebrow">03 · The archive</div>
-    <h2>What's inside, and <span class="it">what's coming.</span></h2>
-    <p class="lead">Launch languages, each with multiple dialects, genders, ages, and regional accents.</p>
+    <h2>Two tiers, one <span class="it">method.</span></h2>
+    <p class="lead">We proved the method where it is hardest. Roughly five hours of publicly available transcribed Nigerian Pidgin exist against 120 million speakers. The same method now turns on Britain's own under-served voices.</p>
+  </div>
+
+  <div class="tier rv">
+    <div class="tier-eyebrow">Tier one</div>
+    <h3>British Voices</h3>
+    <div class="pill-group">
+      <div class="pill-h">UK regional accents</div>
+      <div class="pill-row">
+        <span class="pill">Southern Standard British English <span class="bm">In benchmark · baseline</span></span>
+        <span class="pill">Glaswegian <span class="bm">In benchmark</span></span>
+        <span class="pill">Doric <span class="bm">In benchmark</span></span>
+        <span class="pill">Scottish English (other regions)</span>
+        <span class="pill">Welsh English <span class="bm">In benchmark</span></span>
+        <span class="pill">Northern Irish</span>
+        <span class="pill">Geordie <span class="bm">In benchmark</span></span>
+        <span class="pill">Scouse <span class="bm">In benchmark</span></span>
+        <span class="pill">Yorkshire</span>
+        <span class="pill">West Midlands</span>
+        <span class="pill">West Country</span>
+        <span class="pill">East Anglian</span>
+        <span class="pill">Multicultural London English <span class="bm">In benchmark</span></span>
+      </div>
+    </div>
+    <div class="pill-group">
+      <div class="pill-h">UK community languages, ordered by NHS interpreting demand</div>
+      <div class="pill-row">
+        <span class="pill">Polish <span class="bm">In benchmark</span></span>
+        <span class="pill">Romanian</span>
+        <span class="pill">Arabic</span>
+        <span class="pill">Urdu <span class="bm">In benchmark</span></span>
+        <span class="pill">Punjabi</span>
+        <span class="pill">Bengali and Sylheti</span>
+        <span class="pill">Gujarati</span>
+        <span class="pill">Somali</span>
+        <span class="pill">Kurdish</span>
+      </div>
+    </div>
+    <div class="pill-group">
+      <div class="pill-h">Indigenous and statutory languages</div>
+      <div class="pill-row">
+        <span class="pill">Welsh</span>
+        <span class="pill">Scottish Gaelic</span>
+        <span class="pill">Irish</span>
+        <span class="pill">Ulster Scots</span>
+        <span class="pill">Scots</span>
+      </div>
+      <p class="tier-note">Welsh carries a statutory duty under the Welsh Language Standards, directly relevant to NHS Wales.</p>
+      <p class="tier-note">BSL is recognised under the British Sign Language Act 2022 and appears in NHS interpreting spend, but it is visual-gestural and out of scope for a speech corpus.</p>
+    </div>
+  </div>
+
+  <div class="tier rv">
+    <div class="tier-eyebrow">Tier two</div>
+    <h3>Commonwealth and global voices</h3>
+    <p class="tier-intro">The languages the Bank opens with, each with multiple dialects, genders, ages and regional accents.</p>
   </div>
 
   <div class="lang-grid stag" id="langGrid">
-    <div class="lang" style="--pct:92%"><div class="name">Nigerian Pidgin</div><div class="meta">Launch</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:88%"><div class="name">Yoruba</div><div class="meta">Launch</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:80%"><div class="name">Igbo</div><div class="meta">Launch</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:76%"><div class="name">Hausa</div><div class="meta">Launch</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:72%"><div class="name">Swahili</div><div class="meta">Launch</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:68%"><div class="name">Amharic</div><div class="meta">Launch</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:64%"><div class="name">Zulu</div><div class="meta">Launch</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:58%"><div class="name">Xhosa</div><div class="meta">Launch</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:52%"><div class="name">Twi</div><div class="meta">Launch</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:46%"><div class="name">Wolof</div><div class="meta">Launch</div><div class="bar"><i></i></div></div>
+    <div class="lang" style="--pct:92%"><div class="name">Nigerian Pidgin</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
+    <div class="lang" style="--pct:88%"><div class="name">Yoruba</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
+    <div class="lang" style="--pct:80%"><div class="name">Igbo</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
+    <div class="lang" style="--pct:76%"><div class="name">Hausa</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
+    <div class="lang" style="--pct:72%"><div class="name">Swahili</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
+    <div class="lang" style="--pct:68%"><div class="name">Amharic</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
+    <div class="lang" style="--pct:64%"><div class="name">Zulu</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
+    <div class="lang" style="--pct:58%"><div class="name">Xhosa</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
+    <div class="lang" style="--pct:52%"><div class="name">Twi</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
+    <div class="lang" style="--pct:46%"><div class="name">Wolof</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
   </div>
 
   <div class="growth rv">
@@ -590,8 +668,8 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <div class="aud-card">
       <div class="ic">⚡</div>
       <h3>Independent AI developers</h3>
-      <p>Inclusive products with reasonable scale thresholds. Larger commercial use handled separately.</p>
-      <span class="tg">Free tier · commercial licence available</span>
+      <p>Build on Bank data freely, at any scale, with attribution. If you need voice data the Bank does not hold, we produce it to commission. That is a separate service, not a licence for Bank data.</p>
+      <span class="tg">Free · no scale limit</span>
     </div>
   </div>
 </div>
@@ -610,14 +688,14 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <div class="aud-card">
       <div class="ic">🏥</div>
       <h3>NHS clinical safety</h3>
-      <p>When a patient describes symptoms and the system mishears, the risk is real. Our benchmark tests speech recognition on medical utterances spoken in nine accent groups found across the UK.</p>
+      <p>When a patient describes symptoms and the system mishears, the risk is real. Our benchmark tests speech recognition on medical utterances spoken by nine speaker groups: six British regional accents, a Southern Standard English baseline for comparison, and two of the UK's most-requested community languages.</p>
       <span class="tg">Medical domain · 20 utterances per speaker</span>
     </div>
     <div class="aud-card">
       <div class="ic">📊</div>
       <h3>Accent-stratified scoring</h3>
       <p>Results are broken down by accent group, gender, age, and recording environment. If a system fails on one group and passes on another, the benchmark shows it.</p>
-      <span class="tg">Nine accent groups · transparent reporting</span>
+      <span class="tg">Nine speaker groups · transparent reporting</span>
     </div>
     <div class="aud-card">
       <div class="ic">🇬🇧</div>
@@ -631,6 +709,36 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
       <p>Participants are recruited through Prolific, record short medical sentences, and are paid for their time. No quality gate: if you complete, you are paid.</p>
       <span class="tg">Paid · Prolific · 12 minutes</span>
     </div>
+  </div>
+
+  <div class="growth rv" id="why-now" style="grid-template-columns:1fr;text-align:left;gap:12px;margin-top:28px">
+    <h3 style="font-family:var(--disp);font-weight:800;font-size:1.25rem;letter-spacing:-.01em">Why this matters now</h3>
+    <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;color:var(--mut);font-size:.92rem;line-height:1.65;max-width:82ch">
+      <li>Ambient voice technology is spreading fast across the NHS: <a href="https://www.hct.nhs.uk/news-and-events/accurx-scribe-rollout-march-26-5609" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">one supplier alone reports its scribe in use in more than 40 trusts</a>, and <a href="https://www.england.nhs.uk/midlands/2026/07/15/midlands-leads-the-way-on-ambient-voice-technology/" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">a single Midlands procurement covers 15 trusts and over 70,000 clinicians</a>.</li>
+      <li>An <a href="https://www.england.nhs.uk/2026/07/nhs-accelerates-artificial-intelligence-rollout-to-cut-waiting-times-and-improve-care-for-millions/" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">April 2026 agreement across four South West London trusts</a> covers up to 20,000 clinicians, the UK's largest single ambient voice deployment at the time of signing.</li>
+      <li>In July 2026 the MHRA <a href="https://www.gov.uk/government/news/mhra-clarifies-regulatory-status-of-ambient-voice-technologies-used-in-the-nhs" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">published guidance</a> clarifying when ambient voice products are regulated medical devices: transcription-only tools are not, but products that support diagnosis or treatment, or act without clinician review, are.</li>
+      <li>NHS England opened an <a href="https://digital.nhs.uk/services/ambient-scribing/ambient-voice-technology-self-certified-supplier-registry" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">Ambient Voice Technology Self-Certified Supplier Registry</a> in January 2026 with 19 suppliers; it lists 31 by late 2026. It is self-certified, with no independent accent or language performance standard behind it.</li>
+      <li>NHS trusts and integrated care boards spent <a href="https://www.yahoo.com/news/articles/nhs-spends-130k-day-translations-152210980.html" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">approximately £64 million on translation and interpreting in 2024/25</a>, per a Telegraph analysis of FOI responses covering about two thirds of providers, so the true figure is likely higher.</li>
+      <li>Published research finds error rates rise substantially on <a href="https://dl.acm.org/doi/10.1145/3531146.3533117" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">Scottish and Northern English speech, and rise further for second-language English speakers</a> (<a href="https://aclanthology.org/2025.vardial-1.4/" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">Torgbi et al. 2025</a>). The <a href="https://arxiv.org/abs/2610.06587" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">CavaBench study published October 2026</a> found Scottish speech collapsing to 22.2% word error rate on one model in streaming mode.</li>
+    </ul>
+    <p style="color:var(--ink2);font-size:.95rem;line-height:1.65;font-weight:600;max-width:78ch">Where these products support diagnosis or treatment they are regulated medical devices. At that point an accent-driven error is not a quality problem. It is a patient safety and health inequality problem.</p>
+  </div>
+
+  <div class="growth rv" id="methodology" style="grid-template-columns:1fr;text-align:left;gap:12px;margin-top:14px">
+    <h3 style="font-family:var(--disp);font-weight:800;font-size:1.25rem;letter-spacing:-.01em">Methodology, published in full</h3>
+    <p style="color:var(--mut);font-size:.92rem;line-height:1.65;max-width:78ch">Published methodology is what turns a benchmark into a standard. Before results are released we publish: cohort definitions for all nine speaker groups; the utterance design and why each sentence is clinically relevant; how participants are recruited and paid; which speech recognition engines are tested; how word error rate is normalised and scored; and how clinical meaning errors are scored separately by two independent raters.</p>
+  </div>
+
+  <div class="growth rv" id="results" style="grid-template-columns:1fr;text-align:left;gap:12px;margin-top:14px">
+    <h3 style="font-family:var(--disp);font-weight:800;font-size:1.25rem;letter-spacing:-.01em">Results</h3>
+    <p style="color:var(--mut);font-size:.92rem;line-height:1.65;max-width:78ch">Word error rate by speaker group, engine by engine, with clinical meaning errors reported separately.</p>
+    <div id="results-data" style="border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)">Results publishing January 2027</div>
+  </div>
+
+  <div class="growth rv" id="benchmark-offer" style="grid-template-columns:1fr;text-align:left;gap:12px;margin-top:14px">
+    <h3 style="font-family:var(--disp);font-weight:800;font-size:1.25rem;letter-spacing:-.01em">The benchmark is free</h3>
+    <p style="color:var(--ink2);font-size:.95rem;line-height:1.65;max-width:78ch">Free to UK public bodies, free to every company in the UK Sovereign AI programme, and free to every supplier on the NHS England ambient voice technology registry.</p>
+    <p style="color:var(--acc);font-size:.95rem;line-height:1.65;font-weight:600">Fund one asset, and more than thirty companies get better.</p>
   </div>
 </div>
 </section>
@@ -657,7 +765,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <div class="tr">
       <span class="ic">🌐</span>
       <h3>Open by default</h3>
-      <p>All Bank data released under an open licence. Sensitive content gated to approved researchers with ethics review.</p>
+      <p>All Bank data will be released under an open licence. Sensitive content gated to approved researchers with ethics review.</p>
     </div>
   </div>
 </div>
@@ -821,6 +929,10 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
       <div class="a">Bank data is released under Creative Commons Attribution 4.0 International (CC BY 4.0). Anyone can use it for any purpose, including training commercial models, provided they attribute the British Voices Bank and name the dataset version. There is no approval process, no revenue threshold, and no separate licence to buy. That is what open means, and we mean it.<br><br>Our commissioned corpus is a different product. It is voice data we produce to order for paying customers, it is not openly licensed, and it is not part of the Bank. We will never describe it as open.</div>
     </details>
     <details>
+      <summary>The deposit embargo</summary>
+      <div class="a">A recording enters the Bank twelve months after its first commercial delivery, not immediately. The embargo protects the commercial value of the commissioned work that funds the Bank, and it stops a buyer simply waiting for the free version.<br><br>We publish the embargo rather than leave an unexplained gap between production and deposit. Contributors are told before any recording of theirs is deposited, and have thirty days to object.</div>
+    </details>
+    <details>
       <summary>Attribution</summary>
       <div class="a">Cite the British Voices Bank, include the dataset version, and credit individual contributors where they have requested named attribution.</div>
     </details>
@@ -872,6 +984,8 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
   </div>
   <div class="foot-legal">
     <span>© 2026 Accent AI Studio Ltd (17536012)</span>
+    <span style="color:var(--line)">·</span>
+    <span>Registered office: Flat 11 Van Gogh Court, Amsterdam Road, London E14 3UY</span>
     <span style="color:var(--line)">·</span>
     <a href="/">accentstudio.io</a>
   </div>
