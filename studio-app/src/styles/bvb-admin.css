@@ -40,13 +40,15 @@
   margin-bottom: 16px;
 }
 
-/* Buttons: sizes and colour variants on the midnight theme */
+/* Buttons: sizes and colour variants on the midnight theme.
+   Fills are pinned to brand hexes: --mint/--gold/--coral mean different
+   things in the studio-ank scope this page renders inside. */
 .bvb-btn-sm { font-size: 13px; padding: 9px 16px; }
 .bvb-btn-xs { font-size: 12px; padding: 7px 12px; }
-.bvb-btn-mint { background: var(--mint); color: var(--bg0); border-color: var(--mint); }
-.bvb-btn-gold { background: var(--gold); color: var(--bg0); border-color: var(--gold); }
-.bvb-btn-coral { background: var(--coral); color: var(--bg0); border-color: var(--coral); }
-.bvb-btn-ink { background: var(--ink); color: var(--bg0); }
+.bvb-btn-mint { background: #45e0a0; color: #0d0b08; border-color: #45e0a0; }
+.bvb-btn-gold { background: #e0a24e; color: #0d0b08; border-color: #e0a24e; }
+.bvb-btn-coral { background: #e08a5c; color: #0d0b08; border-color: #e08a5c; }
+.bvb-btn-ink { background: var(--ink); color: var(--bg0, #0d0b08); }
 .bvb-btn-ghost { background: transparent; color: var(--mut); border-color: var(--line); }
 .bvb-btn-ghost:hover:not(:disabled) { color: var(--ink); border-color: var(--ink); }
 
@@ -67,19 +69,19 @@
 }
 button.bvb-chip { cursor: pointer; }
 button.bvb-chip:hover { border-color: var(--ink); color: var(--ink); }
-.bvb-chip.on { background: var(--acc); border-color: var(--acc); color: var(--bg0); }
+.bvb-chip.on { background: #45e0a0; border-color: #45e0a0; color: #0d0b08; }
 .bvb-chip-xs { font-size: 10px; padding: 3px 8px; border-width: 1px; }
-.bvb-chip-mint { border-color: var(--mint); color: var(--mint); background: transparent; }
-.bvb-chip-gold { border-color: var(--gold); color: var(--gold); background: transparent; }
-.bvb-chip-coral { border-color: var(--coral); color: var(--coral); background: transparent; }
+.bvb-chip-mint { border-color: #45e0a0; color: #45e0a0; background: transparent; }
+.bvb-chip-gold { border-color: #e0a24e; color: #e0a24e; background: transparent; }
+.bvb-chip-coral { border-color: #e08a5c; color: #e08a5c; background: transparent; }
 .bvb-chip-cream { border-color: var(--line); color: var(--mut); background: transparent; }
 
 .bvb-admin-err {
   background: var(--card);
-  border: 2px solid var(--coral);
+  border: 2px solid #e08a5c;
   border-left-width: 6px;
   border-radius: 2px;
-  color: var(--coral);
+  color: #e08a5c;
   font-size: 13px;
   padding: 10px 14px;
   margin-bottom: 14px;
@@ -179,9 +181,9 @@ button.bvb-chip:hover { border-color: var(--ink); color: var(--ink); }
   padding: 10px 12px;
   margin-bottom: 8px;
 }
-.bvb-admin-rec.qc-approved { border-left: 3px solid var(--mint); }
-.bvb-admin-rec.qc-flagged { border-left: 3px solid var(--gold); }
-.bvb-admin-rec.qc-rejected { border-left: 3px solid var(--coral); }
+.bvb-admin-rec.qc-approved { border-left: 3px solid #45e0a0; }
+.bvb-admin-rec.qc-flagged { border-left: 3px solid #e0a24e; }
+.bvb-admin-rec.qc-rejected { border-left: 3px solid #e08a5c; }
 
 .bvb-admin-rec-head {
   display: flex;
