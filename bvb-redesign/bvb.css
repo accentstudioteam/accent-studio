@@ -143,3 +143,44 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
   .lock-pills .pill:nth-child(2){right:16px;top:auto;bottom:90px}
   .lock-pills .pill:nth-child(3){left:16px;bottom:8px}
 }
+
+/* ---------- Components (all shown on cast.html) ---------- */
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:28px;transition:translate .2s,box-shadow .2s}
+.card.tint{background:var(--paper-2)}
+.card.dark{background:var(--ink);color:var(--paper)}
+
+/* Speaker card: the drawing is cut by the card edge, the label sits on the chest */
+.spk-card{position:relative;background:var(--paper-2);border:2px solid var(--ink);border-radius:28px;overflow:hidden;padding:20px 12px 0;transition:translate .2s,box-shadow .2s}
+.spk-card>.pill{position:absolute;left:14px;bottom:16px;max-width:calc(100% - 28px);border-radius:22px}
+.spk-card[data-clip]>.pill{max-width:calc(100% - 98px)}
+
+/* Play button. Only rendered by script when the card has a data-clip. */
+.play{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:56px;height:56px;padding:0;border:2px solid var(--paper);border-radius:50%;background:var(--ink);color:var(--paper);cursor:pointer}
+.play svg{width:22px;height:22px;fill:currentColor}
+.play[hidden]{display:none}
+
+.stat .n{font:400 clamp(3.4rem,6vw,6rem)/.95 var(--display)}
+.stat .l{margin-top:14px;font-weight:500}
+
+/* Source row: ruled line, text, then the source as a pill */
+.sources{border-top:2px solid var(--ink)}
+.source{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:20px 0;border-bottom:2px solid var(--ink)}
+.source p{max-width:68ch}
+.source a.pill{flex:none;max-width:260px;text-align:center;text-decoration:none;border-radius:22px}
+.source a.pill:hover{background:var(--paper);color:var(--ink)}
+
+.acc{border:2px solid var(--ink);border-radius:28px;background:var(--paper);margin-bottom:10px;overflow:hidden}
+.acc[open]{background:var(--paper-2)}
+.acc summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 20px 20px 28px;font-weight:600;font-size:1.2rem;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:'+';flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 1.5rem/1 var(--text);transition:rotate .3s}
+.acc[open] summary::after{rotate:45deg}
+.acc summary:focus-visible{outline-offset:-6px;border-radius:28px}
+.acc .a{padding:0 28px 26px;max-width:calc(68ch + 56px)}
+
+@media (hover:hover) and (min-width:760px){
+  .card:hover,.spk-card:hover{translate:-3px -3px;box-shadow:6px 6px 0 var(--ink)}
+}
+@media (max-width:759px){
+  .source{flex-direction:column;align-items:flex-start}
+}

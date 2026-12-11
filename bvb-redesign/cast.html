@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BVB redesign: cast and components (private)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="bvb.css">
+<script defer src="art/speakers.js"></script>
+<style>
+  /* Sheet layout only */
+  main{padding:56px 0 96px}
+  h2.label{margin:56px 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .sheet-play .play{position:static}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="display" style="font-size:clamp(2.4rem,7vw,6.5rem)">Cast and components</h1>
+
+  <h2 class="label">The cast, 3 of 10</h2>
+  <div class="grid">
+    <div class="spk-card"><div data-speaker="ssbe"></div><span class="pill" style="--tilt:-3deg">Southern Standard British English</span></div>
+    <div class="spk-card"><div data-speaker="glaswegian"></div><span class="pill" style="--tilt:3deg">Glaswegian</span></div>
+    <div class="spk-card"><div data-speaker="geordie"></div><span class="pill" style="--tilt:-4deg">Geordie</span></div>
+  </div>
+
+  <h2 class="label">Pills and buttons</h2>
+  <div class="row">
+    <span class="pill" style="--tilt:-4deg">Consent-first</span>
+    <span class="pill rev" style="--tilt:3deg">CC BY 4.0 · Planned</span>
+    <a class="btn btn-lead" href="#">Register interest <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn btn-ink" href="#">How it works <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+
+  <h2 class="label">Play button (stays hidden on the page until a clip is approved)</h2>
+  <div class="row sheet-play">
+    <button class="play" type="button" aria-label="Play button sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+  </div>
+
+  <h2 class="label">Stat cards</h2>
+  <div class="grid">
+    <div class="card stat"><div class="n">2,000+</div><div class="l">Languages spoken across Africa</div></div>
+    <div class="card tint stat"><div class="n">&lt;20</div><div class="l">Represented in modern voice AI</div></div>
+    <div class="card dark stat"><div class="n">1 in 10</div><div class="l">World's languages in open voice datasets</div></div>
+  </div>
+
+  <h2 class="label">Source rows</h2>
+  <div class="sources">
+    <div class="source"><p>Word error rates ranged from 0.087 in controlled conditions to over 50% in conversational or multi-speaker encounters.</p><a class="pill" style="--tilt:-2deg" href="https://doi.org/10.1186/s12911-025-03061-0" target="_blank" rel="noopener">BMC Medical Informatics and Decision Making</a></div>
+    <div class="source"><p>Ambient voice technology is spreading fast across the NHS: one supplier alone reports its scribe in use in more than 40 trusts</p><a class="pill" style="--tilt:2deg" href="https://www.hct.nhs.uk/news-and-events/accurx-scribe-rollout-march-26-5609" target="_blank" rel="noopener">hct.nhs.uk</a></div>
+  </div>
+
+  <h2 class="label">Accordion rows</h2>
+  <details class="acc" open>
+    <summary>What it means to contribute</summary>
+    <div class="a">You record short pieces of speech, conversation, and language improv, guided by prompts, in your native language. Every recording is reviewed by a linguist. Every contribution gets you paid. Every voice gets credited.</div>
+  </details>
+  <details class="acc">
+    <summary>What happens to your voice</summary>
+    <div class="a">Your voice data is used in two ways: in Accent Studio's commercial dataset for AI labs, and in the British Voices Bank for public use. You consent to both uses explicitly. You can withdraw at any time.</div>
+  </details>
+</main>
+</body>
+</html>
