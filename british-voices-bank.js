@@ -1078,7 +1078,7 @@
 
   /* 3.7 The pile. Only when the longest card fits the screen whole; otherwise it stays a plain list. */
   function questionPile() {
-    var box = document.querySelector('.qs'), cards = gsap.utils.toArray('.q'), rolls = gsap.utils.toArray('.roll span');
+    var box = document.querySelector('.qs'), cards = gsap.utils.toArray('.qs .q'), rolls = gsap.utils.toArray('.roll span');
     function tooTall() { return cards[0].offsetHeight > window.innerHeight - 70; }
     function plain() { box.classList.remove('stacked', 'tight'); }
     box.classList.add('stacked');
