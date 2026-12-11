@@ -62,6 +62,14 @@
   drawLine();
   new ResizeObserver(drawLine).observe(hero);
 
+  /* Mouse drag for the cast row. Touch and trackpads scroll it natively. */
+  (function (row) {
+    var from = null;
+    row.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button === 0) { from = e.clientX + row.scrollLeft; row.setPointerCapture(e.pointerId); row.classList.add('drag'); } });
+    row.addEventListener('pointermove', function (e) { if (from !== null) row.scrollLeft = from - e.clientX; });
+    row.addEventListener('lostpointercapture', function () { from = null; row.classList.remove('drag'); });
+  })(hero.querySelector('.cast'));
+
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) { root.className = 'no-js'; return; }
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.defaults({ ease: 'power3.out' });
