@@ -31,6 +31,7 @@
     }
   }
   function burstFrom(e, el) {
+    if (!el.isConnected) return; /* the button removed itself, like the banner's */
     var b = el.getBoundingClientRect(), mouse = e.detail > 0; /* 0 means the keyboard pressed it */
     burst(mouse ? e.clientX : b.left + b.width / 2, mouse ? e.clientY : b.top + b.height / 2);
   }

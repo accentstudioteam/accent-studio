@@ -27,6 +27,13 @@
   menu.addEventListener('keydown', function (e) { if (e.key === 'Escape') backToBurger(); });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
 
+  /* ---------- Cookie notice. Copied unchanged from the live page: same choices, same storage key. ---------- */
+  var cc=document.getElementById('cc');
+  try{if(!localStorage.getItem('as-consent')){setTimeout(function(){cc.classList.add('show');},1400);}}catch(e){}
+  function setConsent(v){try{localStorage.setItem('as-consent',v);}catch(e){}cc.classList.remove('show');}
+  document.getElementById('ccOk').addEventListener('click',function(){setConsent('all');});
+  document.getElementById('ccMin').addEventListener('click',function(){setConsent('essential');});
+
   /* ---------- Hero: the line ---------- */
   var hero = document.querySelector('.hero'), bar = document.querySelector('.top');
   var lineSvg = hero.querySelector('.hero-line');
