@@ -59,7 +59,8 @@
       hero.classList.add('ready');
       if (ctx.conditions.reduce) return;
       var undo = [];
-      if (!introPlayed) { introPlayed = true; undo.push(heroIntro()); }
+      undo.push(heroTitle(!introPlayed, ctx.conditions.phone));
+      introPlayed = true;
       undo.push(heroLoops());
       heroParallax(ctx.conditions.phone);
       undo.push(lockedText(ctx.conditions.phone));
@@ -67,18 +68,95 @@
     });
   });
 
-  /* 3.2 Intro, plays once */
-  function heroIntro() {
-    var split = new SplitText(headline.querySelector('h1'), { type: 'lines,words,chars', mask: 'lines' });
-    var len = linePath.getTotalLength();
-    function tidy() { split.revert(); linePath.removeAttribute('style'); }
-    gsap.timeline({ onComplete: tidy })
-      .from(split.chars, { yPercent: 110, rotation: 6, stagger: 0.018, duration: 0.9, ease: 'power4.out' }, 0)
-      .from('.hero-pills .pill', { scale: 0, stagger: 0.12, duration: 0.6, ease: 'back.out(2.2)' }, 0.7)
-      .fromTo(linePath, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 0.8)
-      .from('.hero-copy > *', { y: 24, autoAlpha: 0, duration: 0.7, stagger: 0.08 }, 0.9)
-      .from('.cast li', { yPercent: 115, stagger: 0.08, duration: 0.9, ease: 'back.out(1.4)' }, 1);
-    return tidy;
+  /* 3.2 The title is a waveform made of letters. It springs up from the baseline once, then keeps talking. */
+  var FLASH = ['#FF7BB5', '#FFC21A', '#1F3BFF', '#12A56B', '#8E4BFF', '#FF4A1C'];
+  var VOICE = ['#8E4BFF', '#1F3BFF', '#0E7C4A', '#FF4A1C']; /* colours a word may rest in: all reach 3:1 on paper */
+
+  function heroTitle(intro, phone) {
+    var h1 = headline.querySelector('h1'), pills = gsap.utils.toArray('.hero-pills .pill');
+    var split = new SplitText(h1, { type: 'words,chars', charsClass: 'ch' });
+    var loud = split.chars.filter(function (c) { return c.closest('.hl'); });
+    var rest = split.chars.filter(function (c) { return !c.closest('.hl'); });
+    var ink = getComputedStyle(h1).color, lead = getComputedStyle(h1.querySelector('.hl')).color;
+    var running = [], undo = [], visible = true;
+
+    function keep(anim) { running.push(anim); anim.paused(!visible); }
+
+    function talk() {
+      /* "languages" never stops talking */
+      loud.forEach(function (c) {
+        keep(gsap.to(c, { scaleY: gsap.utils.random(0.68, 0.86), duration: gsap.utils.random(0.28, 0.5), repeat: -1, yoyo: true, ease: 'sine.inOut', delay: gsap.utils.random(0, 0.4) }));
+      });
+      var colours = gsap.timeline({ repeat: -1 });
+      VOICE.forEach(function (colour, i) {
+        colours.to(loud, { color: colour, duration: 0.25, stagger: 0.06, ease: 'none' }, i * 2.4 + 1);
+      });
+      keep(colours);
+      /* a ripple runs through the other words, in a new colour each time */
+      var ripples = gsap.timeline({ repeat: -1 });
+      FLASH.forEach(function (colour, i) {
+        ripples.to(rest, {
+          keyframes: [
+            { scaleY: 0.42, color: colour, duration: 0.16, ease: 'power2.out' },
+            { scaleY: 1, duration: 0.8, ease: 'elastic.out(1, 0.4)' }
+          ], stagger: 0.028
+        }, i * 4.5 + 1.5).to(rest, { color: ink, duration: 0.45, ease: 'none', stagger: 0.028 }, i * 4.5 + 1.8);
+      });
+      ripples.to({}, { duration: 1.5 });
+      keep(ripples);
+    }
+
+    if (intro) {
+      var len = linePath.getTotalLength();
+      var tl = gsap.timeline({ onComplete: function () { linePath.removeAttribute('style'); talk(); } })
+        .from(split.chars, { scaleY: 0, rotation: 'random(-16, 16)', duration: 1.1, stagger: 0.026, ease: 'elastic.out(1, 0.5)' }, 0)
+        .fromTo(split.chars, { color: function (i) { return FLASH[i % FLASH.length]; } },
+          { color: function (i, c) { return c.closest('.hl') ? lead : ink; }, duration: 0.45, stagger: 0.026, ease: 'none' }, 0.4)
+        .from(pills, { scale: 0, stagger: 0.12, duration: 0.6, ease: 'back.out(2.2)' }, 0.7)
+        .fromTo(linePath, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut' }, 0.8)
+        .from('.hero-copy > *', { y: 24, autoAlpha: 0, duration: 0.7, stagger: 0.08 }, 0.9)
+        .from('.cast li', { yPercent: 115, stagger: 0.08, duration: 0.9, ease: 'back.out(1.4)' }, 1);
+      undo.push(function () { tl.progress(1, true).kill(); linePath.removeAttribute('style'); });
+    } else talk();
+
+    /* Letters hop away from the cursor */
+    if (!phone && matchMedia('(hover: hover)').matches) {
+      var hops = split.chars.map(function (c) {
+        return { el: c, y: gsap.quickTo(c, 'y', { duration: 0.35, ease: 'power3' }), r: gsap.quickTo(c, 'rotation', { duration: 0.35, ease: 'power3' }) };
+      });
+      var move = function (e) {
+        var box = headline.getBoundingClientRect();
+        hops.forEach(function (h) {
+          var w = h.el.offsetParent, x = h.el.offsetLeft + h.el.offsetWidth / 2, y = h.el.offsetTop + h.el.offsetHeight / 2;
+          while (w && w !== headline) { x += w.offsetLeft; y += w.offsetTop; w = w.offsetParent; }
+          var dx = x - (e.clientX - box.left), near = Math.max(0, 1 - Math.hypot(dx, y - (e.clientY - box.top)) / 170);
+          h.y(-26 * near); h.r(dx / 170 * 14 * near);
+        });
+      };
+      var leave = function () { hops.forEach(function (h) { h.y(0); h.r(0); }); };
+      var arm = gsap.delayedCall(intro ? 2.4 : 0, function () {
+        headline.addEventListener('pointermove', move);
+        headline.addEventListener('pointerleave', leave);
+      });
+      undo.push(function () { arm.kill(); headline.removeEventListener('pointermove', move); headline.removeEventListener('pointerleave', leave); });
+    }
+
+    /* Scrolling pulls the three lines apart, each pill riding its own line */
+    var pull = phone ? 24 : 90;
+    gsap.utils.toArray('h1 .ln').forEach(function (line, i) {
+      gsap.to([line, pills[i]], { x: i % 2 ? pull : -pull, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.4 } });
+    });
+
+    ScrollTrigger.create({ trigger: hero, start: 'top bottom', end: 'bottom top', onToggle: function (self) {
+      visible = self.isActive;
+      running.forEach(function (a) { a.paused(!visible); });
+    } });
+
+    return function () {
+      undo.forEach(function (f) { f(); });
+      running.forEach(function (a) { a.kill(); });
+      split.revert();
+    };
   }
 
   /* 3.3 Idle loops are CSS. This only moves the loud voice along the row. */

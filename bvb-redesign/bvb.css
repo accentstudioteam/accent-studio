@@ -52,6 +52,9 @@ a{color:inherit}
 .headline{position:relative;width:fit-content;max-width:100%}
 h1.display{font-size:clamp(3.2rem,11vw,11rem)}
 .hl{color:var(--lead)}
+h1 .ln{display:block}
+h1{font-kerning:none} /* so nothing shifts when the letters are split */
+h1 .ch{transform-origin:50% 88%} /* the Anton baseline: letters grow and duck from it */
 .hero-pills .pill{position:absolute;white-space:nowrap}
 .hero-pills .pill:nth-child(1){left:74%;top:4%}
 .hero-pills .pill:nth-child(2){left:76%;top:46%}
