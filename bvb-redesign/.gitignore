@@ -1,0 +1,2 @@
+# The root .gitignore skips art/ folders (moodboards). This one ships.
+!art/
