@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,11 +17,8 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0d0b08">
+<meta name="theme-color" content="#FFF4E4">
 <meta name="keywords" content="british voices bank, open voice dataset, african languages ai, under-represented languages, commonwealth languages dataset, uk ai inclusion, open voice archive, consensual voice data">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -31,876 +28,903 @@
   ]
 }
 </script>
+<!-- Runs before first paint so the hero never flashes. If GSAP has not arrived in 4s, show everything. -->
+<script>(function(d){d.className='js';setTimeout(function(){if(!window.gsap)d.className='no-js'},4000)})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* ============================================================
-   THE BRITISH VOICES BANK · MIDNIGHT STUDIO EDITION (lilac)
-   Same booth. Same grain. Lilac accent.
-   ============================================================ */
+/* British Voices Bank redesign. Tokens come from docs/bvb-redesign-plan.md, section 1. */
+
 :root{
-  --bg0:#0d0b08; --bg1:#121009; --card:#17140e; --card2:#1d1913;
-  --line:#2b2418; --line2:#221d13;
-  --ink:#f4eee1; --ink2:#c9bfad; --mut:#96897a; --faint:#6b6152;
-  --acc:#a78bfa; --acc2:#c4b5fd; --accink:#1a1028; --accdim:#231a36;
-  --live:#45e0a0;
-  --gold:#e0a24e; --goldb:#f0b866; --coral:#e08a5c; --green:#3ec392;
-  --disp:"Bricolage Grotesque",system-ui,sans-serif;
-  --sans:"Hanken Grotesk",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
-  --maxw:1240px; --pad:clamp(28px,5.5vw,44px);
-  --ease:cubic-bezier(.16,1,.3,1);
+  --display:'Anton','Arial Narrow',Impact,sans-serif;
+  --text:'Instrument Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --pad:clamp(24px,5.5vw,80px);
+  --line-w:14px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg0);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--acc);color:var(--accink)}
-a{color:inherit;text-decoration:none}
-img,svg,canvas{max-width:100%;height:auto}
-button{font-family:inherit;cursor:pointer}
 
-/* grain */
-body::after{content:"";position:fixed;inset:-50%;z-index:9999;pointer-events:none;opacity:.045;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grain 9s steps(6) infinite}
-@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-2%,2%)}40%{transform:translate(2%,-1%)}60%{transform:translate(-1%,-2%)}80%{transform:translate(1%,2%)}}
-
-.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
-.mono{font-family:var(--mono)}
-.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.stag>*{opacity:0;transform:translateY(30px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
-.stag.in>*{opacity:1;transform:none}
-.stag.in>*:nth-child(1){transition-delay:.04s}.stag.in>*:nth-child(2){transition-delay:.14s}
-.stag.in>*:nth-child(3){transition-delay:.24s}.stag.in>*:nth-child(4){transition-delay:.34s}
-.stag.in>*:nth-child(5){transition-delay:.44s}.stag.in>*:nth-child(6){transition-delay:.54s}
-
-/* ---------- nav ---------- */
-.nav{position:sticky;top:0;z-index:80;background:color-mix(in srgb,var(--bg0) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
-.nav-in{display:flex;align-items:center;gap:22px;height:68px}
-.brand{display:flex;align-items:center;gap:0;white-space:nowrap;flex-shrink:0}
-.brand-mark{height:26px;width:auto;display:block;flex-shrink:0}
-.brand-x{font-family:var(--disp);font-weight:800;font-size:.82rem;color:var(--faint);margin:0 10px;user-select:none}
-.brand-name{font-family:var(--disp);font-weight:700;font-size:.92rem;letter-spacing:-.015em;color:var(--ink)}
-.aud{display:flex;background:var(--card);border:1px solid var(--line);border-radius:100px;padding:3px;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
-.aud a{padding:7px 15px;border-radius:100px;color:var(--mut)}
-.aud a.on{background:var(--acc);color:var(--accink);font-weight:600}
-.sp{flex:1}
-.links{display:flex;gap:26px;font-size:.94rem;color:var(--ink2);margin-left:8px}
-.links a{position:relative;padding:4px 0}
-.links a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--acc);transition:width .3s var(--ease)}
-.links a:hover{color:var(--ink)}.links a:hover::after{width:100%}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:100px;font-weight:700;font-size:.98rem;padding:14px 26px;border:1px solid transparent;transition:transform .3s var(--ease),box-shadow .3s,background .2s,color .2s;min-height:44px}
-.btn .ar{transition:transform .3s var(--ease);display:inline-block}
-.btn:hover .ar{transform:translateX(5px)}
-.btn-a{background:var(--acc);color:var(--accink);box-shadow:0 10px 34px -12px color-mix(in srgb,var(--acc) 65%,transparent)}
-.btn-a:hover{transform:translateY(-2px)}
-.btn-g{border-color:var(--line);color:var(--ink);background:transparent}
-.btn-g:hover{border-color:var(--acc);color:var(--acc2)}
-.nav .btn{padding:10px 20px;font-size:.9rem}
-.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.15rem;align-items:center;justify-content:center}
-
-/* mobile menu */
-.menu{position:fixed;inset:0;z-index:120;background:var(--bg0);display:flex;flex-direction:column;padding:26px var(--pad) 40px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
-.menu.open{opacity:1;pointer-events:auto}
-.menu-top{display:flex;align-items:center;justify-content:space-between}
-.menu-x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.1rem}
-.menu-links{margin:auto 0;display:flex;flex-direction:column;gap:4px}
-.menu-links a{font-family:var(--disp);font-weight:800;font-size:clamp(2rem,9vw,2.9rem);letter-spacing:-.03em;padding:10px 0;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center;transform:translateY(24px);opacity:0;transition:opacity .5s var(--ease),transform .6s var(--ease)}
-.menu.open .menu-links a{opacity:1;transform:none}
-.menu.open .menu-links a:nth-child(1){transition-delay:.08s}.menu.open .menu-links a:nth-child(2){transition-delay:.15s}
-.menu.open .menu-links a:nth-child(3){transition-delay:.22s}.menu.open .menu-links a:nth-child(4){transition-delay:.29s}
-.menu.open .menu-links a:nth-child(5){transition-delay:.36s}
-.menu-links a span{font-family:var(--mono);font-size:.7rem;color:var(--faint);letter-spacing:.14em}
-.menu-foot{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:14px}
-
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:clip;border-bottom:1px solid var(--line2)}
-.hero-glow{position:absolute;width:640px;height:640px;border-radius:50%;filter:blur(120px);opacity:.12;background:var(--acc);top:-260px;right:-160px;pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,72px);align-items:center;padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(70px,10vh,120px)}
-.hero-grid>*{min-width:0}
-.kick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
-.onair{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);border:1px solid var(--line);border-radius:100px;padding:8px 15px;background:var(--card)}
-.onair i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:lamp 1.8s ease-in-out infinite}
-@keyframes lamp{0%,100%{opacity:1}50%{opacity:.45}}
-.kick .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
-h1{font-family:var(--disp);font-weight:800;font-size:clamp(2.9rem,7.4vw,6.4rem);line-height:.98;letter-spacing:-.04em;margin-bottom:26px;text-wrap:balance}
-h1 .it{font-style:italic;color:var(--acc);font-weight:700}
-.sub{font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--ink2);max-width:46ch;margin-bottom:34px}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
-.proof{display:flex;gap:10px 26px;flex-wrap:wrap;font-size:.86rem;color:var(--mut)}
-.proof b{color:var(--ink);font-weight:600}
-.proof span{display:inline-flex;align-items:center;gap:8px}
-.proof span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--acc)}
-
-/* hero exhibit */
-.hero-exhibit{position:relative;display:flex;justify-content:center;align-items:center}
-.voice-viz{width:100%;max-width:380px;aspect-ratio:1;position:relative}
-.voice-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line);opacity:.4}
-.voice-ring:nth-child(2){inset:15%;border-color:color-mix(in srgb,var(--acc) 30%,var(--line))}
-.voice-ring:nth-child(3){inset:30%;border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
-.voice-ring:nth-child(4){inset:34%;background:color-mix(in srgb,var(--acc) 8%,transparent);border-color:var(--acc)}
-.voice-center{position:absolute;inset:30%;border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center}
-.voice-num{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,5vw,3.8rem);color:var(--acc);line-height:1;letter-spacing:-.03em}
-.voice-lbl{font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:4px}
-.chip{position:absolute;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;background:var(--card2);border:1px solid var(--line);color:var(--ink2);border-radius:100px;padding:8px 14px;box-shadow:0 14px 34px -14px rgba(0,0,0,.7);animation:float 5.5s ease-in-out infinite;z-index:3;white-space:nowrap}
-.chip b{color:var(--acc);font-weight:600}
-.chip.c1{top:8%;left:-2%;animation-delay:.2s}
-.chip.c2{bottom:8%;right:-4%;animation-delay:1.4s}
-.chip.c3{top:42%;right:-8%;animation-delay:2.6s}
-.chip.c4{bottom:24%;left:-8%;animation-delay:3.8s}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-
-/* eq strip */
-.eq{display:flex;align-items:flex-end;gap:3px;height:56px;position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad);opacity:.5;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.eq i{flex:1;background:var(--acc);border-radius:2px 2px 0 0;height:16%;animation:eq 1.5s ease-in-out infinite;transform-origin:bottom}
-@keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-
-/* ---------- ticker ---------- */
-.ticker{border-block:1px solid var(--line2);background:var(--bg1);overflow:hidden;padding:15px 0}
-.ticker-in{display:flex;gap:0;white-space:nowrap;animation:tick 75s linear infinite;width:max-content}
-.ticker:hover .ticker-in{animation-play-state:paused}
-@keyframes tick{to{transform:translateX(-50%)}}
-.ticker span{font-family:var(--mono);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);padding:0 26px;display:inline-flex;align-items:center;gap:26px}
-.ticker span::after{content:"◆";color:var(--acc);font-size:.6rem}
-.ticker .hot{color:var(--ink)}
-
-/* ---------- sections ---------- */
-.sec{position:relative;padding:clamp(60px,9vh,116px) 0}
-.sec.tint{background:var(--bg1);border-block:1px solid var(--line2)}
-.ghost{position:absolute;top:clamp(10px,4vh,40px);right:var(--pad);font-family:var(--disp);font-weight:800;font-size:clamp(5rem,16vw,12rem);line-height:1;color:transparent;-webkit-text-stroke:1px var(--line);pointer-events:none;user-select:none}
-.eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);margin-bottom:18px;display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:26px;height:1px;background:var(--acc)}
-h2{font-family:var(--disp);font-weight:800;font-size:clamp(1.9rem,4.2vw,3.3rem);letter-spacing:-.035em;line-height:1.04;margin-bottom:18px;text-wrap:balance}
-h2 .it{font-style:italic;color:var(--acc);font-weight:700}
-.lead{font-size:clamp(1rem,1.3vw,1.18rem);color:var(--ink2);max-width:60ch}
-.shead-block{max-width:70ch;margin-bottom:clamp(34px,6vh,64px)}
-
-/* ---------- stats ---------- */
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(30px,5vh,50px)}
-.stat-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,38px);text-align:center;position:relative;overflow:clip;transition:transform .5s var(--ease),border-color .3s}
-.stat-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
-.stat-card .n{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,5vw,4rem);color:var(--acc);letter-spacing:-.03em;line-height:1;margin-bottom:10px}
-.stat-card .l{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);line-height:1.6}
-
-/* ---------- step cards ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px)}
-.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,38px);position:relative;overflow:clip;transition:transform .5s var(--ease),border-color .3s}
-.step:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
-.step .num{font-family:var(--disp);font-weight:800;font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px var(--faint);margin-bottom:18px}
-.step h3{font-family:var(--disp);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:10px}
-.step p{color:var(--ink2);font-size:.94rem;margin-bottom:16px}
-@media(min-width:901px){.steps.rq{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:900px){.steps.rq{grid-template-columns:1fr}}
-.steps.rq .step p:last-child{margin-bottom:0}
-.step .tg{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);border-top:1px dashed var(--line);padding-top:12px;display:block}
-
-/* ---------- language grid ---------- */
-.lang-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:clamp(28px,4vh,44px)}
-.lang{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
-.lang:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 40%,var(--line));box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
-.lang .name{font-family:var(--disp);font-weight:700;font-size:1.02rem;margin-bottom:6px;letter-spacing:-.01em}
-.lang .meta{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
-.lang .bar{height:5px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden}
-.lang .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:100px;transition:width 1.4s var(--ease) .4s}
-
-/* tiers (section 03) */
-.tier{margin-top:clamp(30px,4.5vh,50px)}
-.tier-eyebrow{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:6px}
-.tier h3{font-family:var(--disp);font-weight:800;font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.01em;margin-bottom:4px}
-.tier-intro{font-size:.92rem;color:var(--mut);max-width:72ch;line-height:1.6}
-.tier-note{font-size:.84rem;color:var(--faint);max-width:78ch;line-height:1.6;margin-top:12px}
-.pill-group{margin-top:18px}
-.pill-h{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
-.pill-row{display:flex;flex-wrap:wrap;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:100px;padding:8px 14px;font-size:.88rem;color:var(--ink2)}
-.pill .bm{font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accink);background:var(--acc);border-radius:100px;padding:3px 8px;font-weight:600;white-space:nowrap}
-.lang.in .bar i{width:var(--pct)}
-.growth{margin-top:clamp(28px,4vh,44px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;text-align:center}
-.growth .mile{display:flex;flex-direction:column;gap:6px}
-.growth .mile .v{font-family:var(--disp);font-weight:800;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--acc);letter-spacing:-.02em}
-.growth .mile .yr{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600}
-.growth .mile .d{font-size:.86rem;color:var(--mut)}
-
-/* ---------- audience cards ---------- */
-.aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px)}
-.aud-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3.4vw,38px);transition:transform .5s var(--ease),border-color .3s,box-shadow .4s;display:flex;flex-direction:column;gap:10px}
-.aud-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.aud-card .ic{font-size:1.6rem;margin-bottom:4px}
-.aud-card h3{font-family:var(--disp);font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
-.aud-card p{color:var(--ink2);font-size:.94rem}
-.aud-card .tg{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
-
-/* ---------- trust ---------- */
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
-.tr{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,38px);transition:transform .5s var(--ease),border-color .3s}
-.tr:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
-.tr .ic{font-size:1.4rem;margin-bottom:14px;display:block}
-.tr h3{font-family:var(--disp);font-weight:700;font-size:1.15rem;margin-bottom:8px;letter-spacing:-.01em}
-.tr p{font-size:.9rem;color:var(--mut)}
-
-/* ---------- roadmap ---------- */
-.road{position:relative;margin-top:clamp(28px,4vh,44px)}
-.road::before{content:"";position:absolute;left:23px;top:0;bottom:0;width:2px;background:var(--line)}
-.rd{display:flex;gap:24px;padding:20px 0;position:relative}
-.rd-dot{width:12px;height:12px;border-radius:50%;background:var(--line);border:2px solid var(--bg0);flex:none;margin-top:5px;z-index:1;transition:background .5s,box-shadow .5s;position:relative;left:18px}
-.rd.now .rd-dot{background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent),0 0 18px var(--acc)}
-.rd.done .rd-dot{background:var(--acc)}
-.rd-body{flex:1;padding-left:6px}
-.rd-date{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:4px}
-.rd h4{font-family:var(--disp);font-weight:700;font-size:1.15rem;letter-spacing:-.01em;margin-bottom:4px}
-.rd p{color:var(--mut);font-size:.92rem}
-
-/* ---------- CTA section ---------- */
-.join{position:relative;overflow:clip}
-.join .wrap{position:relative;z-index:2}
-.join-glow{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:720px;height:480px;background:var(--acc);opacity:.07;filter:blur(120px);border-radius:50%}
-.join h2{font-size:clamp(2.4rem,6vw,4.6rem);text-align:center}
-.join .lead{text-align:center;margin:0 auto 40px}
-.join-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);margin-top:clamp(28px,4vh,44px)}
-.join-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3.4vw,38px);display:flex;flex-direction:column;gap:12px;transition:transform .5s var(--ease),border-color .3s}
-.join-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
-.join-card h3{font-family:var(--disp);font-weight:700;font-size:1.2rem;letter-spacing:-.01em}
-.join-card p{color:var(--ink2);font-size:.94rem;flex:1}
-.join-card .btn{align-self:flex-start;font-size:.9rem;padding:11px 22px}
-
-/* ---------- form ---------- */
-.form-wrap{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,44px);max-width:560px;margin:clamp(34px,6vh,64px) auto 0}
-.form-wrap h3{font-family:var(--disp);font-weight:700;font-size:1.3rem;margin-bottom:6px;letter-spacing:-.01em}
-.form-wrap .note{color:var(--mut);font-size:.9rem;margin-bottom:20px}
-.field{margin-bottom:16px}
-.field label{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;font-weight:500}
-.field input,.field select{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg0);color:var(--ink);font-family:var(--sans);font-size:.95rem;outline:none;transition:border-color .2s}
-.field input:focus,.field select:focus{border-color:var(--acc)}
-.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2396897a' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-.hp{position:absolute;left:-9999px}
-.form-msg{font-size:.88rem;margin-top:14px;min-height:1.4em;font-family:var(--mono)}
-
-/* ---------- faq / accordion ---------- */
-.faq{max-width:760px;margin-top:clamp(28px,4vh,44px)}
-.faq details{border-bottom:1px solid var(--line);padding:4px 0}
-.faq summary{font-family:var(--disp);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.3rem);letter-spacing:-.015em;padding:22px 40px 22px 0;cursor:pointer;list-style:none;position:relative;transition:color .2s}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--mono);color:var(--acc);font-size:1.3rem;transition:transform .3s var(--ease)}
-.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
-.faq details[open] summary{color:var(--acc2)}
-.faq .a{padding:0 0 24px;color:var(--ink2);font-size:.97rem;max-width:60ch}
-
-/* ---------- footer ---------- */
-.foot{border-top:1px solid var(--line2);padding:clamp(40px,6vh,64px) 0 clamp(32px,4vh,48px);color:var(--mut);font-size:.88rem}
-.foot-grid{display:grid;grid-template-columns:1.2fr repeat(3,auto);gap:clamp(30px,5vw,60px);margin-bottom:32px}
-.foot .brand-mark{height:30px}
-.foot-col{display:flex;flex-direction:column;gap:9px}
-.foot-col .fh{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:4px;font-weight:600}
-.foot-col a{color:var(--mut)}.foot-col a:hover{color:var(--ink)}
-.foot-legal{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px;padding-top:20px;border-top:1px solid var(--line2);font-size:.82rem}
-.foot-legal a{color:var(--faint)}.foot-legal a:hover{color:var(--ink)}
-.foot-note{margin-top:16px;font-size:.8rem;color:var(--faint);max-width:72ch;line-height:1.7}
-
-/* ---------- cookie banner ---------- */
-.cc{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);width:min(560px,calc(100vw - 32px));background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px 20px;z-index:110;display:none;gap:14px;align-items:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);opacity:0;transition:opacity .4s,transform .5s var(--ease)}
-.cc.show{display:flex;opacity:1;transform:translate(-50%,0)}
-.cc p{font-size:.8rem;color:var(--ink2);flex:1}
-.cc p a{color:var(--acc);text-decoration:underline}
-.cc button{border-radius:100px;padding:9px 16px;font-size:.8rem;font-weight:600;border:none;min-height:38px}
-.cc .ok{background:var(--acc);color:var(--accink)}
-.cc .min{background:none;border:1px solid var(--line);color:var(--ink2)}
-
-/* ---------- responsive ---------- */
-@media(max-width:900px){
-  .steps{grid-template-columns:1fr 1fr}
-  .lang-grid{grid-template-columns:repeat(3,1fr)}
-  .trust{grid-template-columns:1fr}
-  .growth{grid-template-columns:1fr;text-align:left}
-  .foot-grid{grid-template-columns:1fr 1fr}
-  .aud-grid{gap:14px}
+:root{
+  --paper:#FFF4E4; --paper-2:#FFE6C7; --ink:#17130E;
+  --lead:#FF4A1C; --lead-ink:#FFF4E4; --pop:#1F3BFF;
+  --line:rgb(23 19 14 / .14);
+  --on-lead:var(--ink);   /* small text on lead: paper on tomato only reaches 3.1:1 */
 }
-@media(max-width:760px){
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.1rem/1.5 var(--text);overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.wrap{max-width:calc(1280px + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px}
+.skip:focus{top:16px}
+
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:0}
+.label{font:500 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+
+/* Tilt uses the separate rotate property, so GSAP can own transform. */
+.pill{display:inline-block;font:500 .72rem/1.25 var(--mono);text-transform:uppercase;letter-spacing:.12em;
+  background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:99px;padding:.7em 1.15em;rotate:var(--tilt,0deg)}
+.pill.rev{background:var(--paper);color:var(--ink)}
+
+/* Buttons share the pill's hand: mono capitals on a tilt. kinetic.js adds the movement. */
+.btn{display:inline-flex;align-items:center;gap:.9em;font:500 .86rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.1em;text-decoration:none;
+  min-height:52px;padding:.45em .5em .45em 1.4em;border-radius:99px;border:2px solid var(--ink);rotate:var(--tilt,0deg);cursor:pointer}
+.btn:not(:has(.arrow)){padding-inline:1.4em}
+.btn-lead{--tilt:-2deg;background:var(--lead);color:var(--on-lead)}
+.btn-ink{--tilt:2deg;background:var(--ink);color:var(--paper)}
+.btn .t{white-space:nowrap}
+.btn .arrow{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid currentColor;font:600 1.1rem/1 var(--text);letter-spacing:0}
+a.pill,.btn,.play,.acc summary{touch-action:manipulation}
+/* Plain hover: what you get with reduced motion, or without GSAP */
+@media (hover:hover){
+  a.pill:hover,.btn:hover,.play:hover{background:#FFC21A;color:var(--ink)}
+  .btn:hover .arrow{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+}
+a.pill:focus-visible,.btn:focus-visible,.play:focus-visible{background:#FFC21A;color:var(--ink)}
+.btn:focus-visible .arrow{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* ---------- Volunteer banner and cookie notice ---------- */
+.announce{position:relative;z-index:81;display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 72px 8px var(--pad);background:var(--lead);color:var(--on-lead);font-size:.95rem;font-weight:600;line-height:1.35;text-align:center}
+.announce a{text-decoration-thickness:2px;text-underline-offset:3px}
+.announce .btn{position:absolute;right:16px;top:50%;translate:0 -50%;justify-content:center;width:36px;min-height:36px;padding:0}
+.announce~main .hero{min-height:calc(100svh - 48px)}
+
+.cc{position:fixed;z-index:110;bottom:18px;left:50%;width:min(680px,calc(100vw - 32px));display:none;align-items:center;gap:20px 28px;padding:22px 26px;
+  background:var(--paper);border:2px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);translate:-50% 0}
+.cc.show{display:flex}
+.cc p{flex:1;font-size:.95rem}
+.cc .btns{display:flex;gap:26px}
+.cc .btn{min-height:46px;font-size:.78rem;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  .cc.show{animation:cc-in .5s cubic-bezier(.34,1.56,.64,1)}
+}
+@keyframes cc-in{from{opacity:0;translate:-50% 40px}}
+@media (max-width:759px){
+  .announce{padding-left:20px;font-size:.9rem;text-align:left}
+  .cc{flex-direction:column;align-items:stretch;padding:18px 20px 22px}
+  .cc .btns{justify-content:center;gap:20px}
+}
+
+/* ---------- Header and menu ---------- */
+/* Takes no height, so the hero starts under it. Only the row moves; the progress line stays. */
+.top{position:sticky;top:0;z-index:80;height:0}
+.nav{display:flex;align-items:center;gap:26px;padding-top:18px;pointer-events:none}
+.nav a,.nav button{pointer-events:auto}
+.nav>:nth-child(2){margin-left:auto}
+.nav .btn{white-space:nowrap}
+.links{display:flex;gap:26px}
+.links .pill{padding:1.1em 1.3em;text-decoration:none;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:.8em;padding:.75em 1.3em;border-radius:26px;text-decoration:none}
+.mark{flex:none;height:22px;width:auto}
+.nav-burger{display:none}
+.progress{position:absolute;left:0;right:0;top:0;height:4px;background:var(--lead);transform:scaleX(0);transform-origin:0 50%}
+
+/* The sheet opens as a circle from the burger. --bx and --by are set on open. */
+.menu{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;overflow-y:auto;background:var(--lead);color:var(--ink);
+  visibility:hidden;clip-path:circle(0px at var(--bx,90%) var(--by,44px));transition:clip-path .6s cubic-bezier(.86,0,.07,1),visibility 0s .6s}
+.menu.open{visibility:visible;clip-path:circle(150vmax at var(--bx,90%) var(--by,44px));transition-delay:0s}
+.menu-top,.menu-foot{width:100%;display:flex;align-items:center;justify-content:space-between;gap:26px;padding-top:18px;padding-bottom:18px}
+.menu-foot{padding-bottom:32px}
+.menu-links{width:100%;margin-top:auto;margin-bottom:auto}
+.menu-links li{overflow:hidden;border-bottom:2px solid var(--ink)}
+.menu-links a{display:flex;align-items:center;justify-content:space-between;padding:.16em 0 .12em;font:400 clamp(3rem,min(15vw,12svh),8rem)/1 var(--display);text-transform:uppercase;text-decoration:none;
+  translate:0 110%;transition:translate .6s cubic-bezier(.22,1,.36,1),color .2s,padding .3s}
+.menu.open .menu-links a{translate:0 0;transition-delay:calc(.25s + var(--i,0)*.05s),0s,0s}
+.menu-links li:nth-child(2){--i:1}.menu-links li:nth-child(3){--i:2}.menu-links li:nth-child(4){--i:3}
+.menu-links a:focus-visible{outline-offset:-6px;padding-left:.2em}
+@media (hover:hover){.menu-links a:hover{color:var(--paper);padding-left:.2em}}
+@media (max-width:1279px){
   .links{display:none}
-  .burger{display:flex}
-  .hero-grid{grid-template-columns:1fr}
-  .hero-exhibit{margin-top:30px}
-  .voice-viz{max-width:300px}
-  .stat-row{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-  .lang-grid{grid-template-columns:1fr 1fr}
-  .aud-grid{grid-template-columns:1fr}
-  .join-grid{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr;gap:28px}
-  .brand-mark{height:22px}
-  .brand-name{font-size:.82rem}
-  .chip{font-size:.58rem;padding:6px 10px}
-  .sec{padding:clamp(44px,7vh,80px) 0}
+  .nav-reg{margin-left:auto}
+  .nav-burger{display:block}
 }
-@media(max-width:480px){
-  .brand-name{display:none}
-  .brand-x{display:none}
-  .cc{flex-direction:column;align-items:stretch;text-align:center}
-  .cc .btns{display:flex;gap:10px}
-  .cc button{flex:1}
-  .lang-grid{grid-template-columns:1fr}
-  .nav .btn{padding:8px 14px;font-size:.82rem}
-  .cta .btn{padding:12px 20px;font-size:.9rem;width:100%;justify-content:center}
-  .form-wrap{padding:20px}
-  .stat-card{padding:20px 16px}
-  .growth{padding:20px 16px}
-  h1{font-size:clamp(2.4rem,10vw,3.2rem)}
-  h2{font-size:clamp(1.6rem,6vw,2.2rem)}
-  .voice-viz{max-width:240px}
-  .chip{display:none}
-  .foot-legal{flex-direction:column;gap:10px}
+@media (max-width:759px){
+  .nav-reg{display:none}
+  .nav-burger{margin-left:auto}
+  .brand{padding:.7em 1.1em;gap:.6em}
+  .brand .t{max-width:12em}
 }
-@media(max-width:360px){
-  .brand-mark{height:19px}
-  .nav-in{gap:10px}
-  h1{font-size:2.2rem}
+@media (max-width:359px){.nav .btn .arrow{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:clip;display:flex;flex-direction:column;min-height:100svh}
+.hero-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-line path{fill:none;stroke:var(--lead);stroke-width:var(--line-w);stroke-linecap:round;stroke-linejoin:round}
+.hero-in{position:relative;width:100%;flex:1;display:flex;flex-direction:column;padding-top:112px}
+.kick{display:flex;flex-wrap:wrap;gap:.4em 2em;margin-bottom:22px}
+.headline{position:relative;width:fit-content;max-width:100%}
+h1.display{font-size:clamp(3.2rem,11vw,11rem)}
+.hl{color:var(--lead)}
+h1 .ln{display:block}
+h1{font-kerning:none} /* so nothing shifts when the letters are split */
+h1 .ch{transform-origin:50% 88%} /* the Anton baseline: letters grow and duck from it */
+.hero-pills .pill{position:absolute;white-space:nowrap}
+.hero-pills .pill:nth-child(1){left:74%;top:4%}
+.hero-pills .pill:nth-child(2){left:76%;top:46%}
+.hero-pills .pill:nth-child(3){left:-1%;top:97%}
+.hero-row{margin-top:auto}
+.headline{margin-bottom:clamp(84px,6vw,110px)}
+.hero-copy{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 56px}
+.sub{flex:1 1 420px;max-width:68ch;font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:18px 26px}
+
+/* Seven speakers fit at 1440 and the eighth is cut by the edge, so the row reads as a strip. Drag, swipe or arrow keys.
+   The bottom padding lets the drawn torsos run on under the curved band. */
+.cast{--w:clamp(172px,12.1vw,236px);position:relative;display:flex;gap:12px;overflow:auto hidden;scrollbar-width:none;
+  padding:30px max(var(--pad),calc((100% - 1280px)/2)) calc(var(--w)*.41)}
+.cast::-webkit-scrollbar{display:none}
+.cast li{flex:0 0 var(--w)}
+.cast:focus-visible{outline-offset:-6px}
+.cast.drag{cursor:grabbing;user-select:none}
+.spk{display:block;width:100%;aspect-ratio:240/300;overflow:visible}
+.hop{position:relative;transition:translate .45s cubic-bezier(.34,1.56,.64,1)}
+.hop .pill{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:max-content;max-width:94%;text-align:center;border-radius:22px;transition:opacity .2s,scale .45s cubic-bezier(.34,1.56,.64,1)}
+.spk-back{transform-origin:120px 150px;transition:rotate .45s cubic-bezier(.34,1.56,.64,1)}
+.spk-ink2,.spk-smile{visibility:hidden}
+.spk-bar,.spk-eye{transform-box:fill-box;transform-origin:center}
+
+@media (hover:hover) and (min-width:760px){
+  .hop .pill{opacity:0;scale:.6}
+  .cast li:hover .pill{opacity:1;scale:1}
 }
+@media (hover:hover) and (min-width:760px) and (prefers-reduced-motion:no-preference){
+  .cast li:hover .hop{translate:0 -14px}
+  .cast li:hover .spk-back{rotate:8deg}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Hidden until the intro takes over */
+  .js .hero:not(.ready) :is(h1,.hero-pills,.hero-copy,.cast,.hero-line),.js .top:not(.ready) .nav{visibility:hidden}
+  .spk-fig{animation:bob 3.2s ease-in-out var(--wait,0s) infinite}
+  .spk-eye{animation:blink var(--blink,5s) linear infinite}
+  .spk-bar{animation:talk .7s ease-in-out infinite alternate}
+  .spk-bar:nth-child(2){animation-duration:.52s;animation-delay:-.3s}
+  .spk-bar:nth-child(3){animation-duration:.61s;animation-delay:-.15s}
+  .spk-bar:nth-child(4){animation-duration:.45s;animation-delay:-.4s}
+  .spk-bar:nth-child(5){animation-duration:.78s;animation-delay:-.2s}
+  /* Line boil: two drawings of the same ink, swapped like animation frames */
+  .spk-ink{animation:boil .7s step-end var(--wait,0s) infinite}
+  .spk-ink2{animation-name:boil2}
+  .spk{--quiet:.45;--loud:1.1}
+  .spk-open{transform-box:fill-box;transform-origin:50% 0;animation:chat .42s ease-in-out infinite alternate}
+  .spk-sound{transition:opacity .25s}
+  .js .spk.loud .spk-smile,.js .spk:not(.loud) .spk-open{visibility:hidden}
+  .js .spk:not(.loud) .spk-sound{opacity:0}
+  .js .spk:not(.loud) .spk-smile{visibility:visible}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@keyframes chat{from{transform:scaleY(.45)}}
+@keyframes boil{50%{visibility:hidden}}
+@keyframes boil2{0%{visibility:hidden}50%{visibility:visible}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
+@keyframes talk{from{transform:scaleY(var(--quiet,.4))}to{transform:scaleY(var(--loud,.75))}}
+
+@media (max-width:759px){
+  :root{--line-w:8px}
+  .headline{margin-bottom:84px}
+  .hero-pills .pill:nth-child(1){left:auto;right:0;top:-13%}
+  .hero-pills .pill:nth-child(2){left:auto;right:0;top:58%}
+  .hero-pills .pill:nth-child(3){top:104%}
+  .sub{flex-basis:100%}
+  .cast{--w:190px;gap:10px;scroll-snap-type:x proximity;scroll-padding:var(--pad)}
+  .cast li{scroll-snap-align:start}
+}
+
+/* ---------- Curved band ---------- */
+.band{position:relative;z-index:5;margin:-145px 0 -95px;overflow-x:clip;pointer-events:none}
+.band svg{display:block;position:relative;left:50%;width:max(1200px,112vw);translate:-50% 0;rotate:-3deg;overflow:visible}
+.band path{fill:none;stroke:var(--lead);stroke-width:96}
+.band text{font:400 46px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;fill:var(--ink);white-space:pre}
+.band .d{font-size:24px;fill:var(--paper)}
+@media (max-width:759px){.band{margin:-120px 0 -70px}}
+
+/* ---------- The gap ---------- */
+/* Plain paper, not paper-2: tomato on paper-2 only reaches 2.8:1 */
+.gap{background:var(--paper)}
+.gap-head{padding-top:clamp(72px,12vw,180px)}
+.gap-head .label{margin-bottom:22px}
+h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
+.lock{min-height:100svh;display:grid;align-items:center;background:var(--paper);overflow:clip}
+.lock-in{position:relative;width:100%;padding-top:110px;padding-bottom:110px}
+.lock-text{font-weight:600;font-size:clamp(1.8rem,4.4vw,4rem);line-height:1.16;letter-spacing:-.015em;text-align:center;max-width:22ch;margin:0 auto}
+.word{opacity:var(--seen,1);color:color-mix(in srgb,var(--ink) var(--read,100%),var(--lead))}
+.lock-pills .pill{position:absolute;max-width:270px;text-align:center;border-radius:24px}
+.lock-pills .pill:nth-child(1){left:9%;top:6px}
+.lock-pills .pill:nth-child(2){right:9%;top:0}
+.lock-pills .pill:nth-child(3){left:20%;bottom:6px}
+@media (max-width:759px){
+  .gap-head{padding-top:110px}
+  .lock-in{padding-top:110px;padding-bottom:156px}
+  .lock-pills .pill{max-width:230px}
+  .lock-pills .pill:nth-child(1){left:16px;top:20px}
+  .lock-pills .pill:nth-child(2){right:16px;top:auto;bottom:90px}
+  .lock-pills .pill:nth-child(3){left:16px;bottom:8px}
+}
+
+/* ---------- Every section after the gap ---------- */
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.tint{background:var(--paper-2)}
+.tint .hl{color:var(--pop)} /* tomato fails on paper-2 */
+.head{margin-bottom:clamp(40px,5vw,72px)}
+.head .label{margin-bottom:22px}
+.lead{max-width:60ch;margin-top:28px;font-size:clamp(1.15rem,1.6vw,1.45rem)}
+.small{max-width:68ch;font-size:1rem}
+h3{margin:0}
+h3.display{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1}
+ol{margin:0;padding:0;list-style:none}
+p a{text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* Reveals: bvb.js adds .in once. Hidden only while scripts and motion are both on. */
+.tilts>:nth-child(odd){--tilt:-1.2deg}
+.tilts>:nth-child(even){--tilt:1deg}
+@media (prefers-reduced-motion:no-preference){
+  .js :is(.rise,.fade,.type):not(.in){opacity:0}
+  .rise.in{animation:rise .75s cubic-bezier(.34,1.4,.64,1) calc(var(--i,0)*80ms) backwards}
+  .fade.in{animation:fade .7s cubic-bezier(.22,1,.36,1) backwards}
+  .type.in{animation:type .5s steps(18) backwards}
+}
+@keyframes rise{from{opacity:0;translate:0 40px;rotate:0deg}}
+@keyframes fade{from{opacity:0;translate:0 24px}}
+@keyframes type{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-bottom:clamp(60px,8vw,120px)}
+.stats .card:nth-child(1){background:#FFC21A}.stats .card:nth-child(2){background:#FF7BB5}.stats .card:nth-child(3){background:#BFD4FF}
+
+/* ---------- The drawn line. bvb.js draws it from where the stops sit. ---------- */
+.path{position:relative;padding:60px 0 40px}
+.path-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.path-line path{fill:none;stroke:var(--lead);stroke-width:var(--line-w);stroke-linecap:round;stroke-linejoin:round}
+.path-line .ghost{opacity:.18}
+.path-line .node{fill:var(--paper);stroke:var(--ink);stroke-width:3;transition:fill .3s}
+.path-line .node.on{fill:#FFC21A}
+.path-line .tip{fill:var(--lead);stroke:var(--ink);stroke-width:3}
+.stop{position:relative;width:40%;padding-bottom:clamp(70px,8vw,120px)}
+.stop:nth-of-type(even){margin-left:60%}
+.stop:last-child{padding-bottom:20px}
+.stop .num{font-size:clamp(3.4rem,6vw,6rem);color:var(--lead);line-height:.95}
+.stop h3{margin:6px 0 16px}
+.stop p{max-width:52ch}
+.stop .pill{margin-top:20px;border-radius:22px}
+
+/* ---------- The question pile ---------- */
+.qs{overflow-x:clip}
+.roll{display:none}
+.pile{display:grid;gap:26px}
+.card.q{--c:var(--paper);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr);gap:20px 40px;background:var(--c);padding:clamp(24px,3vw,40px)}
+.card.q:nth-child(2){--c:#FFC21A}.card.q:nth-child(3){--c:#BFD4FF}
+.q .num{font-size:clamp(3rem,5vw,4.6rem);margin-bottom:12px}
+.q h3{font:600 clamp(1.3rem,1.9vw,1.7rem)/1.22 var(--text);letter-spacing:-.01em}
+.q-text{display:grid;gap:.85em;align-content:start;font-size:1.06rem}
+.qs.stacked{min-height:100svh;display:grid;align-items:center}
+.stacked .qs-in{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center}
+.stacked .roll{display:grid;overflow:hidden;font-size:clamp(7rem,11vw,11rem);line-height:1.05}
+.stacked .roll span{grid-area:1/1}
+.stacked .pile{isolation:isolate}
+.stacked .q{grid-area:1/1;transition:none;will-change:transform}
+.stacked .q .num{display:none}
+.stacked .q:hover{translate:none;box-shadow:none}
+.tight .card.q{padding:22px 30px}.tight .q-text{font-size:.92rem;line-height:1.45}.tight .q h3{font-size:1.3rem}
+.closing{max-width:18ch;font-size:clamp(2.4rem,6.4vw,6rem);margin:clamp(40px,5vw,80px) 0 34px}
+
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card.panel{display:flex;align-items:flex-end;min-height:clamp(300px,32vw,440px);padding:clamp(28px,3.6vw,52px);font-weight:500;font-size:clamp(1.2rem,1.75vw,1.6rem);line-height:1.4}
+.panel:not(.dark){background:#FFC21A}
+
+@media (max-width:759px){
+  .stats,.panels,.card.q{grid-template-columns:minmax(0,1fr)}
+  .card.panel{min-height:0}
+  .stop,.stop:nth-of-type(even){width:auto;margin-left:0;padding-left:46px}
+}
+
+/* ---------- The archive: two strips of the same size and weight ---------- */
+.strip{padding:30px 0}
+.strip-head{width:100%;margin-bottom:30px}
+.strip-head .label{margin-bottom:10px}
+.strip-head p{margin-top:12px;max-width:60ch}
+.strip-view{overflow:auto hidden;scroll-snap-type:x proximity;scroll-padding:var(--pad);scrollbar-width:none;padding:14px 0 18px}
+.strip-view::-webkit-scrollbar{display:none}
+.strip-view:focus-visible{outline-offset:-4px}
+.track{display:flex;gap:26px;width:max-content;padding:0 max(var(--pad),calc((100vw - 1280px)/2))}
+.who{flex:none;width:300px;display:flex;flex-direction:column;scroll-snap-align:start;background:var(--c);border:2px solid var(--ink);border-radius:28px;overflow:hidden}
+.who-art{height:310px;display:grid;align-items:end;padding:0 26px;overflow:hidden}
+.who .spk-back{display:none}
+.who-name{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:16px;min-height:136px;padding:18px 20px 20px;background:var(--paper);border-top:2px solid var(--ink)}
+h4{margin:0}
+.who h4{font-size:2rem;line-height:1}
+.wave{height:100%;display:flex;align-items:center;justify-content:space-between}
+.wave i{width:14px;height:62%;border-radius:99px;background:var(--ink)}
+.wave i:nth-child(odd){height:34%}.wave i:nth-child(3n+2){height:78%}.wave i:nth-child(5n+1){height:18%}
+@media (prefers-reduced-motion:no-preference){
+  .wave i{animation:talk .62s ease-in-out infinite alternate;--quiet:.45;--loud:1.08}
+  .wave i:nth-child(even){animation-duration:.48s}.wave i:nth-child(3n){animation-duration:.77s;animation-delay:-.3s}
+}
+/* Art that is off screen holds still */
+.asleep *{animation-play-state:paused!important}
+.strip.pinned{min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow-x:clip}
+.pinned .strip-view{overflow:visible}
+
+.groups{display:grid;gap:44px;padding-top:50px;padding-bottom:50px}
+.groups .label{margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:12px 10px}
+.pills .pill{font-size:.8rem}
+.bm{display:inline-block;margin:-.2em -.5em -.2em .5em;padding:.25em .7em;border-radius:99px;background:#FFC21A;color:var(--ink);font-size:.72rem}
+.group .small{margin-top:16px}
+.miles{padding-top:60px;padding-bottom:0}
+.miles .n{font-size:clamp(2.6rem,4.4vw,4.4rem);margin-top:14px}
+
+/* ---------- Topic cards: audiences, benchmark, trust ---------- */
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.topics.three{grid-template-columns:repeat(3,1fr)}
+.topic{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.card.topic{padding:clamp(24px,2.6vw,38px)}
+.topic h3.display{font-size:clamp(1.8rem,2.7vw,2.6rem)}
+.topic .pill{margin-top:auto;border-radius:22px}
+.topic .ico{width:72px;height:72px}
+.bright .topic:nth-child(1){background:#BFD4FF}.bright .topic:nth-child(2){background:#FFC21A}.bright .topic:nth-child(3){background:#FF7BB5}.bright .topic:nth-child(4){background:#FF8A1F}
+
+.blocks{display:grid;gap:26px;padding-top:clamp(60px,7vw,110px)}
+.blocks h3.display{margin-bottom:22px}
+.blocks p{max-width:74ch}
+.blocks .card{padding:clamp(26px,3.6vw,52px)}
+.blocks .card:hover{translate:none;box-shadow:none}
+#why-now{padding-bottom:40px}
+#why-now>p{margin-top:26px}
+.strong{font-weight:700;font-size:1.3rem;line-height:1.35}
+.blocks .card .strong{margin-top:18px;color:#FFC21A}
+.source-pills{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.source-pills .pill{text-transform:none;letter-spacing:.02em}
+#results-data{margin-top:24px;padding:28px 20px;border:2px dashed var(--ink);border-radius:20px;text-align:center}
+/* Links in running text: the underline redraws on hover */
+@media (hover:hover){
+  .source p a,.q a,#why-now>p a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat}
+  .source p a:hover,.q a:hover,#why-now>p a:hover{animation:under .5s cubic-bezier(.22,1,.36,1)}
+}
+@keyframes under{from{background-size:0 2px}to{background-size:100% 2px}}
+
+/* ---------- Roadmap ---------- */
+.when{margin:0!important}
+#roadmap .stop{padding-bottom:clamp(60px,7vw,100px)}
+#roadmap .stop h3{margin-top:18px}
+.node.now{animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{stroke-width:3;stroke-opacity:1}to{stroke-width:34;stroke-opacity:0}}
+
+@media (max-width:999px){.topics.three{grid-template-columns:1fr}}
+@media (max-width:759px){
+  .topics{grid-template-columns:minmax(0,1fr)}
+  .who{width:min(300px,78vw)}
+  .source-pills{align-items:flex-start}
+}
+
+/* ---------- Register ---------- */
+#register{background:var(--lead)}
+#register .hl{color:var(--paper)}
+#register .topic .btn{margin-top:auto}
+.card.form-card{--acc:#0B6B3F;--coral:#B3260B;--mut:var(--ink);margin-top:40px;padding:clamp(24px,4vw,60px)}
+.card.form-card:hover{translate:none;box-shadow:none}
+.form-card h3{margin-bottom:14px}
+.form-card form{display:grid;grid-template-columns:1fr 1fr;gap:24px 26px;margin-top:32px}
+.field{display:grid;gap:10px;align-content:start}
+.field label{font:500 .78rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.field :is(input,select){width:100%;min-height:56px;padding:12px 18px;font:500 1.05rem/1.3 var(--text);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:18px}
+.field input::placeholder{color:#6B6258;opacity:1}
+.field :is(input,select):focus-visible{background:#FFF4E4;outline-offset:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-card .btn{justify-self:start}
+.btn:disabled{opacity:.6;cursor:default}
+.form-msg{grid-column:1/-1;min-height:1.5em;font-weight:600}
+
+/* ---------- Contribute ---------- */
+.listen{display:grid;grid-template-columns:minmax(200px,3fr) minmax(0,8fr);gap:clamp(30px,5vw,80px);align-items:start}
+.ear{position:sticky;top:120px}
+.ear .spk{overflow:hidden;border-radius:28px}
+
+/* ---------- Footer ---------- */
+.foot{position:relative;overflow:clip;padding:clamp(70px,9vw,130px) 0 34px;background:var(--lead);color:var(--ink)}
+.foot>*{position:relative}
+.foot>.foot-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.foot-line path{fill:none;stroke:#FF7A55;stroke-width:var(--line-w);stroke-linecap:round}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.foot-grid p{max-width:34ch;margin-top:20px;font-weight:500}
+.foot-grid .label{margin-bottom:14px}
+.foot-grid li a{display:inline-block;padding:5px 0;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 92%/0 2px no-repeat;transition:background-size .3s}
+.foot-grid li a:is(:hover,:focus-visible){background-size:100% 2px}
+.foot-name{margin:clamp(50px,7vw,100px) 0 28px;font-size:10vw;line-height:1.05;white-space:nowrap;font-kerning:none}
+.foot-name span{display:inline-block}
+.foot-legal{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.92rem;font-weight:500}
+
+@media (max-width:759px){
+  .form-card form,.listen{grid-template-columns:minmax(0,1fr)}
+  .ear{position:static;width:190px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid>:first-child{grid-column:1/-1}
+}
+
+/* ---------- Components (all shown on cast.html) ---------- */
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:28px;rotate:var(--tilt,0deg);transition:translate .2s,rotate .25s,box-shadow .2s}
+.card.tint{background:var(--paper-2)}
+.card.dark{background:var(--ink);color:var(--paper)}
+
+/* Speaker card: the drawing is cut by the card edge, the label sits on the chest */
+.spk-card{position:relative;background:var(--paper-2);border:2px solid var(--ink);border-radius:28px;overflow:hidden;padding:20px 12px 0;transition:translate .2s,box-shadow .2s}
+.spk-card>.pill{position:absolute;left:14px;bottom:16px;max-width:calc(100% - 28px);border-radius:22px}
+.spk-card[data-clip]>.pill{max-width:calc(100% - 98px)}
+
+/* Play button. Only rendered by script when the card has a data-clip. */
+.play{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:56px;height:56px;padding:0;border:2px solid var(--paper);border-radius:50%;background:var(--ink);color:var(--paper);cursor:pointer}
+.play svg{width:22px;height:22px;fill:currentColor}
+.play[hidden]{display:none}
+.play::before{content:'';position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(var(--lead) var(--done,0deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent 88%,#000 90%);mask:radial-gradient(closest-side,transparent 88%,#000 90%)}
+.who{position:relative}
+.speaking{--loud:1.35;--quiet:.5}
+.js .speaking .spk .spk-sound{opacity:1}.js .speaking .spk .spk-open{visibility:visible}.js .speaking .spk .spk-smile{visibility:hidden}
+
+.stat .n{font:400 clamp(3.4rem,6vw,6rem)/.95 var(--display)}
+.stat .l{margin-top:14px;font-weight:500}
+
+/* Source row: ruled line, text, then the source as a pill */
+.sources{border-top:2px solid var(--ink)}
+.source{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:20px 0;border-bottom:2px solid var(--ink)}
+.source p{max-width:68ch}
+.source a.pill{flex:none;max-width:260px;text-align:center;text-decoration:none;border-radius:22px}
+
+.acc{border:2px solid var(--ink);border-radius:28px;background:var(--paper);margin-bottom:10px;overflow:hidden}
+.acc{transition:background-color .3s}
+.acc[open]:not(.closing){background:var(--paper-2)}
+.acc summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 20px 20px 28px;font-weight:600;font-size:1.2rem;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc .plus{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 1.5rem/1 var(--text);}
+.acc .plus::before{content:'+';display:block;transition:rotate .5s cubic-bezier(.34,1.8,.64,1)}
+.acc[open]:not(.closing) .plus::before{rotate:45deg}
+.acc summary:focus-visible{outline-offset:-6px;border-radius:28px}
+.acc .a{padding:0 28px 26px;max-width:calc(68ch + 56px)}
+
+@media (hover:hover) and (min-width:760px){
+  .card:hover,.spk-card:hover{translate:-3px -3px;rotate:0deg;box-shadow:6px 6px 0 var(--ink)}
+}
+@media (max-width:759px){
+  .source{flex-direction:column;align-items:flex-start}
+}
+
+/* Method icons: 44px, sitting between two words of a heading */
+.ico{display:inline-block;width:44px;height:44px;overflow:visible;vertical-align:-.2em}
+.ico-tick{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .ico-tick{animation:ico-tick 2s ease-in-out infinite}
+  .ico-sweep{animation:ico-sweep 2s ease-in-out infinite alternate}
+  .ico-drop{animation:ico-drop 2s cubic-bezier(.5,0,.6,1) infinite}
+  .ico-lift{transform-box:fill-box;transform-origin:0 100%;animation:ico-lift 2s ease-in-out infinite}
+}
+@keyframes ico-tick{0%,10%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}
+@keyframes ico-sweep{from{transform:translateX(-20px)}to{transform:translateX(26px)}}
+@keyframes ico-drop{0%{transform:translateY(-26px);opacity:0}15%{transform:translateY(-22px);opacity:1}50%{transform:translateY(6px)}58%{transform:translateY(0)}66%,85%{transform:translateY(4px);opacity:1}100%{transform:translateY(34px);opacity:0}}
+@keyframes ico-lift{0%,20%{transform:translateY(9px)}45%,80%{transform:translateY(-3px) rotate(-9deg)}100%{transform:translateY(9px)}}
+
+/* Kinetic touches (kinetic.js) */
+.kch{transform-origin:50% 80%}
+.burst{position:fixed;left:0;top:0;z-index:130;width:7px;border-radius:99px;pointer-events:none}
 </style>
+<script defer src="/vendor/gsap/gsap.min.js"></script>
+<script defer src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/gsap/SplitText.min.js"></script>
+<script defer src="/british-voices-bank.js"></script>
 </head>
 <body>
 
-<a class="sr" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ========== ANNOUNCEMENT BANNER ========== -->
-<div class="announce" id="announce" style="background:#a78bfa;color:#1a1028;text-align:center;padding:10px var(--pad);font-size:.9rem;font-weight:600;position:relative;z-index:81">
-  Help our case study: <a href="/bvb/volunteer" style="color:#1a1028;text-decoration:underline">lend your voice to fairer speech recognition</a>. About 12 minutes, no sign-up needed.
-  <button onclick="this.parentElement.remove()" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:#1d1204;font-size:1.1rem;cursor:pointer;padding:4px" aria-label="Dismiss">✕</button>
+<!-- VOLUNTEER BANNER -->
+<div class="announce" id="announce">
+  <p>Help our case study: <a href="/bvb/volunteer">lend your voice to fairer speech recognition</a>. About 12 minutes, no sign-up needed.</p>
+  <button class="btn btn-ink" type="button" onclick="this.parentElement.remove()" aria-label="Dismiss"><span class="t">✕</span></button>
 </div>
 
-<!-- ========== NAV ========== -->
-<nav class="nav" role="navigation" aria-label="Main">
-<div class="wrap nav-in">
-  <a class="brand" href="/" aria-label="Accent Studio × The British Voices Bank">
-    <svg class="brand-mark" viewBox="0 0 94 86" height="26" aria-hidden="true"><path fill="var(--acc)" fill-rule="evenodd" d="M38 0 L56 0 L94 70 L83 86 L11 86 L0 70 Z M52.03 29.72 A15 15 0 0 1 62.96 47.91 L59.57 61.49 A15 15 0 0 1 45.92 72.83 L42.64 86 L33.36 86 L37.19 70.66 A15 15 0 0 1 30.46 54.23 L33.85 40.65 A15 15 0 0 1 52.03 29.72 Z"/></svg>
-    <span class="brand-x" aria-hidden="true">×</span>
-    <span class="brand-name">The British Voices Bank</span>
-  </a>
-  <span class="sp"></span>
-  <div class="links">
-    <a href="#gap">The gap</a>
-    <a href="#how">How it works</a>
-    <a href="#archive">The archive</a>
-    <a href="#roadmap">Roadmap</a>
-  </div>
-  <a class="btn btn-a" href="#register">Register interest <span class="ar">→</span></a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
-</div>
-</nav>
-
-<!-- mobile menu -->
-<div class="menu" id="menu" role="dialog" aria-hidden="true">
-<div class="wrap">
-  <div class="menu-top">
-    <a class="brand" href="/" aria-label="Accent Studio × The British Voices Bank">
-      <svg class="brand-mark" viewBox="0 0 94 86" height="22" aria-hidden="true"><path fill="var(--acc)" fill-rule="evenodd" d="M38 0 L56 0 L94 70 L83 86 L11 86 L0 70 Z M52.03 29.72 A15 15 0 0 1 62.96 47.91 L59.57 61.49 A15 15 0 0 1 45.92 72.83 L42.64 86 L33.36 86 L37.19 70.66 A15 15 0 0 1 30.46 54.23 L33.85 40.65 A15 15 0 0 1 52.03 29.72 Z"/></svg>
-      <span class="brand-x" aria-hidden="true">×</span>
-      <span class="brand-name">The British Voices Bank</span>
-    </a>
-    <button class="menu-x" id="menuX" aria-label="Close menu">✕</button>
-  </div>
-  <div class="menu-links">
-    <a href="#gap">The gap <span>01</span></a>
-    <a href="#how">How it works <span>02</span></a>
-    <a href="#archive">The archive <span>03</span></a>
-    <a href="#roadmap">Roadmap <span>04</span></a>
-    <a href="#register">Register interest <span>→</span></a>
-  </div>
-  <div class="menu-foot">
-    <a class="btn btn-a" href="#register" style="width:100%;justify-content:center">Register interest <span class="ar">→</span></a>
-  </div>
-</div>
-</div>
-
-<!-- ========== HERO ========== -->
-<header class="hero" id="main">
-<div class="hero-glow"></div>
-<div class="wrap hero-grid">
-  <div>
-    <div class="kick">
-      <div class="onair"><i></i> The British Voices Bank</div>
-      <span class="tag">Open voice data</span>
-    </div>
-    <h1>Open data for<br>the <span class="it">languages</span><br>the world forgot.</h1>
-    <p class="sub">We are finding out how speech recognition fails on British accents, dialects and second-language English when the words are clinical. The corpus and the benchmark are what that work produces, to be released openly for anyone to use.</p>
-    <div class="cta">
-      <a class="btn btn-a" href="#register">Register interest <span class="ar">→</span></a>
-      <a class="btn btn-g" href="#how">How it works <span class="ar">→</span></a>
-    </div>
-    <div class="proof">
-      <span><b>CC BY 4.0 · Planned</b></span>
-      <span><b>Consent-first</b></span>
-      <span><b>Linguist verified</b></span>
-    </div>
-  </div>
-  <div class="hero-exhibit" aria-hidden="true">
-    <div class="voice-viz">
-      <div class="voice-ring"></div>
-      <div class="voice-ring"></div>
-      <div class="voice-ring"></div>
-      <div class="voice-ring"></div>
-      <div class="voice-center">
-        <div class="voice-num">9</div>
-        <div class="voice-lbl">Speaker<br>groups</div>
-      </div>
-      <div class="chip c1"><b>Glaswegian</b> · recording</div>
-      <div class="chip c2"><b>Nigerian Pidgin</b> · verified</div>
-      <div class="chip c3"><b>Geordie</b> · planned</div>
-      <div class="chip c4"><b>Doric</b> · recording</div>
-    </div>
-  </div>
-</div>
-<!-- equalizer strip -->
-<div class="eq" aria-hidden="true" id="eq"></div>
-</header>
-
-<!-- ========== TICKER ========== -->
-<div class="ticker" aria-hidden="true">
-<div class="ticker-in">
-  <span class="hot">Glaswegian</span><span>Doric</span><span>Geordie</span><span class="hot">Scouse</span><span>Welsh English</span><span>Multicultural London English</span><span class="hot">Yorkshire</span><span>West Country</span><span>Northern Irish</span><span class="hot">Scottish Gaelic</span><span>Welsh</span><span>Polish</span><span class="hot">Urdu</span><span>Punjabi</span><span>Somali</span><span class="hot">Sylheti</span><span>Nigerian Pidgin</span><span>Yoruba</span><span class="hot">Igbo</span><span>Hausa</span><span>Swahili</span><span class="hot">Amharic</span><span>Zulu</span><span>Xhosa</span><span class="hot">Twi</span><span>Wolof</span><span>Caribbean Creoles</span>
-  <span class="hot">Glaswegian</span><span>Doric</span><span>Geordie</span><span class="hot">Scouse</span><span>Welsh English</span><span>Multicultural London English</span><span class="hot">Yorkshire</span><span>West Country</span><span>Northern Irish</span><span class="hot">Scottish Gaelic</span><span>Welsh</span><span>Polish</span><span class="hot">Urdu</span><span>Punjabi</span><span>Somali</span><span class="hot">Sylheti</span><span>Nigerian Pidgin</span><span>Yoruba</span><span class="hot">Igbo</span><span>Hausa</span><span>Swahili</span><span class="hot">Amharic</span><span>Zulu</span><span>Xhosa</span><span class="hot">Twi</span><span>Wolof</span><span>Caribbean Creoles</span>
-</div>
-</div>
-
-<!-- ========== 01 · THE GAP ========== -->
-<section class="sec tint" id="gap">
-<div class="ghost" aria-hidden="true">01</div>
-<div class="wrap">
-  <div class="shead-block rv">
-    <div class="eyebrow">01 · The gap</div>
-    <h2>AI speaks fewer than 100<br>of the world's <span class="it">7,000 languages.</span></h2>
-    <p class="lead">When a language can't be heard by the machines that mediate daily life, it slips further from the modern world. This is solvable.</p>
-  </div>
-  <div class="stat-row stag">
-    <div class="stat-card">
-      <div class="n" data-count="2000" data-suffix="+">2,000+</div>
-      <div class="l">Languages spoken<br>across Africa</div>
-    </div>
-    <div class="stat-card">
-      <div class="n" data-count="20" data-prefix="<">&lt;20</div>
-      <div class="l">Represented in<br>modern voice AI</div>
-    </div>
-    <div class="stat-card">
-      <div class="n" data-raw="1 in 10">1 in 10</div>
-      <div class="l">World's languages in<br>open voice datasets</div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- ========== 02 · HOW IT WORKS ========== -->
-<section class="sec" id="how">
-<div class="ghost" aria-hidden="true">02</div>
-<div class="wrap">
-  <div class="shead-block rv">
-    <div class="eyebrow">02 · Method</div>
-    <h2>How the work <span class="it">is done.</span></h2>
-    <p class="lead">Every research question below needs speech that does not currently exist in any usable form. We produce it to a standard we will publish, with consent recorded at the point of recording, verification by trained linguists, and open release of the result.</p>
-  </div>
-  <div class="steps stag">
-    <div class="step">
-      <div class="num">01</div>
-      <h3>Consent-first</h3>
-      <p>Contributors consent explicitly to how their data will be used. No scraping. No collection without consent.</p>
-      <span class="tg">Informed · specific · revocable</span>
-    </div>
-    <div class="step">
-      <div class="num">02</div>
-      <h3>Linguist verified</h3>
-      <p>Trained linguists review every batch. Transcriptions, dialect tags, and metadata are checked before archival. Where annotators disagree, the disagreement is recorded rather than resolved silently, because how far they agree is itself our first research question.</p>
-      <span class="tg">Same standard as commercial</span>
-    </div>
-    <div class="step">
-      <div class="num">03</div>
-      <h3>Deposited</h3>
-      <p>A minimum of 20% of our annual commercial production, measured in verified hours, is deposited into the Bank after a twelve month embargo from first commercial delivery.</p>
-      <span class="tg">20% of verified hours · 12 month embargo</span>
-    </div>
-    <div class="step">
-      <div class="num">04</div>
-      <h3>Openly licensed</h3>
-      <p>Bank data will be released under CC BY 4.0. Free for any use, including commercial, with attribution. No approval process and no usage thresholds. Available via API, bulk download and curated collections.</p>
-      <span class="tg">CC BY 4.0 · no approval needed</span>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- ========== THE OPEN QUESTIONS ========== -->
-<section class="sec tint" id="research">
-<div class="wrap">
-  <div class="shead-block rv">
-    <div class="eyebrow">The research</div>
-    <h2>The open <span class="it">questions</span></h2>
-    <p class="lead">The Bank exists because of questions nobody has answered. We publish them before we have the answers, so that the work can be checked rather than taken on trust.</p>
-  </div>
-  <div class="steps rq stag">
-    <div class="step">
-      <div class="num">Q1</div>
-      <h3>How does orthographic and dialectal variation affect transcription agreement?</h3>
-      <p>When two trained transcribers write down the same regional or dialect speech, they do not always produce the same text, and there is no settled convention for many British dialect forms or for code-switched speech. That matters because word error rate, the standard accuracy score, treats one reference transcript as correct.</p>
-      <p>Our December study is not designed to answer this. Its prompts are read from a fixed script, which is what makes the accent comparison valid but also means the words are known in advance. Only the free-speech section of each session carries natural dialect, and we will report what it shows as a pilot signal rather than a finding.</p>
-      <p>Answering this properly needs unscripted conversational speech at scale across accent groups, independently transcribed more than once. That is work for a funded programme, not for a pilot.</p>
-    </div>
-    <div class="step">
-      <div class="num">Q2</div>
-      <h3>At what point does an automated draft stop saving clinician time and start costing it?</h3>
-      <p>Ambient documentation tools are justified by time saved per consultation. That saving only exists while the draft is good enough to review rather than rewrite. Somewhere below a certain accuracy the clinician rewrites, and the saving inverts into a cost.</p>
-      <p><a href="https://doi.org/10.1186/s12911-025-03061-0" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">A 2025 systematic review in BMC Medical Informatics and Decision Making</a> covers 29 studies of AI speech recognition for clinical documentation. Word error rates ranged from 0.087 in controlled conditions to over 50% in conversational or multi-speaker encounters. Effects on time were mixed, with some studies finding that post-editing often negated the gains. It reports no accuracy threshold at which that happens.</p>
-      <p><a href="https://www.cs.cmu.edu/~fmetze/interACT/Publications_files/publications/asr_threshold_w4a.pdf" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">A threshold has been measured for general transcription</a>. We have found none for clinical documentation, and no study testing whether it moves with accent, dialect or clinical setting. Without that number there is no way to know which patient groups the business case for these tools actually holds for.</p>
-    </div>
-    <div class="step">
-      <div class="num">Q3</div>
-      <h3>Can a transcript that reads perfectly but means the opposite be detected automatically?</h3>
-      <p>The dangerous failure is not a garbled transcript. It is a fluent, grammatical one that drops a negation, flips left for right, or reverses an allergy. A human reviewer sees nothing wrong because nothing looks wrong. We have reproduced this failure mode on a commercial engine, where a complaint about money taken from an account came back as money failing to arrive, in a transcript that read perfectly. We are investigating whether semantic inversion can be detected without a reference transcript. Tools that only transcribe or summarise for a clinician to review are not regulated as medical devices, so that review is what has to catch the error, and this is the kind it misses most easily.</p>
-    </div>
-  </div>
-  <p class="lead rv" style="margin-top:34px;color:var(--ink);font-weight:600">Answering these produces a corpus. The corpus is the output, not the point.</p>
-  <p class="rv" style="margin-top:14px;color:var(--mut);font-size:.92rem;line-height:1.65;max-width:78ch">This work sits at technology readiness level 4 to 6: validation and demonstration in a representative setting, ahead of any commercial deployment.</p>
-</div>
-</section>
-
-<!-- ========== TWO THINGS, KEPT SEPARATE ========== -->
-<section class="sec" id="boundary">
-<div class="wrap">
-  <div class="shead-block rv">
-    <h2>Two things, kept <span class="it">separate.</span></h2>
-    <p class="lead">The British Voices Bank is an openly licensed public archive. Anyone can download it and use it for anything, including commercially, with attribution.</p>
-    <p class="lead">Our commissioned corpus is what we produce for paying customers. It is not open, it is not in the Bank, and we do not call it the Bank. The commercial work is what funds the deposits.</p>
-  </div>
-</div>
-</section>
-
-<!-- ========== 03 · THE ARCHIVE ========== -->
-<section class="sec tint" id="archive">
-<div class="ghost" aria-hidden="true">03</div>
-<div class="wrap">
-  <div class="shead-block rv">
-    <div class="eyebrow">03 · The archive</div>
-    <h2>Two tiers, one <span class="it">method.</span></h2>
-    <p class="lead">We proved the method where it is hardest. Roughly five hours of publicly available transcribed Nigerian Pidgin exist against 120 million speakers. The same method now turns on Britain's own under-served voices.</p>
-  </div>
-
-  <div class="tier rv">
-    <div class="tier-eyebrow">Tier one</div>
-    <h3>British Voices</h3>
-    <div class="pill-group">
-      <div class="pill-h">UK regional accents</div>
-      <div class="pill-row">
-        <span class="pill">Southern Standard British English <span class="bm">In benchmark · baseline</span></span>
-        <span class="pill">Glaswegian <span class="bm">In benchmark</span></span>
-        <span class="pill">Doric <span class="bm">In benchmark</span></span>
-        <span class="pill">Scottish English (other regions)</span>
-        <span class="pill">Welsh English <span class="bm">In benchmark</span></span>
-        <span class="pill">Northern Irish</span>
-        <span class="pill">Geordie <span class="bm">In benchmark</span></span>
-        <span class="pill">Scouse <span class="bm">In benchmark</span></span>
-        <span class="pill">Yorkshire</span>
-        <span class="pill">West Midlands</span>
-        <span class="pill">West Country</span>
-        <span class="pill">East Anglian</span>
-        <span class="pill">Multicultural London English <span class="bm">In benchmark</span></span>
-      </div>
-    </div>
-    <div class="pill-group">
-      <div class="pill-h">UK community languages, ordered by NHS interpreting demand</div>
-      <div class="pill-row">
-        <span class="pill">Polish <span class="bm">In benchmark</span></span>
-        <span class="pill">Romanian</span>
-        <span class="pill">Arabic</span>
-        <span class="pill">Urdu <span class="bm">In benchmark</span></span>
-        <span class="pill">Punjabi</span>
-        <span class="pill">Bengali and Sylheti</span>
-        <span class="pill">Gujarati</span>
-        <span class="pill">Somali</span>
-        <span class="pill">Kurdish</span>
-      </div>
-    </div>
-    <div class="pill-group">
-      <div class="pill-h">Indigenous and statutory languages</div>
-      <div class="pill-row">
-        <span class="pill">Welsh</span>
-        <span class="pill">Scottish Gaelic</span>
-        <span class="pill">Irish</span>
-        <span class="pill">Ulster Scots</span>
-        <span class="pill">Scots</span>
-      </div>
-      <p class="tier-note">Welsh carries a statutory duty under the Welsh Language Standards, directly relevant to NHS Wales.</p>
-      <p class="tier-note">BSL is recognised under the British Sign Language Act 2022 and appears in NHS interpreting spend, but it is visual-gestural and out of scope for a speech corpus.</p>
-    </div>
-  </div>
-
-  <div class="tier rv">
-    <div class="tier-eyebrow">Tier two</div>
-    <h3>Commonwealth and global voices</h3>
-    <p class="tier-intro">The languages the Bank opens with, each with multiple dialects, genders, ages and regional accents.</p>
-  </div>
-
-  <div class="lang-grid stag" id="langGrid">
-    <div class="lang" style="--pct:92%"><div class="name">Nigerian Pidgin</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:88%"><div class="name">Yoruba</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:80%"><div class="name">Igbo</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:76%"><div class="name">Hausa</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:72%"><div class="name">Swahili</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:68%"><div class="name">Amharic</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:64%"><div class="name">Zulu</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:58%"><div class="name">Xhosa</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:52%"><div class="name">Twi</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
-    <div class="lang" style="--pct:46%"><div class="name">Wolof</div><div class="meta">First tranche</div><div class="bar"><i></i></div></div>
-  </div>
-
-  <div class="growth rv">
-    <div class="mile">
-      <div class="yr">Q2 2027</div>
-      <div class="v">1,000 hrs</div>
-      <div class="d">10 African languages</div>
-    </div>
-    <div class="mile">
-      <div class="yr">End 2027</div>
-      <div class="v">10,000 hrs</div>
-      <div class="d">25 languages + Commonwealth</div>
-    </div>
-    <div class="mile">
-      <div class="yr">2030</div>
-      <div class="v">100,000+ hrs</div>
-      <div class="d">100+ languages worldwide</div>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- ========== 04 · WHO IT'S FOR ========== -->
-<section class="sec" id="audience">
-<div class="ghost" aria-hidden="true">04</div>
-<div class="wrap">
-  <div class="shead-block rv">
-    <div class="eyebrow">04 · Who it's for</div>
-    <h2>Free, for the people and projects that <span class="it">need it most.</span></h2>
-  </div>
-  <div class="aud-grid stag">
-    <div class="aud-card">
-      <div class="ic">🏛</div>
-      <h3>UK Government & public bodies</h3>
-      <p>Public-interest AI, educational tooling, digital-service accessibility.</p>
-      <span class="tg">No fees · full access</span>
-    </div>
-    <div class="aud-card">
-      <div class="ic">🔬</div>
-      <h3>Academic researchers</h3>
-      <p>Linguistics, AI, phonology, dialectology, model-fairness research.</p>
-      <span class="tg">Attribution requested · use freely</span>
-    </div>
-    <div class="aud-card">
-      <div class="ic">📚</div>
-      <h3>Educators & schools</h3>
-      <p>Language-learning tools, heritage language teaching, Saturday schools.</p>
-      <span class="tg">No fees · educational partnerships</span>
-    </div>
-    <div class="aud-card">
-      <div class="ic">⚡</div>
-      <h3>Independent AI developers</h3>
-      <p>Build on Bank data freely, at any scale, with attribution. If you need voice data the Bank does not hold, we produce it to commission. That is a separate service, not a licence for Bank data.</p>
-      <span class="tg">Free · no scale limit</span>
-    </div>
-  </div>
-</div>
-</section>
-
-<!-- ========== 05 · BENCHMARK ========== -->
-<section class="sec tint" id="benchmark">
-<div class="ghost" aria-hidden="true">05</div>
-<div class="wrap">
-  <div class="shead-block rv">
-    <div class="eyebrow">05 · The benchmark</div>
-    <h2>Measuring what matters: does AI <span class="it">hear every accent?</span></h2>
-    <p class="lead">Our first Bank study measures how well speech recognition handles the accents that make up modern Britain. Produced in support of our application to the UK Sovereign AI programme.</p>
-  </div>
-  <div class="aud-grid stag">
-    <div class="aud-card">
-      <div class="ic">🏥</div>
-      <h3>NHS clinical safety</h3>
-      <p>When a patient describes symptoms and the system mishears, the risk is real. Our benchmark tests speech recognition on medical utterances spoken by nine speaker groups: six British regional accents, a Southern Standard English baseline for comparison, and two of the UK's most-requested community languages.</p>
-      <span class="tg">Medical domain · 20 utterances per speaker</span>
-    </div>
-    <div class="aud-card">
-      <div class="ic">📊</div>
-      <h3>Accent-stratified scoring</h3>
-      <p>Results are broken down by accent group, gender, age, and recording environment. If a system fails on one group and passes on another, the benchmark shows it.</p>
-      <span class="tg">Nine speaker groups · transparent reporting</span>
-    </div>
-    <div class="aud-card">
-      <div class="ic">🇬🇧</div>
-      <h3>UK Sovereign AI</h3>
-      <p>The first benchmark dataset is designed to support the UK government's Sovereign AI efforts to build inclusive, fair AI systems that work for everyone in the country.</p>
-      <span class="tg">Government application · public interest</span>
-    </div>
-    <div class="aud-card">
-      <div class="ic">🎙</div>
-      <h3>How you can help</h3>
-      <p>Participants are recruited through Prolific, record short medical sentences, and are paid for their time. No quality gate: if you complete, you are paid.</p>
-      <span class="tg">Paid · Prolific · 12 minutes</span>
-    </div>
-  </div>
-
-  <div class="growth rv" id="why-now" style="grid-template-columns:1fr;text-align:left;gap:12px;margin-top:28px">
-    <h3 style="font-family:var(--disp);font-weight:800;font-size:1.25rem;letter-spacing:-.01em">Why this matters now</h3>
-    <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;color:var(--mut);font-size:.92rem;line-height:1.65;max-width:82ch">
-      <li>Ambient voice technology is spreading fast across the NHS: <a href="https://www.hct.nhs.uk/news-and-events/accurx-scribe-rollout-march-26-5609" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">one supplier alone reports its scribe in use in more than 40 trusts</a>, and <a href="https://www.england.nhs.uk/midlands/2026/07/15/midlands-leads-the-way-on-ambient-voice-technology/" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">a single Midlands procurement covers 15 trusts and over 70,000 clinicians</a>.</li>
-      <li><a href="https://www.england.nhs.uk/2026/07/nhs-accelerates-artificial-intelligence-rollout-to-cut-waiting-times-and-improve-care-for-millions/" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">Four South West London trusts</a> are rolling out ambient voice technology. The supplier <a href="https://www.lyrebirdhealth.com/au/blogs/nhs-across-south-london-deploys-lyrebird-in-the-uks-largest-ambient-ai-implementation" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">announced in April 2026</a> that it would support up to 20,000 clinicians over four years, and described it as the UK's largest such deployment to date.</li>
-      <li>In July 2026 the MHRA published <a href="https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">guidance on ambient voice technology</a>. Transcribing, summarising, structuring data, suggesting codes and drafting letters for a clinician to review do not have a medical purpose, so products that only do this are not medical devices.</li>
-      <li>NHS England opened an <a href="https://digital.nhs.uk/services/ambient-scribing/ambient-voice-technology-self-certified-supplier-registry" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">Ambient Voice Technology Self-Certified Supplier Registry</a> in January 2026 with 19 suppliers; it lists 31 by late 2026. It is self-certified, with no independent accent or language performance standard behind it.</li>
-      <li>NHS trusts and integrated care boards spent <a href="https://www.yahoo.com/news/articles/nhs-spends-130k-day-translations-152210980.html" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">approximately £64 million on translation and interpreting in 2024/25</a>, per a Telegraph analysis of FOI responses covering about two thirds of providers, so the true figure is likely higher.</li>
-      <li>Published research finds error rates rise substantially on <a href="https://dl.acm.org/doi/10.1145/3531146.3533117" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">Scottish and Northern English speech, and rise further for second-language English speakers</a> (<a href="https://aclanthology.org/2025.vardial-1.4/" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">Torgbi et al. 2025</a>). The <a href="https://arxiv.org/abs/2610.06587" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">CavaBench study published October 2026</a> found Scottish speech collapsing to 22.2% word error rate on one model in streaming mode.</li>
+<!-- HEADER -->
+<div class="top">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="pill brand" href="/" aria-label="Accent Studio × The British Voices Bank"><svg class="mark" viewBox="0 0 94 86" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M38 0 L56 0 L94 70 L83 86 L11 86 L0 70 Z M52.03 29.72 A15 15 0 0 1 62.96 47.91 L59.57 61.49 A15 15 0 0 1 45.92 72.83 L42.64 86 L33.36 86 L37.19 70.66 A15 15 0 0 1 30.46 54.23 L33.85 40.65 A15 15 0 0 1 52.03 29.72 Z"/></svg><span aria-hidden="true">×</span><span class="t">The British Voices Bank</span></a>
+    <ul class="links">
+      <li><a class="pill rev" href="#gap" style="--tilt:-2deg">The gap</a></li>
+      <li><a class="pill rev" href="#how" style="--tilt:2deg">How it works</a></li>
+      <li><a class="pill rev" href="#archive" style="--tilt:-3deg">The archive</a></li>
+      <li><a class="pill rev" href="#roadmap" style="--tilt:2deg">Roadmap</a></li>
     </ul>
-    <p style="color:var(--ink2);font-size:.95rem;line-height:1.65;max-width:78ch">Transcribing a consultation does not carry a medical purpose, so tools that only do that sit outside device regulation, and the NHS England supplier registry they appear on is self-certified. NHS England's own guidance says these products <a href="https://www.england.nhs.uk/long-read/guidance-on-the-use-of-ai-enabled-ambient-scribing-products-in-health-and-care-settings/" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">may have varying success with some accents or regional dialects</a>, and asks each organisation to confirm that its product works for patients with different accents. We have found no independent standard they could use to do that.</p>
-    <p style="color:var(--ink2);font-size:1.05rem;line-height:1.65;font-weight:700;max-width:78ch">That is the gap this work fills.</p>
-    <p style="color:var(--mut);font-size:.88rem;line-height:1.65;max-width:78ch">Where a product is intended to support diagnosis or treatment it is regulated as a medical device, at Class IIa where it gives decisive information for a diagnosis. There, an error that inverts clinical meaning matters more again.</p>
-  </div>
-
-  <div class="growth rv" id="methodology" style="grid-template-columns:1fr;text-align:left;gap:12px;margin-top:14px">
-    <h3 style="font-family:var(--disp);font-weight:800;font-size:1.25rem;letter-spacing:-.01em">The methodology we will publish</h3>
-    <p style="color:var(--mut);font-size:.92rem;line-height:1.65;max-width:78ch">Published methodology is what turns a benchmark into a standard. Before results are released we publish: cohort definitions for all nine speaker groups; the utterance design and why each sentence is clinically relevant; how participants are recruited and paid; which speech recognition engines are tested; how word error rate is normalised and scored; and how clinical meaning errors are scored separately by two independent raters.</p>
-  </div>
-
-  <div class="growth rv" id="results" style="grid-template-columns:1fr;text-align:left;gap:12px;margin-top:14px">
-    <h3 style="font-family:var(--disp);font-weight:800;font-size:1.25rem;letter-spacing:-.01em">Results</h3>
-    <p style="color:var(--mut);font-size:.92rem;line-height:1.65;max-width:78ch">Word error rate by speaker group, engine by engine, with clinical meaning errors reported separately.</p>
-    <div id="results-data" style="border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)">Results publishing January 2027</div>
-  </div>
-
-  <div class="growth rv" id="benchmark-offer" style="grid-template-columns:1fr;text-align:left;gap:12px;margin-top:14px">
-    <h3 style="font-family:var(--disp);font-weight:800;font-size:1.25rem;letter-spacing:-.01em">The benchmark is free</h3>
-    <p style="color:var(--ink2);font-size:.95rem;line-height:1.65;max-width:78ch">Free to UK public bodies, free to every company in the UK Sovereign AI programme, and free to every supplier on the NHS England ambient voice technology registry.</p>
-    <p style="color:var(--acc);font-size:.95rem;line-height:1.65;font-weight:600">Fund one asset, and more than thirty companies get better.</p>
-  </div>
+    <div class="nav-reg"><a class="btn btn-lead" href="#register"><span class="t">Register interest</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+    <div class="nav-burger"><button class="btn btn-ink" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span class="t">Menu</span> <span class="arrow" aria-hidden="true">☰</span></button></div>
+  </nav>
+  <div class="progress" aria-hidden="true"></div>
 </div>
+
+<!-- MENU -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <div class="menu-top wrap">
+    <a class="pill brand" href="/" aria-label="Accent Studio × The British Voices Bank"><svg class="mark" viewBox="0 0 94 86" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M38 0 L56 0 L94 70 L83 86 L11 86 L0 70 Z M52.03 29.72 A15 15 0 0 1 62.96 47.91 L59.57 61.49 A15 15 0 0 1 45.92 72.83 L42.64 86 L33.36 86 L37.19 70.66 A15 15 0 0 1 30.46 54.23 L33.85 40.65 A15 15 0 0 1 52.03 29.72 Z"/></svg><span aria-hidden="true">×</span><span class="t">The British Voices Bank</span></a>
+    <button class="btn btn-ink" type="button" id="menuX" aria-label="Close menu"><span class="t">Close</span> <span class="arrow" aria-hidden="true">✕</span></button>
+  </div>
+  <ul class="menu-links wrap">
+    <li><a href="#gap">The gap <span class="label">01</span></a></li>
+    <li><a href="#how">How it works <span class="label">02</span></a></li>
+    <li><a href="#archive">The archive <span class="label">03</span></a></li>
+    <li><a href="#roadmap">Roadmap <span class="label">04</span></a></li>
+  </ul>
+  <div class="menu-foot wrap"><a class="btn btn-ink" href="#register"><span class="t">Register interest</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+</div>
+
+<main>
+<!-- HERO -->
+<header class="hero" id="main">
+  <svg class="hero-line" aria-hidden="true" focusable="false"><path/></svg>
+  <div class="wrap hero-in">
+    <div class="kick label"><span>The British Voices Bank</span><span>Open voice data</span></div>
+    <div class="headline">
+      <h1 class="display"><span class="ln">Open data for</span> <span class="ln">the <span class="hl">languages</span></span> <span class="ln">the world forgot.</span></h1>
+      <ul class="hero-pills">
+        <li class="pill rev" style="--tilt:5deg">CC BY 4.0 · Planned</li>
+        <li class="pill" style="--tilt:-5deg">Consent-first</li>
+        <li class="pill rev" style="--tilt:-3deg">Linguist verified</li>
+      </ul>
+    </div>
+    <div class="hero-row">
+      <div class="hero-copy">
+        <p class="sub">We are finding out how speech recognition fails on British accents, dialects and second-language English when the words are clinical. The corpus and the benchmark are what that work produces, to be released openly for anyone to use.</p>
+        <div class="cta">
+          <a class="btn btn-lead" href="#register"><span class="t">Register interest</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ink" href="#how"><span class="t">How it works</span> <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="cast" tabindex="0" aria-label="Speaker groups">
+    <li><div class="hop"><div data-speaker="ssbe"></div><span class="pill" style="--tilt:-4deg">Southern Standard British English</span></div></li>
+    <li><div class="hop"><div data-speaker="glaswegian"></div><span class="pill" style="--tilt:5deg">Glaswegian</span></div></li>
+    <li><div class="hop"><div data-speaker="doric"></div><span class="pill" style="--tilt:-4deg">Doric</span></div></li>
+    <li><div class="hop"><div data-speaker="geordie"></div><span class="pill" style="--tilt:-5deg">Geordie</span></div></li>
+    <li><div class="hop"><div data-speaker="scouse"></div><span class="pill" style="--tilt:4deg">Scouse</span></div></li>
+    <li><div class="hop"><div data-speaker="welsh"></div><span class="pill" style="--tilt:-3deg">Welsh English</span></div></li>
+    <li><div class="hop"><div data-speaker="mle"></div><span class="pill" style="--tilt:4deg">Multicultural London English</span></div></li>
+    <li><div class="hop"><div data-speaker="polish"></div><span class="pill" style="--tilt:-5deg">Polish</span></div></li>
+    <li><div class="hop"><div data-speaker="urdu"></div><span class="pill" style="--tilt:4deg">Urdu</span></div></li>
+    <li><div class="hop"><div data-speaker="pidgin"></div><span class="pill" style="--tilt:-4deg">Nigerian Pidgin</span></div></li>
+  </ul>
+</header>
+<!-- CURVED BAND. Names from the live ticker, British first. bvb.js repeats them to fill the path. -->
+<div class="band" aria-hidden="true">
+  <svg viewBox="0 0 1600 260" focusable="false">
+    <path id="bandPath" d="M-60 140C240 70 480 80 800 130S1360 180 1660 110"/>
+    <text dy=".36em"><textPath href="#bandPath">Glaswegian ◆ Doric ◆ Geordie ◆ Scouse ◆ Welsh English ◆ Multicultural London English ◆ Yorkshire ◆ West Country ◆ Northern Irish ◆ Scottish Gaelic ◆ Welsh ◆ Polish ◆ Urdu ◆ Punjabi ◆ Somali ◆ Sylheti ◆ Nigerian Pidgin ◆ Yoruba ◆ Igbo ◆ Hausa ◆ Swahili ◆ Amharic ◆ Zulu ◆ Xhosa ◆ Twi ◆ Wolof ◆ Caribbean Creoles</textPath></text>
+  </svg>
+</div>
+<!-- THE GAP -->
+<section class="gap" id="gap">
+  <div class="wrap gap-head">
+    <div class="label">01 · The gap</div>
+    <h2 class="display">AI speaks fewer than 100<br>of the world's <span class="hl">7,000 languages.</span></h2>
+  </div>
+  <div class="lock">
+    <div class="wrap lock-in">
+      <p class="lock-text">When a language can't be heard by the machines that mediate daily life, it slips further from the modern world. This is solvable.</p>
+      <ul class="lock-pills">
+        <li class="pill" style="--tilt:-5deg">2,000+ · Languages spoken across Africa</li>
+        <li class="pill rev" style="--tilt:4deg">&lt;20 · Represented in modern voice AI</li>
+        <li class="pill" style="--tilt:-3deg">1 in 10 · World's languages in open voice datasets</li>
+      </ul>
+    </div>
+  </div>
+  <ul class="wrap stats tilts">
+    <li class="card stat rise"><div class="n">2,000+</div><div class="l">Languages spoken<br>across Africa</div></li>
+    <li class="card stat rise"><div class="n">&lt;20</div><div class="l">Represented in<br>modern voice AI</div></li>
+    <li class="card stat rise"><div class="n">1 in 10</div><div class="l">World's languages in<br>open voice datasets</div></li>
+  </ul>
 </section>
 
-<!-- ========== 06 · TRUST ========== -->
+<!-- 02 METHOD -->
+<section class="sec" id="how">
+  <div class="wrap head">
+    <div class="label type">02 · Method</div>
+    <h2 class="display">How the work <span class="hl">is done.</span></h2>
+    <p class="lead fade">Every research question below needs speech that does not currently exist in any usable form. We produce it to a standard we will publish, with consent recorded at the point of recording, verification by trained linguists, and open release of the result.</p>
+  </div>
+  <div class="wrap">
+    <ol class="path">
+      <li class="stop">
+        <div class="num display">01</div>
+        <h3 class="display">Consent-first <span data-icon="consent"></span></h3>
+        <p>Contributors consent explicitly to how their data will be used. No scraping. No collection without consent.</p>
+        <span class="pill" style="--tilt:-3deg">Informed · specific · revocable</span>
+      </li>
+      <li class="stop">
+        <div class="num display">02</div>
+        <h3 class="display">Linguist <span data-icon="verify"></span> verified</h3>
+        <p>Trained linguists review every batch. Transcriptions, dialect tags, and metadata are checked before archival. Where annotators disagree, the disagreement is recorded rather than resolved silently, because how far they agree is itself our first research question.</p>
+        <span class="pill rev" style="--tilt:2deg">Same standard as commercial</span>
+      </li>
+      <li class="stop">
+        <div class="num display">03</div>
+        <h3 class="display">Deposited <span data-icon="deposit"></span></h3>
+        <p>A minimum of 20% of our annual commercial production, measured in verified hours, is deposited into the Bank after a twelve month embargo from first commercial delivery.</p>
+        <span class="pill" style="--tilt:-2deg">20% of verified hours · 12 month embargo</span>
+      </li>
+      <li class="stop">
+        <div class="num display">04</div>
+        <h3 class="display">Openly <span data-icon="open"></span> licensed</h3>
+        <p>Bank data will be released under CC BY 4.0. Free for any use, including commercial, with attribution. No approval process and no usage thresholds. Available via API, bulk download and curated collections.</p>
+        <span class="pill rev" style="--tilt:3deg">CC BY 4.0 · no approval needed</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- THE OPEN QUESTIONS -->
+<section class="sec tint" id="research">
+  <div class="wrap head">
+    <div class="label type">The research</div>
+    <h2 class="display">The open <span class="hl">questions</span></h2>
+    <p class="lead fade">The Bank exists because of questions nobody has answered. We publish them before we have the answers, so that the work can be checked rather than taken on trust.</p>
+  </div>
+  <div class="qs"><div class="wrap qs-in">
+    <div class="roll display" aria-hidden="true"><span>Q1</span><span>Q2</span><span>Q3</span></div>
+    <div class="pile">
+      <article class="q card">
+        <div class="q-head"><div class="num display">Q1</div><h3>How does orthographic and dialectal variation affect transcription agreement?</h3></div>
+        <div class="q-text">
+          <p>When two trained transcribers write down the same regional or dialect speech, they do not always produce the same text, and there is no settled convention for many British dialect forms or for code-switched speech. That matters because word error rate, the standard accuracy score, treats one reference transcript as correct.</p>
+          <p>Our December study is not designed to answer this. Its prompts are read from a fixed script, which is what makes the accent comparison valid but also means the words are known in advance. Only the free-speech section of each session carries natural dialect, and we will report what it shows as a pilot signal rather than a finding.</p>
+          <p>Answering this properly needs unscripted conversational speech at scale across accent groups, independently transcribed more than once. That is work for a funded programme, not for a pilot.</p>
+        </div>
+      </article>
+      <article class="q card">
+        <div class="q-head"><div class="num display">Q2</div><h3>At what point does an automated draft stop saving clinician time and start costing it?</h3></div>
+        <div class="q-text">
+          <p>Ambient documentation tools are justified by time saved per consultation. That saving only exists while the draft is good enough to review rather than rewrite. Somewhere below a certain accuracy the clinician rewrites, and the saving inverts into a cost.</p>
+          <p><a href="https://doi.org/10.1186/s12911-025-03061-0" rel="noopener" target="_blank">A 2025 systematic review in BMC Medical Informatics and Decision Making</a> covers 29 studies of AI speech recognition for clinical documentation. Word error rates ranged from 0.087 in controlled conditions to over 50% in conversational or multi-speaker encounters. Effects on time were mixed, with some studies finding that post-editing often negated the gains. It reports no accuracy threshold at which that happens.</p>
+          <p><a href="https://www.cs.cmu.edu/~fmetze/interACT/Publications_files/publications/asr_threshold_w4a.pdf" rel="noopener" target="_blank">A threshold has been measured for general transcription</a>. We have found none for clinical documentation, and no study testing whether it moves with accent, dialect or clinical setting. Without that number there is no way to know which patient groups the business case for these tools actually holds for.</p>
+        </div>
+      </article>
+      <article class="q card">
+        <div class="q-head"><div class="num display">Q3</div><h3>Can a transcript that reads perfectly but means the opposite be detected automatically?</h3></div>
+        <div class="q-text">
+          <p>The dangerous failure is not a garbled transcript. It is a fluent, grammatical one that drops a negation, flips left for right, or reverses an allergy. A human reviewer sees nothing wrong because nothing looks wrong. We have reproduced this failure mode on a commercial engine, where a complaint about money taken from an account came back as money failing to arrive, in a transcript that read perfectly. We are investigating whether semantic inversion can be detected without a reference transcript. Tools that only transcribe or summarise for a clinician to review are not regulated as medical devices, so that review is what has to catch the error, and this is the kind it misses most easily.</p>
+        </div>
+      </article>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <p class="display closing">Answering these produces a corpus. The corpus is the output, not the point.</p>
+    <p class="fade small">This work sits at technology readiness level 4 to 6: validation and demonstration in a representative setting, ahead of any commercial deployment.</p>
+  </div>
+</section>
+
+<!-- TWO THINGS, KEPT SEPARATE -->
+<section class="sec" id="boundary">
+  <div class="wrap head">
+    <h2 class="display">Two things, kept <span class="hl">separate.</span></h2>
+  </div>
+  <div class="wrap panels tilts">
+    <div class="card panel rise"><p>The British Voices Bank is an openly licensed public archive. Anyone can download it and use it for anything, including commercially, with attribution.</p></div>
+    <div class="card panel dark rise"><p>Our commissioned corpus is what we produce for paying customers. It is not open, it is not in the Bank, and we do not call it the Bank. The commercial work is what funds the deposits.</p></div>
+  </div>
+</section>
+
+<!-- 03 THE ARCHIVE -->
+<section class="sec tint" id="archive">
+  <div class="wrap head">
+    <div class="label type">03 · The archive</div>
+    <h2 class="display">Two tiers, one <span class="hl">method.</span></h2>
+    <p class="lead fade">We proved the method where it is hardest. Roughly five hours of publicly available transcribed Nigerian Pidgin exist against 120 million speakers. The same method now turns on Britain's own under-served voices.</p>
+  </div>
+  <div class="strip" data-way="1">
+    <div class="wrap strip-head"><div class="label">Tier one</div><h3 class="display">British Voices</h3></div>
+    <div class="strip-view" tabindex="0" role="group" aria-label="British Voices">
+      <ul class="track">
+        <li class="who" style="--c:#BFD4FF"><div class="who-art"><div data-speaker="ssbe"></div></div><div class="who-name"><h4 class="display">Southern Standard British English</h4><span class="pill">In benchmark · baseline</span></div></li>
+        <li class="who" style="--c:#FF4A1C"><div class="who-art"><div data-speaker="glaswegian"></div></div><div class="who-name"><h4 class="display">Glaswegian</h4><span class="pill">In benchmark</span></div></li>
+        <li class="who" style="--c:#12A56B"><div class="who-art"><div data-speaker="doric"></div></div><div class="who-name"><h4 class="display">Doric</h4><span class="pill">In benchmark</span></div></li>
+        <li class="who" style="--c:#1F3BFF"><div class="who-art"><div data-speaker="welsh"></div></div><div class="who-name"><h4 class="display">Welsh English</h4><span class="pill">In benchmark</span></div></li>
+        <li class="who" style="--c:#FFC21A"><div class="who-art"><div data-speaker="geordie"></div></div><div class="who-name"><h4 class="display">Geordie</h4><span class="pill">In benchmark</span></div></li>
+        <li class="who" style="--c:#FF7BB5"><div class="who-art"><div data-speaker="scouse"></div></div><div class="who-name"><h4 class="display">Scouse</h4><span class="pill">In benchmark</span></div></li>
+        <li class="who" style="--c:#8E4BFF"><div class="who-art"><div data-speaker="mle"></div></div><div class="who-name"><h4 class="display">Multicultural London English</h4><span class="pill">In benchmark</span></div></li>
+        <li class="who" style="--c:#00B8C4"><div class="who-art"><div data-speaker="polish"></div></div><div class="who-name"><h4 class="display">Polish</h4><span class="pill">In benchmark</span></div></li>
+        <li class="who" style="--c:#FF8A1F"><div class="who-art"><div data-speaker="urdu"></div></div><div class="who-name"><h4 class="display">Urdu</h4><span class="pill">In benchmark</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap groups">
+    <div class="group">
+      <h4 class="label">UK regional accents</h4>
+      <ul class="pills"><li class="pill rev">Southern Standard British English <span class="bm">In benchmark · baseline</span></li><li class="pill rev">Glaswegian <span class="bm">In benchmark</span></li><li class="pill rev">Doric <span class="bm">In benchmark</span></li><li class="pill rev">Scottish English (other regions)</li><li class="pill rev">Welsh English <span class="bm">In benchmark</span></li><li class="pill rev">Northern Irish</li><li class="pill rev">Geordie <span class="bm">In benchmark</span></li><li class="pill rev">Scouse <span class="bm">In benchmark</span></li><li class="pill rev">Yorkshire</li><li class="pill rev">West Midlands</li><li class="pill rev">West Country</li><li class="pill rev">East Anglian</li><li class="pill rev">Multicultural London English <span class="bm">In benchmark</span></li></ul>
+    </div>
+    <div class="group">
+      <h4 class="label">UK community languages, ordered by NHS interpreting demand</h4>
+      <ul class="pills"><li class="pill rev">Polish <span class="bm">In benchmark</span></li><li class="pill rev">Romanian</li><li class="pill rev">Arabic</li><li class="pill rev">Urdu <span class="bm">In benchmark</span></li><li class="pill rev">Punjabi</li><li class="pill rev">Bengali and Sylheti</li><li class="pill rev">Gujarati</li><li class="pill rev">Somali</li><li class="pill rev">Kurdish</li></ul>
+    </div>
+    <div class="group">
+      <h4 class="label">Indigenous and statutory languages</h4>
+      <ul class="pills"><li class="pill rev">Welsh</li><li class="pill rev">Scottish Gaelic</li><li class="pill rev">Irish</li><li class="pill rev">Ulster Scots</li><li class="pill rev">Scots</li></ul>
+      <p class="small fade">Welsh carries a statutory duty under the Welsh Language Standards, directly relevant to NHS Wales.</p>
+      <p class="small fade">BSL is recognised under the British Sign Language Act 2022 and appears in NHS interpreting spend, but it is visual-gestural and out of scope for a speech corpus.</p>
+    </div>
+  </div>
+  <div class="strip" data-way="-1">
+    <div class="wrap strip-head"><div class="label">Tier two</div><h3 class="display">Commonwealth and global voices</h3><p>The languages the Bank opens with, each with multiple dialects, genders, ages and regional accents.</p></div>
+    <div class="strip-view" tabindex="0" role="group" aria-label="Commonwealth and global voices">
+      <ul class="track">
+        <li class="who" style="--c:#0E7C4A"><div class="who-art"><div data-speaker="pidgin"></div></div><div class="who-name"><h4 class="display">Nigerian Pidgin</h4><span class="pill">First tranche</span></div></li>
+        <li class="who" style="--c:#FFC21A"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Yoruba</h4><span class="pill">First tranche</span></div></li>
+        <li class="who" style="--c:#FF7BB5"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Igbo</h4><span class="pill">First tranche</span></div></li>
+        <li class="who" style="--c:#1F3BFF"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Hausa</h4><span class="pill">First tranche</span></div></li>
+        <li class="who" style="--c:#FF8A1F"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Swahili</h4><span class="pill">First tranche</span></div></li>
+        <li class="who" style="--c:#12A56B"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Amharic</h4><span class="pill">First tranche</span></div></li>
+        <li class="who" style="--c:#8E4BFF"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Zulu</h4><span class="pill">First tranche</span></div></li>
+        <li class="who" style="--c:#00B8C4"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Xhosa</h4><span class="pill">First tranche</span></div></li>
+        <li class="who" style="--c:#FF4A1C"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Twi</h4><span class="pill">First tranche</span></div></li>
+        <li class="who" style="--c:#BFD4FF"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Wolof</h4><span class="pill">First tranche</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <ul class="wrap stats miles tilts">
+    <li class="card stat rise"><div class="label">Q2 2027</div><div class="n">1,000 hrs</div><div class="l">10 African languages</div></li>
+    <li class="card stat rise"><div class="label">End 2027</div><div class="n">10,000 hrs</div><div class="l">25 languages + Commonwealth</div></li>
+    <li class="card stat rise"><div class="label">2030</div><div class="n">100,000+ hrs</div><div class="l">100+ languages worldwide</div></li>
+  </ul>
+</section>
+
+<!-- 04 WHO IT'S FOR -->
+<section class="sec" id="audience">
+  <div class="wrap head">
+    <div class="label type">04 · Who it's for</div>
+    <h2 class="display">Free, for the people and projects that <span class="hl">need it most.</span></h2>
+  </div>
+  <ul class="wrap topics bright tilts">
+    <li class="card topic rise"><h3 class="display">UK Government &amp; public bodies</h3><p>Public-interest AI, educational tooling, digital-service accessibility.</p><span class="pill">No fees · full access</span></li>
+    <li class="card topic rise"><h3 class="display">Academic researchers</h3><p>Linguistics, AI, phonology, dialectology, model-fairness research.</p><span class="pill">Attribution requested · use freely</span></li>
+    <li class="card topic rise"><h3 class="display">Educators &amp; schools</h3><p>Language-learning tools, heritage language teaching, Saturday schools.</p><span class="pill">No fees · educational partnerships</span></li>
+    <li class="card topic rise"><h3 class="display">Independent AI developers</h3><p>Build on Bank data freely, at any scale, with attribution. If you need voice data the Bank does not hold, we produce it to commission. That is a separate service, not a licence for Bank data.</p><span class="pill">Free · no scale limit</span></li>
+  </ul>
+</section>
+
+<!-- 05 THE BENCHMARK. Read closely by assessors: quiet reveals only. -->
+<section class="sec tint" id="benchmark">
+  <div class="wrap head">
+    <div class="label type">05 · The benchmark</div>
+    <h2 class="display">Measuring what matters: does AI <span class="hl">hear every accent?</span></h2>
+    <p class="lead fade">Our first Bank study measures how well speech recognition handles the accents that make up modern Britain. Produced in support of our application to the UK Sovereign AI programme.</p>
+  </div>
+  <ul class="wrap topics">
+    <li class="card topic rise"><h3 class="display">NHS clinical safety</h3><p>When a patient describes symptoms and the system mishears, the risk is real. Our benchmark tests speech recognition on medical utterances spoken by nine speaker groups: six British regional accents, a Southern Standard English baseline for comparison, and two of the UK's most-requested community languages.</p><span class="pill">Medical domain · 20 utterances per speaker</span></li>
+    <li class="card topic rise"><h3 class="display">Accent-stratified scoring</h3><p>Results are broken down by accent group, gender, age, and recording environment. If a system fails on one group and passes on another, the benchmark shows it.</p><span class="pill">Nine speaker groups · transparent reporting</span></li>
+    <li class="card topic rise"><h3 class="display">UK Sovereign AI</h3><p>The first benchmark dataset is designed to support the UK government's Sovereign AI efforts to build inclusive, fair AI systems that work for everyone in the country.</p><span class="pill">Government application · public interest</span></li>
+    <li class="card topic rise"><h3 class="display">How you can help</h3><p>Participants are recruited through Prolific, record short medical sentences, and are paid for their time. No quality gate: if you complete, you are paid.</p><span class="pill">Paid · Prolific · 12 minutes</span></li>
+  </ul>
+  <div class="wrap blocks">
+    <div id="why-now">
+      <h3 class="display">Why this matters now</h3>
+      <ul class="sources">
+        <li class="source"><p>Ambient voice technology is spreading fast across the NHS: <a href="https://www.hct.nhs.uk/news-and-events/accurx-scribe-rollout-march-26-5609" rel="noopener" target="_blank">one supplier alone reports its scribe in use in more than 40 trusts</a>, and <a href="https://www.england.nhs.uk/midlands/2026/07/15/midlands-leads-the-way-on-ambient-voice-technology/" rel="noopener" target="_blank">a single Midlands procurement covers 15 trusts and over 70,000 clinicians</a>.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.hct.nhs.uk/news-and-events/accurx-scribe-rollout-march-26-5609" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">hct.nhs.uk</a><a class="pill" href="https://www.england.nhs.uk/midlands/2026/07/15/midlands-leads-the-way-on-ambient-voice-technology/" rel="noopener" target="_blank" tabindex="-1" style="--tilt:3deg">england.nhs.uk</a></div></li>
+        <li class="source"><p><a href="https://www.england.nhs.uk/2026/07/nhs-accelerates-artificial-intelligence-rollout-to-cut-waiting-times-and-improve-care-for-millions/" rel="noopener" target="_blank">Four South West London trusts</a> are rolling out ambient voice technology. The supplier <a href="https://www.lyrebirdhealth.com/au/blogs/nhs-across-south-london-deploys-lyrebird-in-the-uks-largest-ambient-ai-implementation" rel="noopener" target="_blank">announced in April 2026</a> that it would support up to 20,000 clinicians over four years, and described it as the UK's largest such deployment to date.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.england.nhs.uk/2026/07/nhs-accelerates-artificial-intelligence-rollout-to-cut-waiting-times-and-improve-care-for-millions/" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">england.nhs.uk</a><a class="pill" href="https://www.lyrebirdhealth.com/au/blogs/nhs-across-south-london-deploys-lyrebird-in-the-uks-largest-ambient-ai-implementation" rel="noopener" target="_blank" tabindex="-1" style="--tilt:3deg">lyrebirdhealth.com</a></div></li>
+        <li class="source"><p>In July 2026 the MHRA published <a href="https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products" rel="noopener" target="_blank">guidance on ambient voice technology</a>. Transcribing, summarising, structuring data, suggesting codes and drafting letters for a clinician to review do not have a medical purpose, so products that only do this are not medical devices.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">gov.uk</a></div></li>
+        <li class="source"><p>NHS England opened an <a href="https://digital.nhs.uk/services/ambient-scribing/ambient-voice-technology-self-certified-supplier-registry" rel="noopener" target="_blank">Ambient Voice Technology Self-Certified Supplier Registry</a> in January 2026 with 19 suppliers; it lists 31 by late 2026. It is self-certified, with no independent accent or language performance standard behind it.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://digital.nhs.uk/services/ambient-scribing/ambient-voice-technology-self-certified-supplier-registry" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">digital.nhs.uk</a></div></li>
+        <li class="source"><p>NHS trusts and integrated care boards spent <a href="https://www.yahoo.com/news/articles/nhs-spends-130k-day-translations-152210980.html" rel="noopener" target="_blank">approximately £64 million on translation and interpreting in 2024/25</a>, per a Telegraph analysis of FOI responses covering about two thirds of providers, so the true figure is likely higher.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.yahoo.com/news/articles/nhs-spends-130k-day-translations-152210980.html" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">yahoo.com</a></div></li>
+        <li class="source"><p>Published research finds error rates rise substantially on <a href="https://dl.acm.org/doi/10.1145/3531146.3533117" rel="noopener" target="_blank">Scottish and Northern English speech, and rise further for second-language English speakers</a> (<a href="https://aclanthology.org/2025.vardial-1.4/" rel="noopener" target="_blank">Torgbi et al. 2025</a>). The <a href="https://arxiv.org/abs/2610.06587" rel="noopener" target="_blank">CavaBench study published October 2026</a> found Scottish speech collapsing to 22.2% word error rate on one model in streaming mode.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://dl.acm.org/doi/10.1145/3531146.3533117" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">dl.acm.org</a><a class="pill" href="https://aclanthology.org/2025.vardial-1.4/" rel="noopener" target="_blank" tabindex="-1" style="--tilt:3deg">aclanthology.org</a><a class="pill" href="https://arxiv.org/abs/2610.06587" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">arxiv.org</a></div></li>
+      </ul>
+      <p class="fade">Transcribing a consultation does not carry a medical purpose, so tools that only do that sit outside device regulation, and the NHS England supplier registry they appear on is self-certified. NHS England's own guidance says these products <a href="https://www.england.nhs.uk/long-read/guidance-on-the-use-of-ai-enabled-ambient-scribing-products-in-health-and-care-settings/" rel="noopener" target="_blank">may have varying success with some accents or regional dialects</a>, and asks each organisation to confirm that its product works for patients with different accents. We have found no independent standard they could use to do that.</p>
+      <p class="fade strong">That is the gap this work fills.</p>
+      <p class="fade small">Where a product is intended to support diagnosis or treatment it is regulated as a medical device, at Class IIa where it gives decisive information for a diagnosis. There, an error that inverts clinical meaning matters more again.</p>
+    </div>
+    <div class="card" id="methodology">
+      <h3 class="display">The methodology we will publish</h3>
+      <p>Published methodology is what turns a benchmark into a standard. Before results are released we publish: cohort definitions for all nine speaker groups; the utterance design and why each sentence is clinically relevant; how participants are recruited and paid; which speech recognition engines are tested; how word error rate is normalised and scored; and how clinical meaning errors are scored separately by two independent raters.</p>
+    </div>
+    <div class="card" id="results">
+      <h3 class="display">Results</h3>
+      <p>Word error rate by speaker group, engine by engine, with clinical meaning errors reported separately.</p>
+      <div class="label" id="results-data">Results publishing January 2027</div>
+    </div>
+    <div class="card dark" id="benchmark-offer">
+      <h3 class="display">The benchmark is free</h3>
+      <p>Free to UK public bodies, free to every company in the UK Sovereign AI programme, and free to every supplier on the NHS England ambient voice technology registry.</p>
+      <p class="strong">Fund one asset, and more than thirty companies get better.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 TRUST -->
 <section class="sec" id="trust">
-<div class="ghost" aria-hidden="true">06</div>
-<div class="wrap">
-  <div class="shead-block rv">
-    <div class="eyebrow">06 · Trust</div>
-    <h2>Built on consent. Verified by linguists. <span class="it">Held in trust.</span></h2>
+  <div class="wrap head">
+    <div class="label type">06 · Trust</div>
+    <h2 class="display">Built on consent. Verified by linguists. <span class="hl">Held in trust.</span></h2>
   </div>
-  <div class="trust stag">
-    <div class="tr">
-      <span class="ic">🔒</span>
-      <h3>Consent-first</h3>
-      <p>No voice data enters the Bank without explicit, informed consent. Withdraw any time. We honour it within 30 days.</p>
-    </div>
-    <div class="tr">
-      <span class="ic">✓</span>
-      <h3>Linguistically verified</h3>
-      <p>Trained linguists verify every recording for transcription accuracy, annotation, and language tagging before archival.</p>
-    </div>
-    <div class="tr">
-      <span class="ic">🌐</span>
-      <h3>Open by default</h3>
-      <p>All Bank data will be released under an open licence. Sensitive content gated to approved researchers with ethics review.</p>
-    </div>
-  </div>
-</div>
+  <ul class="wrap topics three tilts">
+    <li class="card topic rise"><span data-icon="consent"></span><h3 class="display">Consent-first</h3><p>No voice data enters the Bank without explicit, informed consent. Withdraw any time. We honour it within 30 days.</p></li>
+    <li class="card topic rise"><span data-icon="verify"></span><h3 class="display">Linguistically verified</h3><p>Trained linguists verify every recording for transcription accuracy, annotation, and language tagging before archival.</p></li>
+    <li class="card topic rise"><span data-icon="open"></span><h3 class="display">Open by default</h3><p>All Bank data will be released under an open licence. Sensitive content gated to approved researchers with ethics review.</p></li>
+  </ul>
 </section>
 
-<!-- ========== 07 · ROADMAP ========== -->
-<section class="sec tint" id="roadmap">
-<div class="ghost" aria-hidden="true">07</div>
-<div class="wrap">
-  <div class="shead-block rv">
-    <div class="eyebrow">07 · Roadmap</div>
-    <h2>Where we are, where we're <span class="it">going.</span></h2>
+<!-- 07 ROADMAP -->
+<section class="sec" id="roadmap">
+  <div class="wrap head">
+    <div class="label type">07 · Roadmap</div>
+    <h2 class="display">Where we are, where we're <span class="hl">going.</span></h2>
   </div>
-  <div class="road rv">
-    <div class="rd now">
-      <div class="rd-dot"></div>
-      <div class="rd-body">
-        <div class="rd-date">Q4 2026 · Now</div>
-        <h4>Initiative announced</h4>
+  <div class="wrap">
+    <ol class="path">
+      <li class="stop now">
+        <span class="pill when" style="--tilt:-3deg">Q4 2026 · Now</span>
+        <h3 class="display">Initiative announced</h3>
         <p>Partnership conversations begin. Interest registration opens.</p>
-      </div>
-    </div>
-    <div class="rd">
-      <div class="rd-dot"></div>
-      <div class="rd-body">
-        <div class="rd-date">Q1 2027</div>
-        <h4>Governance board convened</h4>
+      </li>
+      <li class="stop">
+        <span class="pill when" style="--tilt:3deg">Q1 2027</span>
+        <h3 class="display">Governance board convened</h3>
         <p>First pilot deposits: Nigerian Pidgin and Yoruba, ~100 hours.</p>
-      </div>
-    </div>
-    <div class="rd">
-      <div class="rd-dot"></div>
-      <div class="rd-body">
-        <div class="rd-date">Q2 2027</div>
-        <h4>Public launch</h4>
+      </li>
+      <li class="stop">
+        <span class="pill when" style="--tilt:-3deg">Q2 2027</span>
+        <h3 class="display">Public launch</h3>
         <p>10 African languages, ~1,000 hours. API and bulk download opened.</p>
-      </div>
-    </div>
-    <div class="rd">
-      <div class="rd-dot"></div>
-      <div class="rd-body">
-        <div class="rd-date">Q4 2027</div>
-        <h4>10,000 hours</h4>
+      </li>
+      <li class="stop">
+        <span class="pill when" style="--tilt:3deg">Q4 2027</span>
+        <h3 class="display">10,000 hours</h3>
         <p>25 African languages. First Commonwealth language deposits.</p>
-      </div>
-    </div>
-    <div class="rd">
-      <div class="rd-dot"></div>
-      <div class="rd-body">
-        <div class="rd-date">2028+</div>
-        <h4>Commonwealth expansion</h4>
+      </li>
+      <li class="stop">
+        <span class="pill when" style="--tilt:-3deg">2028+</span>
+        <h3 class="display">Commonwealth expansion</h3>
         <p>Caribbean, South Asian, Pacific languages. Educational partnerships at scale.</p>
-      </div>
-    </div>
-    <div class="rd">
-      <div class="rd-dot"></div>
-      <div class="rd-body">
-        <div class="rd-date">2030</div>
-        <h4>100,000+ hours · 100+ languages</h4>
+      </li>
+      <li class="stop">
+        <span class="pill when" style="--tilt:3deg">2030</span>
+        <h3 class="display">100,000+ hours · 100+ languages</h3>
         <p>The world's largest consensually sourced, open voice archive.</p>
-      </div>
-    </div>
+      </li>
+    </ol>
   </div>
-</div>
 </section>
 
-<!-- ========== GET INVOLVED ========== -->
-<section class="sec join" id="register">
-<div class="join-glow"></div>
-<div class="ghost" aria-hidden="true">08</div>
-<div class="wrap">
-  <div class="shead-block rv">
-    <div class="eyebrow">08 · Get involved</div>
-    <h2>Be part of the Bank from <span class="it">day one.</span></h2>
+<!-- 08 GET INVOLVED -->
+<section class="sec wipe" id="register">
+  <div class="wrap head">
+    <div class="label type">08 · Get involved</div>
+    <h2 class="display">Be part of the Bank from <span class="hl">day one.</span></h2>
   </div>
-
-  <div class="join-grid stag">
-    <div class="join-card">
-      <h3>Register interest</h3>
-      <p>Get notified when the Bank launches. Updates on deposits, API access, and partnership opportunities.</p>
-      <a class="btn btn-a" href="#register-form">Register below <span class="ar">↓</span></a>
-    </div>
-    <div class="join-card">
-      <h3>Partner with us</h3>
-      <p>Universities, government bodies, foundations: formal partnerships, dataset access, governance board seats.</p>
-      <a class="btn btn-g" href="mailto:hello@accentstudio.io?subject=British%20Voices%20Bank%20%E2%80%94%20Partnership%20inquiry">Get in touch <span class="ar">→</span></a>
-    </div>
-    <div class="join-card">
-      <h3>Contribute your voice</h3>
-      <p>Native speakers of under-represented languages: get paid, help build the Bank, keep your language alive.</p>
-      <a class="btn btn-g" href="/apply">Start contributing <span class="ar">→</span></a>
-    </div>
-    <div class="join-card">
-      <h3>Press & media</h3>
-      <p>Covering AI inclusion, language preservation, or UK AI policy? We're here.</p>
-      <a class="btn btn-g" href="mailto:hello@accentstudio.io?subject=British%20Voices%20Bank%20%E2%80%94%20Press%20inquiry">Press contact <span class="ar">→</span></a>
-    </div>
-  </div>
-
-  <div class="form-wrap rv" id="register-form">
-    <h3>Register your interest</h3>
-    <p class="note">We'll notify you when the Bank launches and share updates on deposits and API access.</p>
+  <ul class="wrap topics tilts">
+    <li class="card topic rise"><h3 class="display">Register interest</h3><p>Get notified when the Bank launches. Updates on deposits, API access, and partnership opportunities.</p><a class="btn btn-lead" href="#register-form"><span class="t">Register below</span> <span class="arrow" aria-hidden="true">↓</span></a></li>
+    <li class="card topic rise"><h3 class="display">Partner with us</h3><p>Universities, government bodies, foundations: formal partnerships, dataset access, governance board seats.</p><a class="btn btn-ink" href="mailto:hello@accentstudio.io?subject=British%20Voices%20Bank%20%E2%80%94%20Partnership%20inquiry"><span class="t">Get in touch</span> <span class="arrow" aria-hidden="true">→</span></a></li>
+    <li class="card topic rise"><h3 class="display">Contribute your voice</h3><p>Native speakers of under-represented languages: get paid, help build the Bank, keep your language alive.</p><a class="btn btn-ink" href="/apply"><span class="t">Start contributing</span> <span class="arrow" aria-hidden="true">→</span></a></li>
+    <li class="card topic rise"><h3 class="display">Press &amp; media</h3><p>Covering AI inclusion, language preservation, or UK AI policy? We're here.</p><a class="btn btn-ink" href="mailto:hello@accentstudio.io?subject=British%20Voices%20Bank%20%E2%80%94%20Press%20inquiry"><span class="t">Press contact</span> <span class="arrow" aria-hidden="true">→</span></a></li>
+  </ul>
+  <div class="wrap">
+    <div class="card form-card" id="register-form">
+    <h3 class="display">Register your interest</h3>
+    <p>We'll notify you when the Bank launches and share updates on deposits and API access.</p>
     <form id="bvbForm" autocomplete="on">
       <div class="field">
         <label for="rf-name">Your name</label>
@@ -911,7 +935,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
         <input type="email" id="rf-email" name="email" required autocomplete="email" placeholder="you@example.org">
       </div>
       <div class="field">
-        <label for="rf-org">Organisation <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--faint)">(optional)</span></label>
+        <label for="rf-org">Organisation <span>(optional)</span></label>
         <input type="text" id="rf-org" name="org" autocomplete="organization" placeholder="University, department, company, or public body">
       </div>
       <div class="field">
@@ -926,241 +950,64 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
         </select>
       </div>
       <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
-      <button type="submit" class="btn btn-a">Register interest <span class="ar">→</span></button>
+      <button type="submit" class="btn btn-lead"><span class="t">Register interest</span> <span class="arrow" aria-hidden="true">→</span></button>
       <div class="form-msg" id="bvbMsg" aria-live="polite"></div>
     </form>
+    </div>
   </div>
-</div>
 </section>
 
-<!-- ========== CONTRIBUTE + LICENCE (accordion) ========== -->
+<!-- CONTRIBUTE AND LICENCE -->
 <section class="sec" id="contribute">
-<div class="wrap">
-  <div class="shead-block rv">
-    <div class="eyebrow">Contribute & licence</div>
-    <h2>Everything you need to <span class="it">know.</span></h2>
+  <div class="wrap head">
+    <div class="label type">Contribute & licence</div>
+    <h2 class="display">Everything you need to <span class="hl">know.</span></h2>
   </div>
-  <div class="faq rv">
-    <details>
-      <summary>What it means to contribute</summary>
-      <div class="a">You record short pieces of speech, conversation, and language improv, guided by prompts, in your native language. Every recording is reviewed by a linguist. Every contribution gets you paid. Every voice gets credited.</div>
-    </details>
-    <details>
-      <summary>What you earn</summary>
-      <div class="a">We pay competitively for every verified minute of voice contributed. Rates vary by language and demand. Transparency is a core principle: rates are published on our contributor dashboard.</div>
-    </details>
-    <details>
-      <summary>What happens to your voice</summary>
-      <div class="a">Your voice data is used in two ways: in Accent Studio's commercial dataset for AI labs, and in the British Voices Bank for public use. You consent to both uses explicitly. You can withdraw at any time.</div>
-    </details>
-    <details>
-      <summary>Who can contribute</summary>
-      <div class="a">Native speakers of any under-represented language. Starting with African languages, expanding to Commonwealth and global languages over 2027 and beyond.</div>
-    </details>
-    <details>
-      <summary>The licence</summary>
-      <div class="a">Bank data is released under Creative Commons Attribution 4.0 International (CC BY 4.0). Anyone can use it for any purpose, including training commercial models, provided they attribute the British Voices Bank and name the dataset version. There is no approval process, no revenue threshold, and no separate licence to buy. That is what open means, and we mean it.<br><br>Our commissioned corpus is a different product. It is voice data we produce to order for paying customers, it is not openly licensed, and it is not part of the Bank. We will never describe it as open.</div>
-    </details>
-    <details>
-      <summary>The deposit embargo</summary>
-      <div class="a">A recording enters the Bank twelve months after its first commercial delivery, not immediately. The embargo protects the commercial value of the commissioned work that funds the Bank, and it stops a buyer simply waiting for the free version.<br><br>We publish the embargo rather than leave an unexplained gap between production and deposit. Contributors are told before any recording of theirs is deposited, and have thirty days to object.</div>
-    </details>
-    <details>
-      <summary>Attribution</summary>
-      <div class="a">Cite the British Voices Bank, include the dataset version, and credit individual contributors where they have requested named attribution.</div>
-    </details>
-    <details>
-      <summary>Governance</summary>
-      <div class="a">Maintained by Accent AI Studio Ltd (company number 17536012). An external governance board (in formation) of linguists, data ethicists, Commonwealth cultural representatives, and public-interest technologists will review operational decisions before launch.</div>
-    </details>
-    <details>
-      <summary>Compliance</summary>
-      <div class="a">Operated in compliance with UK GDPR, the Data Protection Act 2018, and relevant international frameworks. Full compliance statement will be published at launch.</div>
-    </details>
-  </div>
-</div>
-</section>
-
-<!-- ========== FOOTER ========== -->
-<footer class="foot">
-<div class="wrap">
-  <div class="foot-grid">
+  <div class="wrap listen">
+    <div class="ear" aria-hidden="true"><div data-speaker="doric"></div></div>
     <div>
-      <a class="brand" href="/" aria-label="Accent Studio × The British Voices Bank">
-        <svg class="brand-mark" viewBox="0 0 94 86" height="30" aria-hidden="true"><path fill="var(--acc)" fill-rule="evenodd" d="M38 0 L56 0 L94 70 L83 86 L11 86 L0 70 Z M52.03 29.72 A15 15 0 0 1 62.96 47.91 L59.57 61.49 A15 15 0 0 1 45.92 72.83 L42.64 86 L33.36 86 L37.19 70.66 A15 15 0 0 1 30.46 54.23 L33.85 40.65 A15 15 0 0 1 52.03 29.72 Z"/></svg>
-        <span class="brand-x" aria-hidden="true">×</span>
-        <span class="brand-name">The British Voices Bank</span>
-      </a>
-      <p style="margin-top:14px;color:var(--faint);font-size:.88rem;max-width:32ch;line-height:1.6">The voice data foundry. Built for the people machine learning needs to hear, paid out to the people who play.</p>
-    </div>
-    <div class="foot-col">
-      <div class="fh">Voices Bank</div>
-      <a href="#gap">The gap</a>
-      <a href="#how">How it works</a>
-      <a href="#archive">The archive</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#register">Register interest</a>
-    </div>
-    <div class="foot-col">
-      <div class="fh">Studio</div>
-      <a href="/">Players</a>
-      <a href="/labs">Labs</a>
-      <a href="/apply">Apply</a>
-      <a href="/brand-kit">Brand kit</a>
-    </div>
-    <div class="foot-col">
-      <div class="fh">Legal</div>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="/cookies">Cookies</a>
+      <details class="acc"><summary><span class="q">What it means to contribute</span><span class="plus" aria-hidden="true"></span></summary><div class="a">You record short pieces of speech, conversation, and language improv, guided by prompts, in your native language. Every recording is reviewed by a linguist. Every contribution gets you paid. Every voice gets credited.</div></details>
+      <details class="acc"><summary><span class="q">What you earn</span><span class="plus" aria-hidden="true"></span></summary><div class="a">We pay competitively for every verified minute of voice contributed. Rates vary by language and demand. Transparency is a core principle: rates are published on our contributor dashboard.</div></details>
+      <details class="acc"><summary><span class="q">What happens to your voice</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Your voice data is used in two ways: in Accent Studio's commercial dataset for AI labs, and in the British Voices Bank for public use. You consent to both uses explicitly. You can withdraw at any time.</div></details>
+      <details class="acc"><summary><span class="q">Who can contribute</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Native speakers of any under-represented language. Starting with African languages, expanding to Commonwealth and global languages over 2027 and beyond.</div></details>
+      <details class="acc"><summary><span class="q">The licence</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Bank data is released under Creative Commons Attribution 4.0 International (CC BY 4.0). Anyone can use it for any purpose, including training commercial models, provided they attribute the British Voices Bank and name the dataset version. There is no approval process, no revenue threshold, and no separate licence to buy. That is what open means, and we mean it.<br><br>Our commissioned corpus is a different product. It is voice data we produce to order for paying customers, it is not openly licensed, and it is not part of the Bank. We will never describe it as open.</div></details>
+      <details class="acc"><summary><span class="q">The deposit embargo</span><span class="plus" aria-hidden="true"></span></summary><div class="a">A recording enters the Bank twelve months after its first commercial delivery, not immediately. The embargo protects the commercial value of the commissioned work that funds the Bank, and it stops a buyer simply waiting for the free version.<br><br>We publish the embargo rather than leave an unexplained gap between production and deposit. Contributors are told before any recording of theirs is deposited, and have thirty days to object.</div></details>
+      <details class="acc"><summary><span class="q">Attribution</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Cite the British Voices Bank, include the dataset version, and credit individual contributors where they have requested named attribution.</div></details>
+      <details class="acc"><summary><span class="q">Governance</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Maintained by Accent AI Studio Ltd (company number 17536012). An external governance board (in formation) of linguists, data ethicists, Commonwealth cultural representatives, and public-interest technologists will review operational decisions before launch.</div></details>
+      <details class="acc"><summary><span class="q">Compliance</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Operated in compliance with UK GDPR, the Data Protection Act 2018, and relevant international frameworks. Full compliance statement will be published at launch.</div></details>
     </div>
   </div>
-  <div class="foot-legal">
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="foot wipe">
+  <svg class="foot-line" aria-hidden="true" focusable="false"><path pathLength="1"/></svg>
+  <div class="wrap foot-grid">
+      <div>
+        <a class="pill brand" href="/" aria-label="Accent Studio × The British Voices Bank"><svg class="mark" viewBox="0 0 94 86" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M38 0 L56 0 L94 70 L83 86 L11 86 L0 70 Z M52.03 29.72 A15 15 0 0 1 62.96 47.91 L59.57 61.49 A15 15 0 0 1 45.92 72.83 L42.64 86 L33.36 86 L37.19 70.66 A15 15 0 0 1 30.46 54.23 L33.85 40.65 A15 15 0 0 1 52.03 29.72 Z"/></svg><span aria-hidden="true">×</span><span class="t">The British Voices Bank</span></a>
+        <p>The voice data foundry. Built for the people machine learning needs to hear, paid out to the people who play.</p>
+      </div>
+      <div><div class="label">Voices Bank</div><ul><li><a href="#gap">The gap</a></li><li><a href="#how">How it works</a></li><li><a href="#archive">The archive</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#register">Register interest</a></li></ul></div>
+      <div><div class="label">Studio</div><ul><li><a href="/">Players</a></li><li><a href="/labs">Labs</a></li><li><a href="/apply">Apply</a></li><li><a href="/brand-kit">Brand kit</a></li></ul></div>
+      <div><div class="label">Legal</div><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/cookies">Cookies</a></li></ul></div>
+  </div>
+  <div class="wrap"><div class="foot-name display" aria-hidden="true"><span>The British Voices Bank</span></div></div>
+  <div class="wrap foot-legal">
     <span>© 2026 Accent AI Studio Ltd (17536012)</span>
-    <span style="color:var(--line)">·</span>
     <span>Registered office: Flat 11 Van Gogh Court, Amsterdam Road, London E14 3UY</span>
-    <span style="color:var(--line)">·</span>
     <a href="/">accentstudio.io</a>
   </div>
-</div>
 </footer>
 
-<!-- cookie banner -->
+<!-- COOKIE NOTICE -->
 <div class="cc" id="cc" role="dialog" aria-label="Cookie notice">
   <p>We use minimal cookies: one preference plus optional, privacy preserving analytics. No cross site trackers. <a href="/cookies">Cookie policy</a></p>
   <div class="btns">
-    <button class="min" id="ccMin">Essential only</button>
-    <button class="ok" id="ccOk">Accept all</button>
+    <button class="btn btn-ink" type="button" id="ccMin"><span class="t">Essential only</span></button>
+    <button class="btn btn-lead" type="button" id="ccOk"><span class="t">Accept all</span></button>
   </div>
 </div>
 
-<script>
-(function(){
-'use strict';
-var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- reveal on scroll ---------- */
-var obs=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});
-},{threshold:.12});
-document.querySelectorAll('.rv,.stag').forEach(function(el){obs.observe(el);});
-
-/* ---------- animated counter stats ---------- */
-var counted=false;
-var cobs=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(!e.isIntersecting||counted)return;
-    counted=true;
-    document.querySelectorAll('[data-count]').forEach(function(el){
-      var target=parseInt(el.dataset.count,10);
-      var prefix=el.dataset.prefix||'';
-      var suffix=el.dataset.suffix||'';
-      if(reduced){el.textContent=prefix+target.toLocaleString()+suffix;return;}
-      var start=0,dur=1600,t0=null;
-      function tick(ts){
-        if(!t0)t0=ts;
-        var p=Math.min((ts-t0)/dur,1);
-        p=1-Math.pow(1-p,3);
-        var v=Math.round(start+(target-start)*p);
-        el.textContent=prefix+v.toLocaleString()+suffix;
-        if(p<1)requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-    document.querySelectorAll('[data-raw]').forEach(function(el){
-      if(reduced){el.textContent=el.dataset.raw;return;}
-      var txt=el.dataset.raw;
-      el.textContent='';
-      var i=0;
-      var tid=setInterval(function(){
-        i++;el.textContent=txt.slice(0,i);
-        if(i>=txt.length)clearInterval(tid);
-      },120);
-    });
-    cobs.disconnect();
-  });
-},{threshold:.3});
-document.querySelectorAll('.stat-row').forEach(function(el){cobs.observe(el);});
-
-/* ---------- language bars animate on scroll ---------- */
-var lobs=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){
-    if(!e.isIntersecting)return;
-    e.target.querySelectorAll('.lang').forEach(function(l,i){
-      setTimeout(function(){l.classList.add('in');},i*80);
-    });
-    lobs.unobserve(e.target);
-  });
-},{threshold:.2});
-var lg=document.getElementById('langGrid');
-if(lg)lobs.observe(lg);
-
-/* ---------- hero ring pulse ---------- */
-if(!reduced){
-  var rings=document.querySelectorAll('.voice-ring');
-  rings.forEach(function(r,i){
-    r.style.animation='ringPulse '+(3+i*.4)+'s ease-in-out infinite '+(i*.5)+'s';
-  });
-  var style=document.createElement('style');
-  style.textContent='@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.03);opacity:.65}}';
-  document.head.appendChild(style);
-}
-
-/* ---------- equalizer ---------- */
-var eqEl=document.getElementById('eq');
-if(eqEl){
-  for(var i=0;i<80;i++){
-    var bar=document.createElement('i');
-    bar.style.animationDelay=(Math.random()*2).toFixed(2)+'s';
-    bar.style.animationDuration=(1+Math.random()*1.2).toFixed(2)+'s';
-    eqEl.appendChild(bar);
-  }
-}
-
-/* ---------- mobile menu ---------- */
-var burger=document.getElementById('burger'),menu=document.getElementById('menu'),menuX=document.getElementById('menuX');
-function closeMenu(){menu.classList.remove('open');menu.setAttribute('aria-hidden','true');burger.setAttribute('aria-expanded','false');document.body.style.overflow='';}
-burger.addEventListener('click',function(){menu.classList.add('open');menu.setAttribute('aria-hidden','false');burger.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';});
-menuX.addEventListener('click',closeMenu);
-menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
-
-/* ---------- cookie banner ---------- */
-var cc=document.getElementById('cc');
-try{if(!localStorage.getItem('as-consent')){setTimeout(function(){cc.classList.add('show');},1400);}}catch(e){}
-function setConsent(v){try{localStorage.setItem('as-consent',v);}catch(e){}cc.classList.remove('show');}
-document.getElementById('ccOk').addEventListener('click',function(){setConsent('all');});
-document.getElementById('ccMin').addEventListener('click',function(){setConsent('essential');});
-
-/* ---------- registration form → Supabase ---------- */
-var SB_URL='https://uazcoxinsnkjjogfovlg.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVhemNveGluc25rampvZ2ZvdmxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNDEzMzksImV4cCI6MjEwMzkxNzMzOX0.DDicud2wnq6jhF3qsJy8qZ20NUzme32TI1vpY5MqdrQ';
-var form=document.getElementById('bvbForm'),msg=document.getElementById('bvbMsg'),sbtn=form.querySelector('button[type=submit]');
-
-form.addEventListener('submit',function(e){
-  e.preventDefault();
-  var name=form.elements.namedItem('name').value.trim();
-  var email=form.elements.namedItem('email').value.trim();
-  var org=form.elements.namedItem('org').value.trim();
-  var aud=form.elements.namedItem('audience_type').value;
-  if(form._gotcha.value){msg.style.color='var(--acc)';msg.textContent='Thank you. We will be in touch.';form.reset();return;}
-  if(name.length<2){msg.style.color='var(--coral)';msg.textContent='Please enter your name.';return;}
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.style.color='var(--coral)';msg.textContent='Please enter a valid email address.';return;}
-  sbtn.disabled=true;msg.style.color='var(--mut)';msg.textContent='Submitting…';
-  fetch(SB_URL+'/rest/v1/bvb_registrations',{
-    method:'POST',
-    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
-    body:JSON.stringify({name:name,email:email,organisation:org||null,audience_type:aud||null,user_agent:navigator.userAgent.slice(0,400)})
-  })
-  .then(function(r){
-    if(!r.ok)throw new Error('Could not submit right now. Please try again shortly.');
-    msg.style.color='var(--acc)';
-    msg.textContent='Thank you, '+name.split(/\s+/)[0]+'. We will notify you when the Bank launches.';
-    form.reset();
-  })
-  .catch(function(err){msg.style.color='var(--coral)';msg.textContent=err.message||'Something went wrong. Please try again.';})
-  .then(function(){sbtn.disabled=false;});
-});
-
-})();
-</script>
 </body>
 </html>

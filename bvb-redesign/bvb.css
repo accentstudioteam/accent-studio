@@ -41,6 +41,7 @@ a{color:inherit}
 .btn:not(:has(.arrow)){padding-inline:1.4em}
 .btn-lead{--tilt:-2deg;background:var(--lead);color:var(--on-lead)}
 .btn-ink{--tilt:2deg;background:var(--ink);color:var(--paper)}
+.btn .t{white-space:nowrap}
 .btn .arrow{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid currentColor;font:600 1.1rem/1 var(--text);letter-spacing:0}
 a.pill,.btn,.play,.acc summary{touch-action:manipulation}
 /* Plain hover: what you get with reduced motion, or without GSAP */

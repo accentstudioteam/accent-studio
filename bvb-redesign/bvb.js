@@ -201,6 +201,14 @@
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.defaults({ ease: 'power3.out' });
 
+  /* A link such as #register jumps before the pinned sections add their height, so land again once they have. Never after the visitor has moved. */
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { window.addEventListener(t, function () { moved = true; }, { once: true, passive: true }); });
+  function landOnHash() {
+    var nav = performance.getEntriesByType('navigation')[0], to = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (to && !moved && (!nav || nav.type === 'navigate')) to.scrollIntoView();
+  }
+
   var fontsReady = Promise.race([
     Promise.all([document.fonts.load('400 1em Anton'), document.fonts.load('600 1em "Instrument Sans"'), document.fonts.ready]),
     new Promise(function (done) { setTimeout(done, 1500); })
@@ -210,7 +218,7 @@
     drawLine();
     fitFooter();
     lines.forEach(function (l) { l.lay(); });
-    var mm = gsap.matchMedia(), introPlayed = false;
+    var mm = gsap.matchMedia(), introPlayed = false, landed = false;
     mm.add({
       motion: '(prefers-reduced-motion: no-preference)',
       reduce: '(prefers-reduced-motion: reduce)',
@@ -239,6 +247,7 @@
       undo.push(reveals());
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
+      if (!landed) { landed = true; landOnHash(); }
       return function () { undo.forEach(function (f) { f(); }); };
     });
   });

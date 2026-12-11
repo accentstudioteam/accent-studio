@@ -27,6 +27,7 @@ const staticFiles = [
   "terms.html",
   "cookies.html",
   "british-voices-bank.html",
+  "british-voices-bank.js",
   "favicon.ico",
   "favicon.svg",
   "apple-touch-icon.png",
@@ -41,7 +42,7 @@ for (const f of staticFiles) {
     console.log(`[build] + ${f}`);
   }
 }
-for (const d of ["samples", "audio", "brand", "legal"]) {
+for (const d of ["samples", "audio", "brand", "legal", "vendor"]) {
   const src = join(root, d);
   if (existsSync(src)) {
     cpSync(src, join(dist, d), { recursive: true });
