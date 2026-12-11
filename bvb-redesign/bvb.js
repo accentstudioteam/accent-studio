@@ -70,6 +70,7 @@
       if (!introPlayed) { introPlayed = true; undo.push(heroIntro()); }
       undo.push(heroLoops());
       heroParallax(ctx.conditions.phone);
+      undo.push(lockedText(ctx.conditions.phone));
       return function () { undo.forEach(function (f) { f(); }); };
     });
   });
@@ -105,5 +106,33 @@
     var st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
     gsap.to(headline, { yPercent: -12, ease: 'none', scrollTrigger: st });
     if (!phone) gsap.to('.cast', { yPercent: -30, ease: 'none', scrollTrigger: st });
+  }
+
+  /* 3.5 The locked paragraph. One timeline: each word goes faint lead, full lead, then ink. */
+  function lockedText(phone) {
+    var lock = document.querySelector('.lock'), text = lock.querySelector('.lock-text');
+    var pills = lock.querySelectorAll('.pill'), READING = 3.5;
+
+    /* Screen readers get the sentence whole, not word by word. */
+    var spoken = document.createElement('p');
+    spoken.className = 'sr';
+    spoken.textContent = text.textContent;
+    text.before(spoken);
+    text.setAttribute('aria-hidden', 'true');
+
+    var split = new SplitText(text, { type: 'words', wordsClass: 'word', aria: 'none' });
+    var tl = gsap.timeline({
+      defaults: { ease: 'none', duration: 1 },
+      scrollTrigger: { trigger: lock, start: 'top top', end: phone ? '+=110%' : '+=220%', pin: true, scrub: 0.8, invalidateOnRefresh: true }
+    });
+    tl.fromTo(split.words, { '--seen': 0.35 }, { '--seen': 1, stagger: 1 }, 0)
+      .fromTo(split.words, { '--read': '0%' }, { '--read': '100%', stagger: 1 }, READING);
+    var total = tl.duration();
+    tl.to({}, { duration: 2 }); /* hold on the finished sentence before letting go */
+    [0.3, 0.55, 0.8].forEach(function (at, i) {
+      tl.from(pills[i], { scale: 0, duration: total * 0.06, ease: 'back.out(2)' }, total * at);
+    });
+
+    return function () { split.revert(); spoken.remove(); text.removeAttribute('aria-hidden'); };
   }
 })();
