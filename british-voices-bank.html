@@ -32,12 +32,15 @@
 <script>(function(d){d.className='js';setTimeout(function(){if(!window.gsap)d.className='no-js'},4000)})(document.documentElement)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" href="/vendor/fonts/boldonse-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* British Voices Bank redesign. Tokens come from docs/bvb-redesign-plan.md, section 1. */
 
+/* Boldonse is drawn far larger than its stated size, so it is scaled to sit like any other face */
+@font-face{font-family:'Boldonse';src:url('/vendor/fonts/boldonse-latin.woff2') format('woff2');font-weight:400;font-display:swap;size-adjust:62%;ascent-override:153%;descent-override:37%;line-gap-override:0%}
 :root{
-  --display:'Anton','Arial Narrow',Impact,sans-serif;
+  --display:'Boldonse','Arial Black',Impact,sans-serif;
   --text:'Instrument Sans',system-ui,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
   --pad:clamp(24px,5.5vw,80px);
@@ -164,7 +167,7 @@ h1.display{font-size:clamp(3.2rem,11vw,11rem)}
 .hl{color:var(--lead)}
 h1 .ln{display:block}
 h1{font-kerning:none} /* so nothing shifts when the letters are split */
-h1 .ch{transform-origin:50% 88%} /* the Anton baseline: letters grow and duck from it */
+h1 .ch{transform-origin:50% 88%} /* the baseline: letters grow and duck from it */
 .hero-pills .pill{position:absolute;white-space:nowrap}
 .hero-pills .pill:nth-child(1){left:74%;top:4%}
 .hero-pills .pill:nth-child(2){left:76%;top:46%}
@@ -233,7 +236,7 @@ h1 .ch{transform-origin:50% 88%} /* the Anton baseline: letters grow and duck fr
   :root{--line-w:8px}
   .headline{margin-bottom:84px}
   .hero-pills .pill:nth-child(1){left:auto;right:0;top:-13%}
-  .hero-pills .pill:nth-child(2){left:auto;right:0;top:58%}
+  .hero-pills .pill:nth-child(2){left:auto;right:0;top:80%}
   .hero-pills .pill:nth-child(3){top:104%}
   .sub{flex-basis:100%}
   .cast{--w:190px;gap:10px;scroll-snap-type:x proximity;scroll-padding:var(--pad)}
@@ -258,18 +261,10 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
 .lock-in{position:relative;width:100%;padding-top:110px;padding-bottom:110px}
 .lock-text{font-weight:600;font-size:clamp(1.8rem,4.4vw,4rem);line-height:1.16;letter-spacing:-.015em;text-align:center;max-width:22ch;margin:0 auto}
 .word{opacity:var(--seen,1);color:color-mix(in srgb,var(--ink) var(--read,100%),var(--lead))}
-.lock-pills .pill{position:absolute;max-width:270px;text-align:center;border-radius:24px}
-.lock-pills .pill:nth-child(1){left:9%;top:6px}
-.lock-pills .pill:nth-child(2){right:9%;top:0}
-.lock-pills .pill:nth-child(3){left:20%;bottom:6px}
 @media (max-width:759px){
   .gap-head{padding-top:110px}
   .lock-in{padding-top:110px;padding-bottom:156px}
-  .lock-pills .pill{max-width:230px}
-  .lock-pills .pill:nth-child(1){left:16px;top:20px}
-  .lock-pills .pill:nth-child(2){right:16px;top:auto;bottom:90px}
-  .lock-pills .pill:nth-child(3){left:16px;bottom:8px}
-}
+        }
 
 /* ---------- Every section after the gap ---------- */
 .sec{position:relative;padding:clamp(80px,10vw,150px) 0}
@@ -377,10 +372,7 @@ h4{margin:0}
 .groups .label{margin-bottom:18px}
 .pills{display:flex;flex-wrap:wrap;gap:12px 10px}
 .pills .pill{font-size:.8rem}
-.bm{display:inline-block;margin:-.2em -.5em -.2em .5em;padding:.25em .7em;border-radius:99px;background:#FFC21A;color:var(--ink);font-size:.72rem}
 .group .small{margin-top:16px}
-.miles{padding-top:60px;padding-bottom:0}
-.miles .n{font-size:clamp(2.6rem,4.4vw,4.4rem);margin-top:14px}
 
 /* ---------- Topic cards: audiences, benchmark, trust ---------- */
 .topics{display:grid;grid-template-columns:1fr 1fr;gap:26px}
@@ -413,7 +405,18 @@ h4{margin:0}
 
 /* ---------- Roadmap ---------- */
 .when{margin:0!important}
-#roadmap .stop{padding-bottom:clamp(60px,7vw,100px)}
+/* The roadmap is a staircase, so it never reads as the method's winding line again */
+#roadmap .stop{width:44%;margin-left:calc(var(--step)*11%);padding-left:62px;padding-bottom:clamp(64px,6vw,92px)}
+#roadmap .stop:nth-of-type(2){--step:1}
+#roadmap .stop:nth-of-type(3){--step:2}
+#roadmap .stop:nth-of-type(4){--step:3}
+#roadmap .stop:nth-of-type(5){--step:4}
+#roadmap .stop:nth-of-type(6){--step:5}
+#roadmap .stop:nth-of-type(1){--step:0}
+@media (max-width:759px){
+  #roadmap .stop{width:auto;margin-left:0;padding-left:46px}
+  #roadmap .stop:nth-of-type(even){padding-left:76px}
+}
 #roadmap .stop h3{margin-top:18px}
 .node.now{animation:ring 1.6s ease-out infinite}
 @keyframes ring{from{stroke-width:3;stroke-opacity:1}to{stroke-width:34;stroke-opacity:0}}
@@ -632,11 +635,6 @@ h4{margin:0}
   <div class="lock">
     <div class="wrap lock-in">
       <p class="lock-text">When a language can't be heard by the machines that mediate daily life, it slips further from the modern world. This is solvable.</p>
-      <ul class="lock-pills">
-        <li class="pill" style="--tilt:-5deg">2,000+ · Languages spoken across Africa</li>
-        <li class="pill rev" style="--tilt:4deg">&lt;20 · Represented in modern voice AI</li>
-        <li class="pill" style="--tilt:-3deg">1 in 10 · World's languages in open voice datasets</li>
-      </ul>
     </div>
   </div>
   <ul class="wrap stats tilts">
@@ -651,14 +649,14 @@ h4{margin:0}
   <div class="wrap head">
     <div class="label type">02 · Method</div>
     <h2 class="display">How the work <span class="hl">is done.</span></h2>
-    <p class="lead fade">Every research question below needs speech that does not currently exist in any usable form. We produce it to a standard we will publish, with consent recorded at the point of recording, verification by trained linguists, and open release of the result.</p>
+    <p class="lead fade">Every research question below needs speech that does not currently exist in any usable form. We produce it to a standard we will publish, in four steps.</p>
   </div>
   <div class="wrap">
     <ol class="path">
       <li class="stop">
         <div class="num display">01</div>
         <h3 class="display">Consent-first <span data-icon="consent"></span></h3>
-        <p>Contributors consent explicitly to how their data will be used. No scraping. No collection without consent.</p>
+        <p>Contributors consent explicitly to how their data will be used. No scraping. No collection without consent. Withdraw any time, and we honour it within 30 days.</p>
         <span class="pill" style="--tilt:-3deg">Informed · specific · revocable</span>
       </li>
       <li class="stop">
@@ -671,13 +669,11 @@ h4{margin:0}
         <div class="num display">03</div>
         <h3 class="display">Deposited <span data-icon="deposit"></span></h3>
         <p>A minimum of 20% of our annual commercial production, measured in verified hours, is deposited into the Bank after a twelve month embargo from first commercial delivery.</p>
-        <span class="pill" style="--tilt:-2deg">20% of verified hours · 12 month embargo</span>
       </li>
       <li class="stop">
         <div class="num display">04</div>
         <h3 class="display">Openly <span data-icon="open"></span> licensed</h3>
-        <p>Bank data will be released under CC BY 4.0. Free for any use, including commercial, with attribution. No approval process and no usage thresholds. Available via API, bulk download and curated collections.</p>
-        <span class="pill rev" style="--tilt:3deg">CC BY 4.0 · no approval needed</span>
+        <p>Bank data will be released under CC BY 4.0. Free for any use, including commercial, with attribution. No approval process and no usage thresholds. Sensitive content is the exception: it is gated to approved researchers with ethics review. Available via API, bulk download and curated collections.</p>
       </li>
     </ol>
   </div>
@@ -712,13 +708,13 @@ h4{margin:0}
       <article class="q card">
         <div class="q-head"><div class="num display">Q3</div><h3>Can a transcript that reads perfectly but means the opposite be detected automatically?</h3></div>
         <div class="q-text">
-          <p>The dangerous failure is not a garbled transcript. It is a fluent, grammatical one that drops a negation, flips left for right, or reverses an allergy. A human reviewer sees nothing wrong because nothing looks wrong. We have reproduced this failure mode on a commercial engine, where a complaint about money taken from an account came back as money failing to arrive, in a transcript that read perfectly. We are investigating whether semantic inversion can be detected without a reference transcript. Tools that only transcribe or summarise for a clinician to review are not regulated as medical devices, so that review is what has to catch the error, and this is the kind it misses most easily.</p>
+          <p>The dangerous failure is not a garbled transcript. It is a fluent, grammatical one that drops a negation, flips left for right, or reverses an allergy. A human reviewer sees nothing wrong because nothing looks wrong. We have reproduced this failure mode on a commercial engine, where a complaint about money taken from an account came back as money failing to arrive, in a transcript that read perfectly. We are investigating whether semantic inversion can be detected without a reference transcript. The clinician's review is what has to catch the error, and this is the kind it misses most easily.</p>
         </div>
       </article>
     </div>
   </div></div>
   <div class="wrap">
-    <p class="display closing">Answering these produces a corpus. The corpus is the output, not the point.</p>
+    <p class="display closing">The corpus is the output, not the point.</p>
     <p class="fade small">This work sits at technology readiness level 4 to 6: validation and demonstration in a representative setting, ahead of any commercial deployment.</p>
   </div>
 </section>
@@ -742,29 +738,29 @@ h4{margin:0}
     <p class="lead fade">We proved the method where it is hardest. Roughly five hours of publicly available transcribed Nigerian Pidgin exist against 120 million speakers. The same method now turns on Britain's own under-served voices.</p>
   </div>
   <div class="strip" data-way="1">
-    <div class="wrap strip-head"><div class="label">Tier one</div><h3 class="display">British Voices</h3></div>
+    <div class="wrap strip-head"><div class="label">Tier one</div><h3 class="display">British Voices</h3><p>The nine speaker groups in our first benchmark.</p></div>
     <div class="strip-view" tabindex="0" role="group" aria-label="British Voices">
       <ul class="track">
-        <li class="who" style="--c:#BFD4FF"><div class="who-art"><div data-speaker="ssbe"></div></div><div class="who-name"><h4 class="display">Southern Standard British English</h4><span class="pill">In benchmark · baseline</span></div></li>
-        <li class="who" style="--c:#FF4A1C"><div class="who-art"><div data-speaker="glaswegian"></div></div><div class="who-name"><h4 class="display">Glaswegian</h4><span class="pill">In benchmark</span></div></li>
-        <li class="who" style="--c:#12A56B"><div class="who-art"><div data-speaker="doric"></div></div><div class="who-name"><h4 class="display">Doric</h4><span class="pill">In benchmark</span></div></li>
-        <li class="who" style="--c:#1F3BFF"><div class="who-art"><div data-speaker="welsh"></div></div><div class="who-name"><h4 class="display">Welsh English</h4><span class="pill">In benchmark</span></div></li>
-        <li class="who" style="--c:#FFC21A"><div class="who-art"><div data-speaker="geordie"></div></div><div class="who-name"><h4 class="display">Geordie</h4><span class="pill">In benchmark</span></div></li>
-        <li class="who" style="--c:#FF7BB5"><div class="who-art"><div data-speaker="scouse"></div></div><div class="who-name"><h4 class="display">Scouse</h4><span class="pill">In benchmark</span></div></li>
-        <li class="who" style="--c:#8E4BFF"><div class="who-art"><div data-speaker="mle"></div></div><div class="who-name"><h4 class="display">Multicultural London English</h4><span class="pill">In benchmark</span></div></li>
-        <li class="who" style="--c:#00B8C4"><div class="who-art"><div data-speaker="polish"></div></div><div class="who-name"><h4 class="display">Polish</h4><span class="pill">In benchmark</span></div></li>
-        <li class="who" style="--c:#FF8A1F"><div class="who-art"><div data-speaker="urdu"></div></div><div class="who-name"><h4 class="display">Urdu</h4><span class="pill">In benchmark</span></div></li>
+        <li class="who" style="--c:#BFD4FF"><div class="who-art"><div data-speaker="ssbe"></div></div><div class="who-name"><h4 class="display">Southern Standard British English</h4><span class="pill">Baseline</span></div></li>
+        <li class="who" style="--c:#FF4A1C"><div class="who-art"><div data-speaker="glaswegian"></div></div><div class="who-name"><h4 class="display">Glaswegian</h4></div></li>
+        <li class="who" style="--c:#12A56B"><div class="who-art"><div data-speaker="doric"></div></div><div class="who-name"><h4 class="display">Doric</h4></div></li>
+        <li class="who" style="--c:#1F3BFF"><div class="who-art"><div data-speaker="welsh"></div></div><div class="who-name"><h4 class="display">Welsh English</h4></div></li>
+        <li class="who" style="--c:#FFC21A"><div class="who-art"><div data-speaker="geordie"></div></div><div class="who-name"><h4 class="display">Geordie</h4></div></li>
+        <li class="who" style="--c:#FF7BB5"><div class="who-art"><div data-speaker="scouse"></div></div><div class="who-name"><h4 class="display">Scouse</h4></div></li>
+        <li class="who" style="--c:#8E4BFF"><div class="who-art"><div data-speaker="mle"></div></div><div class="who-name"><h4 class="display">Multicultural London English</h4></div></li>
+        <li class="who" style="--c:#00B8C4"><div class="who-art"><div data-speaker="polish"></div></div><div class="who-name"><h4 class="display">Polish</h4></div></li>
+        <li class="who" style="--c:#FF8A1F"><div class="who-art"><div data-speaker="urdu"></div></div><div class="who-name"><h4 class="display">Urdu</h4></div></li>
       </ul>
     </div>
   </div>
   <div class="wrap groups">
     <div class="group">
-      <h4 class="label">UK regional accents</h4>
-      <ul class="pills"><li class="pill rev">Southern Standard British English <span class="bm">In benchmark · baseline</span></li><li class="pill rev">Glaswegian <span class="bm">In benchmark</span></li><li class="pill rev">Doric <span class="bm">In benchmark</span></li><li class="pill rev">Scottish English (other regions)</li><li class="pill rev">Welsh English <span class="bm">In benchmark</span></li><li class="pill rev">Northern Irish</li><li class="pill rev">Geordie <span class="bm">In benchmark</span></li><li class="pill rev">Scouse <span class="bm">In benchmark</span></li><li class="pill rev">Yorkshire</li><li class="pill rev">West Midlands</li><li class="pill rev">West Country</li><li class="pill rev">East Anglian</li><li class="pill rev">Multicultural London English <span class="bm">In benchmark</span></li></ul>
+      <h4 class="label">More UK regional accents</h4>
+      <ul class="pills"><li class="pill rev">Scottish English (other regions)</li><li class="pill rev">Northern Irish</li><li class="pill rev">Yorkshire</li><li class="pill rev">West Midlands</li><li class="pill rev">West Country</li><li class="pill rev">East Anglian</li></ul>
     </div>
     <div class="group">
-      <h4 class="label">UK community languages, ordered by NHS interpreting demand</h4>
-      <ul class="pills"><li class="pill rev">Polish <span class="bm">In benchmark</span></li><li class="pill rev">Romanian</li><li class="pill rev">Arabic</li><li class="pill rev">Urdu <span class="bm">In benchmark</span></li><li class="pill rev">Punjabi</li><li class="pill rev">Bengali and Sylheti</li><li class="pill rev">Gujarati</li><li class="pill rev">Somali</li><li class="pill rev">Kurdish</li></ul>
+      <h4 class="label">More UK community languages, ordered by NHS interpreting demand</h4>
+      <ul class="pills"><li class="pill rev">Romanian</li><li class="pill rev">Arabic</li><li class="pill rev">Punjabi</li><li class="pill rev">Bengali and Sylheti</li><li class="pill rev">Gujarati</li><li class="pill rev">Somali</li><li class="pill rev">Kurdish</li></ul>
     </div>
     <div class="group">
       <h4 class="label">Indigenous and statutory languages</h4>
@@ -774,27 +770,22 @@ h4{margin:0}
     </div>
   </div>
   <div class="strip" data-way="-1">
-    <div class="wrap strip-head"><div class="label">Tier two</div><h3 class="display">Commonwealth and global voices</h3><p>The languages the Bank opens with, each with multiple dialects, genders, ages and regional accents.</p></div>
+    <div class="wrap strip-head"><div class="label">Tier two</div><h3 class="display">Commonwealth and global voices</h3><p>The first tranche: the languages the Bank opens with, each with multiple dialects, genders, ages and regional accents.</p></div>
     <div class="strip-view" tabindex="0" role="group" aria-label="Commonwealth and global voices">
       <ul class="track">
-        <li class="who" style="--c:#0E7C4A"><div class="who-art"><div data-speaker="pidgin"></div></div><div class="who-name"><h4 class="display">Nigerian Pidgin</h4><span class="pill">First tranche</span></div></li>
-        <li class="who" style="--c:#FFC21A"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Yoruba</h4><span class="pill">First tranche</span></div></li>
-        <li class="who" style="--c:#FF7BB5"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Igbo</h4><span class="pill">First tranche</span></div></li>
-        <li class="who" style="--c:#1F3BFF"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Hausa</h4><span class="pill">First tranche</span></div></li>
-        <li class="who" style="--c:#FF8A1F"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Swahili</h4><span class="pill">First tranche</span></div></li>
-        <li class="who" style="--c:#12A56B"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Amharic</h4><span class="pill">First tranche</span></div></li>
-        <li class="who" style="--c:#8E4BFF"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Zulu</h4><span class="pill">First tranche</span></div></li>
-        <li class="who" style="--c:#00B8C4"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Xhosa</h4><span class="pill">First tranche</span></div></li>
-        <li class="who" style="--c:#FF4A1C"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Twi</h4><span class="pill">First tranche</span></div></li>
-        <li class="who" style="--c:#BFD4FF"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Wolof</h4><span class="pill">First tranche</span></div></li>
+        <li class="who" style="--c:#0E7C4A"><div class="who-art"><div data-speaker="pidgin"></div></div><div class="who-name"><h4 class="display">Nigerian Pidgin</h4></div></li>
+        <li class="who" style="--c:#FFC21A"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Yoruba</h4></div></li>
+        <li class="who" style="--c:#FF7BB5"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Igbo</h4></div></li>
+        <li class="who" style="--c:#1F3BFF"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Hausa</h4></div></li>
+        <li class="who" style="--c:#FF8A1F"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Swahili</h4></div></li>
+        <li class="who" style="--c:#12A56B"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Amharic</h4></div></li>
+        <li class="who" style="--c:#8E4BFF"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Zulu</h4></div></li>
+        <li class="who" style="--c:#00B8C4"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Xhosa</h4></div></li>
+        <li class="who" style="--c:#FF4A1C"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Twi</h4></div></li>
+        <li class="who" style="--c:#BFD4FF"><div class="who-art"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="who-name"><h4 class="display">Wolof</h4></div></li>
       </ul>
     </div>
   </div>
-  <ul class="wrap stats miles tilts">
-    <li class="card stat rise"><div class="label">Q2 2027</div><div class="n">1,000 hrs</div><div class="l">10 African languages</div></li>
-    <li class="card stat rise"><div class="label">End 2027</div><div class="n">10,000 hrs</div><div class="l">25 languages + Commonwealth</div></li>
-    <li class="card stat rise"><div class="label">2030</div><div class="n">100,000+ hrs</div><div class="l">100+ languages worldwide</div></li>
-  </ul>
 </section>
 
 <!-- 04 WHO IT'S FOR -->
@@ -804,10 +795,10 @@ h4{margin:0}
     <h2 class="display">Free, for the people and projects that <span class="hl">need it most.</span></h2>
   </div>
   <ul class="wrap topics bright tilts">
-    <li class="card topic rise"><h3 class="display">UK Government &amp; public bodies</h3><p>Public-interest AI, educational tooling, digital-service accessibility.</p><span class="pill">No fees · full access</span></li>
-    <li class="card topic rise"><h3 class="display">Academic researchers</h3><p>Linguistics, AI, phonology, dialectology, model-fairness research.</p><span class="pill">Attribution requested · use freely</span></li>
-    <li class="card topic rise"><h3 class="display">Educators &amp; schools</h3><p>Language-learning tools, heritage language teaching, Saturday schools.</p><span class="pill">No fees · educational partnerships</span></li>
-    <li class="card topic rise"><h3 class="display">Independent AI developers</h3><p>Build on Bank data freely, at any scale, with attribution. If you need voice data the Bank does not hold, we produce it to commission. That is a separate service, not a licence for Bank data.</p><span class="pill">Free · no scale limit</span></li>
+    <li class="card topic rise"><h3 class="display">UK Government &amp; public bodies</h3><p>Public-interest AI, educational tooling, digital-service accessibility.</p></li>
+    <li class="card topic rise"><h3 class="display">Academic researchers</h3><p>Linguistics, AI, phonology, dialectology, model-fairness research.</p></li>
+    <li class="card topic rise"><h3 class="display">Educators &amp; schools</h3><p>Language-learning tools, heritage language teaching, Saturday schools.</p></li>
+    <li class="card topic rise"><h3 class="display">Independent AI developers</h3><p>Build at any scale. If you need voice data the Bank does not hold, we produce it to commission.</p></li>
   </ul>
 </section>
 
@@ -816,11 +807,11 @@ h4{margin:0}
   <div class="wrap head">
     <div class="label type">05 · The benchmark</div>
     <h2 class="display">Measuring what matters: does AI <span class="hl">hear every accent?</span></h2>
-    <p class="lead fade">Our first Bank study measures how well speech recognition handles the accents that make up modern Britain. Produced in support of our application to the UK Sovereign AI programme.</p>
+    <p class="lead fade">Our first Bank study measures how well speech recognition handles the accents that make up modern Britain.</p>
   </div>
   <ul class="wrap topics">
     <li class="card topic rise"><h3 class="display">NHS clinical safety</h3><p>When a patient describes symptoms and the system mishears, the risk is real. Our benchmark tests speech recognition on medical utterances spoken by nine speaker groups: six British regional accents, a Southern Standard English baseline for comparison, and two of the UK's most-requested community languages.</p><span class="pill">Medical domain · 20 utterances per speaker</span></li>
-    <li class="card topic rise"><h3 class="display">Accent-stratified scoring</h3><p>Results are broken down by accent group, gender, age, and recording environment. If a system fails on one group and passes on another, the benchmark shows it.</p><span class="pill">Nine speaker groups · transparent reporting</span></li>
+    <li class="card topic rise"><h3 class="display">Accent-stratified scoring</h3><p>Results are broken down by accent group, gender, age, and recording environment. If a system fails on one group and passes on another, the benchmark shows it.</p><span class="pill">Transparent reporting</span></li>
     <li class="card topic rise"><h3 class="display">UK Sovereign AI</h3><p>The first benchmark dataset is designed to support the UK government's Sovereign AI efforts to build inclusive, fair AI systems that work for everyone in the country.</p><span class="pill">Government application · public interest</span></li>
     <li class="card topic rise"><h3 class="display">Volunteer to help our study</h3><p>Read 19 short medical sentences aloud, then speak freely for about a minute. It takes about 12 minutes on a phone or computer with a microphone. No sign-up needed. It is unpaid, and you can stop at any point.</p><a class="btn btn-lead" href="/bvb/volunteer"><span class="t">Volunteer now</span> <span class="arrow" aria-hidden="true">→</span></a></li>
   </ul>
@@ -831,11 +822,11 @@ h4{margin:0}
         <li class="source"><p>Ambient voice technology is spreading fast across the NHS: <a href="https://www.hct.nhs.uk/news-and-events/accurx-scribe-rollout-march-26-5609" rel="noopener" target="_blank">one supplier alone reports its scribe in use in more than 40 trusts</a>, and <a href="https://www.england.nhs.uk/midlands/2026/07/15/midlands-leads-the-way-on-ambient-voice-technology/" rel="noopener" target="_blank">a single Midlands procurement covers 15 trusts and over 70,000 clinicians</a>.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.hct.nhs.uk/news-and-events/accurx-scribe-rollout-march-26-5609" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">hct.nhs.uk</a><a class="pill" href="https://www.england.nhs.uk/midlands/2026/07/15/midlands-leads-the-way-on-ambient-voice-technology/" rel="noopener" target="_blank" tabindex="-1" style="--tilt:3deg">england.nhs.uk</a></div></li>
         <li class="source"><p><a href="https://www.england.nhs.uk/2026/07/nhs-accelerates-artificial-intelligence-rollout-to-cut-waiting-times-and-improve-care-for-millions/" rel="noopener" target="_blank">Four South West London trusts</a> are rolling out ambient voice technology. The supplier <a href="https://www.lyrebirdhealth.com/au/blogs/nhs-across-south-london-deploys-lyrebird-in-the-uks-largest-ambient-ai-implementation" rel="noopener" target="_blank">announced in April 2026</a> that it would support up to 20,000 clinicians over four years, and described it as the UK's largest such deployment to date.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.england.nhs.uk/2026/07/nhs-accelerates-artificial-intelligence-rollout-to-cut-waiting-times-and-improve-care-for-millions/" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">england.nhs.uk</a><a class="pill" href="https://www.lyrebirdhealth.com/au/blogs/nhs-across-south-london-deploys-lyrebird-in-the-uks-largest-ambient-ai-implementation" rel="noopener" target="_blank" tabindex="-1" style="--tilt:3deg">lyrebirdhealth.com</a></div></li>
         <li class="source"><p>In July 2026 the MHRA published <a href="https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products" rel="noopener" target="_blank">guidance on ambient voice technology</a>. Transcribing, summarising, structuring data, suggesting codes and drafting letters for a clinician to review do not have a medical purpose, so products that only do this are not medical devices.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">gov.uk</a></div></li>
-        <li class="source"><p>NHS England opened an <a href="https://digital.nhs.uk/services/ambient-scribing/ambient-voice-technology-self-certified-supplier-registry" rel="noopener" target="_blank">Ambient Voice Technology Self-Certified Supplier Registry</a> in January 2026 with 19 suppliers; it lists 31 by late 2026. It is self-certified, with no independent accent or language performance standard behind it.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://digital.nhs.uk/services/ambient-scribing/ambient-voice-technology-self-certified-supplier-registry" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">digital.nhs.uk</a></div></li>
+        <li class="source"><p>NHS England opened an <a href="https://digital.nhs.uk/services/ambient-scribing/ambient-voice-technology-self-certified-supplier-registry" rel="noopener" target="_blank">Ambient Voice Technology Self-Certified Supplier Registry</a> in January 2026 with 19 suppliers; it lists 31 by late 2026. It is self-certified.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://digital.nhs.uk/services/ambient-scribing/ambient-voice-technology-self-certified-supplier-registry" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">digital.nhs.uk</a></div></li>
         <li class="source"><p>NHS trusts and integrated care boards spent <a href="https://www.yahoo.com/news/articles/nhs-spends-130k-day-translations-152210980.html" rel="noopener" target="_blank">approximately £64 million on translation and interpreting in 2024/25</a>, per a Telegraph analysis of FOI responses covering about two thirds of providers, so the true figure is likely higher.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.yahoo.com/news/articles/nhs-spends-130k-day-translations-152210980.html" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">yahoo.com</a></div></li>
         <li class="source"><p>Published research finds error rates rise substantially on <a href="https://dl.acm.org/doi/10.1145/3531146.3533117" rel="noopener" target="_blank">Scottish and Northern English speech, and rise further for second-language English speakers</a> (<a href="https://aclanthology.org/2025.vardial-1.4/" rel="noopener" target="_blank">Torgbi et al. 2025</a>). The <a href="https://arxiv.org/abs/2610.06587" rel="noopener" target="_blank">CavaBench study published October 2026</a> found Scottish speech collapsing to 22.2% word error rate on one model in streaming mode.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://dl.acm.org/doi/10.1145/3531146.3533117" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">dl.acm.org</a><a class="pill" href="https://aclanthology.org/2025.vardial-1.4/" rel="noopener" target="_blank" tabindex="-1" style="--tilt:3deg">aclanthology.org</a><a class="pill" href="https://arxiv.org/abs/2610.06587" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">arxiv.org</a></div></li>
       </ul>
-      <p class="fade">Transcribing a consultation does not carry a medical purpose, so tools that only do that sit outside device regulation, and the NHS England supplier registry they appear on is self-certified. NHS England's own guidance says these products <a href="https://www.england.nhs.uk/long-read/guidance-on-the-use-of-ai-enabled-ambient-scribing-products-in-health-and-care-settings/" rel="noopener" target="_blank">may have varying success with some accents or regional dialects</a>, and asks each organisation to confirm that its product works for patients with different accents. We have found no independent standard they could use to do that.</p>
+      <p class="fade">NHS England's own guidance says these products <a href="https://www.england.nhs.uk/long-read/guidance-on-the-use-of-ai-enabled-ambient-scribing-products-in-health-and-care-settings/" rel="noopener" target="_blank">may have varying success with some accents or regional dialects</a>, and asks each organisation to confirm that its product works for patients with different accents. We have found no independent standard they could use to do that.</p>
       <p class="fade strong">That is the gap this work fills.</p>
       <p class="fade small">Where a product is intended to support diagnosis or treatment it is regulated as a medical device, at Class IIa where it gives decisive information for a diagnosis. There, an error that inverts clinical meaning matters more again.</p>
     </div>
@@ -856,27 +847,14 @@ h4{margin:0}
   </div>
 </section>
 
-<!-- 06 TRUST -->
-<section class="sec" id="trust">
-  <div class="wrap head">
-    <div class="label type">06 · Trust</div>
-    <h2 class="display">Built on consent. Verified by linguists. <span class="hl">Held in trust.</span></h2>
-  </div>
-  <ul class="wrap topics three tilts">
-    <li class="card topic rise"><span data-icon="consent"></span><h3 class="display">Consent-first</h3><p>No voice data enters the Bank without explicit, informed consent. Withdraw any time. We honour it within 30 days.</p></li>
-    <li class="card topic rise"><span data-icon="verify"></span><h3 class="display">Linguistically verified</h3><p>Trained linguists verify every recording for transcription accuracy, annotation, and language tagging before archival.</p></li>
-    <li class="card topic rise"><span data-icon="open"></span><h3 class="display">Open by default</h3><p>All Bank data will be released under an open licence. Sensitive content gated to approved researchers with ethics review.</p></li>
-  </ul>
-</section>
-
-<!-- 07 ROADMAP -->
+<!-- 06 ROADMAP -->
 <section class="sec" id="roadmap">
   <div class="wrap head">
-    <div class="label type">07 · Roadmap</div>
+    <div class="label type">06 · Roadmap</div>
     <h2 class="display">Where we are, where we're <span class="hl">going.</span></h2>
   </div>
   <div class="wrap">
-    <ol class="path">
+    <ol class="path stairs">
       <li class="stop now">
         <span class="pill when" style="--tilt:-3deg">Q4 2026 · Now</span>
         <h3 class="display">Initiative announced</h3>
@@ -911,16 +889,15 @@ h4{margin:0}
   </div>
 </section>
 
-<!-- 08 GET INVOLVED -->
+<!-- 07 GET INVOLVED -->
 <section class="sec wipe" id="register">
   <div class="wrap head">
-    <div class="label type">08 · Get involved</div>
+    <div class="label type">07 · Get involved</div>
     <h2 class="display">Be part of the Bank from <span class="hl">day one.</span></h2>
   </div>
-  <ul class="wrap topics tilts">
-    <li class="card topic rise"><h3 class="display">Register interest</h3><p>Get notified when the Bank launches. Updates on deposits, API access, and partnership opportunities.</p><a class="btn btn-lead" href="#register-form"><span class="t">Register below</span> <span class="arrow" aria-hidden="true">↓</span></a></li>
+  <ul class="wrap topics three tilts">
     <li class="card topic rise"><h3 class="display">Partner with us</h3><p>Universities, government bodies, foundations: formal partnerships, dataset access, governance board seats.</p><a class="btn btn-ink" href="mailto:hello@accentstudio.io?subject=British%20Voices%20Bank%20%E2%80%94%20Partnership%20inquiry"><span class="t">Get in touch</span> <span class="arrow" aria-hidden="true">→</span></a></li>
-    <li class="card topic rise"><h3 class="display">Contribute your voice</h3><p>Native speakers of under-represented languages: get paid, help build the Bank, keep your language alive.</p><a class="btn btn-ink" href="/apply"><span class="t">Start contributing</span> <span class="arrow" aria-hidden="true">→</span></a></li>
+    <li class="card topic rise"><h3 class="display">Contribute your voice</h3><p>Get paid, help build the Bank, keep your language alive.</p><a class="btn btn-ink" href="/apply"><span class="t">Start contributing</span> <span class="arrow" aria-hidden="true">→</span></a></li>
     <li class="card topic rise"><h3 class="display">Press &amp; media</h3><p>Covering AI inclusion, language preservation, or UK AI policy? We're here.</p><a class="btn btn-ink" href="mailto:hello@accentstudio.io?subject=British%20Voices%20Bank%20%E2%80%94%20Press%20inquiry"><span class="t">Press contact</span> <span class="arrow" aria-hidden="true">→</span></a></li>
   </ul>
   <div class="wrap">
@@ -968,13 +945,12 @@ h4{margin:0}
   <div class="wrap listen">
     <div class="ear" aria-hidden="true"><div data-speaker="doric"></div></div>
     <div>
-      <details class="acc"><summary><span class="q">What it means to contribute</span><span class="plus" aria-hidden="true"></span></summary><div class="a">You record short pieces of speech, conversation, and language improv, guided by prompts, in your native language. Every recording is reviewed by a linguist. Every contribution gets you paid. Every voice gets credited.</div></details>
+      <details class="acc"><summary><span class="q">What it means to contribute</span><span class="plus" aria-hidden="true"></span></summary><div class="a">You record short pieces of speech, conversation, and language improv, guided by prompts, in your native language.</div></details>
       <details class="acc"><summary><span class="q">What you earn</span><span class="plus" aria-hidden="true"></span></summary><div class="a">We pay competitively for every verified minute of voice contributed. Rates vary by language and demand. Transparency is a core principle: rates are published on our contributor dashboard.</div></details>
-      <details class="acc"><summary><span class="q">What happens to your voice</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Your voice data is used in two ways: in Accent Studio's commercial dataset for AI labs, and in the British Voices Bank for public use. You consent to both uses explicitly. You can withdraw at any time.</div></details>
-      <details class="acc"><summary><span class="q">Who can contribute</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Native speakers of any under-represented language. Starting with African languages, expanding to Commonwealth and global languages over 2027 and beyond.</div></details>
-      <details class="acc"><summary><span class="q">The licence</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Bank data is released under Creative Commons Attribution 4.0 International (CC BY 4.0). Anyone can use it for any purpose, including training commercial models, provided they attribute the British Voices Bank and name the dataset version. There is no approval process, no revenue threshold, and no separate licence to buy. That is what open means, and we mean it.<br><br>Our commissioned corpus is a different product. It is voice data we produce to order for paying customers, it is not openly licensed, and it is not part of the Bank. We will never describe it as open.</div></details>
-      <details class="acc"><summary><span class="q">The deposit embargo</span><span class="plus" aria-hidden="true"></span></summary><div class="a">A recording enters the Bank twelve months after its first commercial delivery, not immediately. The embargo protects the commercial value of the commissioned work that funds the Bank, and it stops a buyer simply waiting for the free version.<br><br>We publish the embargo rather than leave an unexplained gap between production and deposit. Contributors are told before any recording of theirs is deposited, and have thirty days to object.</div></details>
-      <details class="acc"><summary><span class="q">Attribution</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Cite the British Voices Bank, include the dataset version, and credit individual contributors where they have requested named attribution.</div></details>
+      <details class="acc"><summary><span class="q">What happens to your voice</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Your voice data is used in two ways: in Accent Studio's commercial dataset for AI labs, and in the British Voices Bank for public use. You consent to both uses explicitly.</div></details>
+      <details class="acc"><summary><span class="q">Who can contribute</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Native speakers of any under-represented language, starting with African languages.</div></details>
+      <details class="acc"><summary><span class="q">Licence and attribution</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Bank data is released under Creative Commons Attribution 4.0 International (CC BY 4.0), which includes training commercial models. Cite the British Voices Bank, include the dataset version, and credit individual contributors where they have requested named attribution.</div></details>
+      <details class="acc"><summary><span class="q">Why there is an embargo</span><span class="plus" aria-hidden="true"></span></summary><div class="a">It protects the commercial value of the commissioned work that funds the Bank, and it stops a buyer simply waiting for the free version.<br><br>We publish the embargo rather than leave an unexplained gap between production and deposit. Contributors are told before any recording of theirs is deposited, and have thirty days to object.</div></details>
       <details class="acc"><summary><span class="q">Governance</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Maintained by Accent AI Studio Ltd (company number 17536012). An external governance board (in formation) of linguists, data ethicists, Commonwealth cultural representatives, and public-interest technologists will review operational decisions before launch.</div></details>
       <details class="acc"><summary><span class="q">Compliance</span><span class="plus" aria-hidden="true"></span></summary><div class="a">Operated in compliance with UK GDPR, the Data Protection Act 2018, and relevant international frameworks. Full compliance statement will be published at launch.</div></details>
     </div>

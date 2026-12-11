@@ -639,13 +639,13 @@
   /* ---------- 3.6 The drawn line: built from where the stops sit, so the two can never drift apart ---------- */
   var SVG = 'http://www.w3.org/2000/svg';
   function drawnLine(box) {
-    var stops = [].slice.call(box.querySelectorAll('.stop')), svg = document.createElementNS(SVG, 'svg');
+    var stairs = box.matches('.stairs'), stops = [].slice.call(box.querySelectorAll('.stop')), svg = document.createElementNS(SVG, 'svg');
     function add(tag, name) { var el = document.createElementNS(SVG, tag); el.setAttribute('class', name); svg.append(el); return el; }
     svg.setAttribute('class', 'path-line');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
     var ghost = add('path', 'ghost'), solid = add('path', 'solid');
-    var nodes = stops.map(function (s) { var c = add('circle', 'node on' + (s.matches('.now') ? ' now' : '')); c.setAttribute('r', 11); return c; });
+    var nodes = stops.map(function (s) { var c = add('circle', 'node on' + (s.matches('.now') ? ' now' : '')); c.setAttribute('r', stairs ? 9 + 3.4 * stops.indexOf(s) : 11); return c; });
     var tip = add('circle', 'tip');
     tip.setAttribute('r', 0);
     box.prepend(svg);
@@ -657,14 +657,27 @@
       /* every join is vertical, so the line swings through the empty half of each row and meets each stop from above */
       function to(nx, ny) { var k = (ny - y) * 0.55; d += 'C' + x + ' ' + (y + k) + ' ' + nx + ' ' + (ny - k) + ' ' + nx + ' ' + ny; x = nx; y = ny; }
       function mark(i) { solid.setAttribute('d', d); marks.push(solid.getTotalLength()); nodes[i].setAttribute('cx', x); nodes[i].setAttribute('cy', y); }
-      ys.forEach(function (ny, i) {
+      /* the roadmap: down beside each stop, then a square step across to the next */
+      if (stairs) {
+        var xs = stops.map(function (s, i) { return phone ? (i % 2 ? 46 : 16) : s.offsetLeft + 26; });
+        x = xs[0];
+        d = 'M' + x + ' 0';
+        ys.forEach(function (ny, i) {
+          if (i) {
+            var turn = stops[i].offsetTop - (phone ? 26 : 34), way = xs[i] > x ? 1 : -1, r = Math.min(22, Math.abs(xs[i] - x) / 2);
+            d += 'V' + (turn - r) + 'Q' + x + ' ' + turn + ' ' + (x + way * r) + ' ' + turn + 'H' + (xs[i] - way * r) + 'Q' + xs[i] + ' ' + turn + ' ' + xs[i] + ' ' + (turn + r);
+            x = xs[i];
+          }
+          d += 'V' + ny; y = ny; mark(i);
+        });
+      } else ys.forEach(function (ny, i) {
         if (phone) { to(12, ny); mark(i); return; }
         to(W * (i % 2 ? 0.54 : 0.46), ny); mark(i);
         if (i === ys.length - 1) return;
         to(W * (i % 2 ? 0.24 : 0.76), (ny + ys[i + 1]) / 2);
         if (i === 1) { var r = Math.min(58, (ys[2] - ny) * 0.2); d += 'a' + r + ' ' + r + ' 0 1 1 ' + -2 * r + ' 0a' + r + ' ' + r + ' 0 1 1 ' + 2 * r + ' 0'; }
       });
-      to(phone ? 12 : W / 2, H);
+      if (!stairs) to(phone ? 12 : W / 2, H);
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       ghost.setAttribute('d', d);
       solid.setAttribute('d', d);
@@ -740,7 +753,7 @@
   }
 
   var fontsReady = Promise.race([
-    Promise.all([document.fonts.load('400 1em Anton'), document.fonts.load('600 1em "Instrument Sans"'), document.fonts.ready]),
+    Promise.all([document.fonts.load('400 1em Boldonse'), document.fonts.load('600 1em "Instrument Sans"'), document.fonts.ready]),
     new Promise(function (done) { setTimeout(done, 1500); })
   ]).catch(function () {});
 
@@ -996,7 +1009,7 @@
   /* 3.5 The locked paragraph. One timeline: each word goes faint lead, full lead, then ink. */
   function lockedText(phone) {
     var lock = document.querySelector('.lock'), text = lock.querySelector('.lock-text');
-    var pills = lock.querySelectorAll('.pill'), READING = 3.5;
+    var READING = 3.5;
 
     /* Screen readers get the sentence whole, not word by word. */
     var spoken = document.createElement('p');
@@ -1012,11 +1025,7 @@
     });
     tl.fromTo(split.words, { '--seen': 0.35 }, { '--seen': 1, stagger: 1 }, 0)
       .fromTo(split.words, { '--read': '0%' }, { '--read': '100%', stagger: 1 }, READING);
-    var total = tl.duration();
     tl.to({}, { duration: 2 }); /* hold on the finished sentence before letting go */
-    [0.3, 0.55, 0.8].forEach(function (at, i) {
-      tl.from(pills[i], { scale: 0, duration: total * 0.06, ease: 'back.out(2)' }, total * at);
-    });
 
     return function () { split.revert(); spoken.remove(); text.removeAttribute('aria-hidden'); };
   }
