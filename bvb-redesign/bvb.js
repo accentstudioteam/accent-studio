@@ -116,6 +116,43 @@
     new ResizeObserver(function () { line.lay(); if (line.show) line.show(); }).observe(box);
     return line;
   }
+  /* Drawings loop only while they can be seen */
+  var awake = new IntersectionObserver(function (seen) { seen.forEach(function (e) { e.target.classList.toggle('asleep', !e.isIntersecting); }); });
+  document.querySelectorAll('.cast li, .who, .stop, .topic').forEach(function (el) { awake.observe(el); });
+
+  /* ---------- 3.9 Voice clips. A card gets a button only when it has data-clip="/audio/bvb/..." (and data-said, its transcript). ---------- */
+  (function () {
+    var cards = document.querySelectorAll('.who[data-clip], .spk-card[data-clip]'), sound = null, on = null;
+    if (!cards.length) return;
+    function icon(play) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (play ? 'M7 4l13 8-13 8z' : 'M6 4h4v16H6zM14 4h4v16h-4z') + '"/></svg>'; }
+    function stop() {
+      if (!on) return;
+      sound.pause(); on.classList.remove('speaking');
+      var b = on.querySelector('.play'); b.innerHTML = icon(true); b.setAttribute('aria-pressed', 'false'); b.style.removeProperty('--done');
+      on = null;
+    }
+    cards.forEach(function (card) {
+      var b = document.createElement('button'), said = document.createElement('span');
+      b.type = 'button'; b.className = 'play'; b.innerHTML = icon(true);
+      b.setAttribute('aria-label', 'Play a short clip of a ' + card.querySelector('h4, .pill').textContent + ' speaker');
+      b.setAttribute('aria-pressed', 'false');
+      said.className = 'sr'; said.textContent = card.dataset.said || '';
+      card.append(b, said);
+      b.addEventListener('click', function () {
+        if (on === card) { stop(); return; }
+        stop();
+        if (!sound) {
+          sound = new Audio();
+          sound.addEventListener('ended', stop); sound.addEventListener('error', stop);
+          sound.addEventListener('timeupdate', function () { if (on) on.querySelector('.play').style.setProperty('--done', sound.currentTime / sound.duration * 360 + 'deg'); });
+        }
+        on = card; sound.src = card.dataset.clip;
+        card.classList.add('speaking'); b.innerHTML = icon(false); b.setAttribute('aria-pressed', 'true');
+        sound.play().catch(stop);
+      });
+    });
+  })();
+
   var lines = [].map.call(document.querySelectorAll('.path'), drawnLine);
 
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) { root.className = 'no-js'; return; }
@@ -150,6 +187,8 @@
       undo.push(countUp());
       undo.push(rideLine(lines[0]));
       if (ctx.conditions.wide) undo.push(questionPile());
+      if (ctx.conditions.wide) document.querySelectorAll('.strip').forEach(function (el) { undo.push(slideStrip(el)); });
+      undo.push(rideLine(lines[1]));
       headings();
       undo.push(reveals());
       ScrollTrigger.sort();
@@ -415,6 +454,28 @@
     }
     box.addEventListener('focusin', focus);
     return function () { box.removeEventListener('focusin', focus); plain(); };
+  }
+
+  /* 3.8 Scrolling down slides the strip sideways; the second one goes the other way. Cards straighten at the centre. */
+  function slideStrip(el) {
+    var view = el.querySelector('.strip-view'), track = el.querySelector('.track'), cards = [].slice.call(track.children);
+    var way = +el.dataset.way;
+    function plain() { el.classList.remove('pinned'); view.tabIndex = 0; cards.forEach(function (c) { c.style.rotate = ''; }); }
+    function over() { return Math.max(0, track.offsetWidth - document.documentElement.clientWidth); }
+    el.classList.add('pinned');
+    view.removeAttribute('tabindex');
+    if (!over() || el.scrollHeight > window.innerHeight + 4) { plain(); return plain; }
+    function straighten() {
+      var half = window.innerWidth / 2, x = gsap.getProperty(track, 'x');
+      cards.forEach(function (c, i) {
+        var off = gsap.utils.clamp(-1, 1, (c.offsetLeft + c.offsetWidth / 2 + x - half) / half);
+        c.style.rotate = (i % 2 ? 2.5 : -2.5) * Math.abs(off) + 'deg';
+      });
+    }
+    gsap.fromTo(track, { x: function () { return way > 0 ? 0 : -over(); } }, { x: function () { return way > 0 ? -over() : 0; }, ease: 'none', onUpdate: straighten,
+      scrollTrigger: { trigger: el, start: 'top top', end: function () { return '+=' + over(); }, pin: true, scrub: 0.8, invalidateOnRefresh: true } });
+    straighten();
+    return plain;
   }
 
   /* 3.10 Section headings rise out of a mask, line by line, then go back to plain text */
