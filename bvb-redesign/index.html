@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="marmalade">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The British Voices Bank: style test</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Runs before first paint so the hero never flashes. If GSAP has not arrived in 4s, show everything. -->
+<script>(function(d){d.className='js';setTimeout(function(){if(!window.gsap)d.className='no-js'},4000)})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="bvb.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script defer src="art/speakers.js"></script>
+<script defer src="bvb.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Run 1 only: colour switch. Deleted in run 2 with the rejected theme. -->
+<div class="theme-switch" role="group" aria-label="Colour option">
+  <button type="button" data-set-theme="marmalade" aria-pressed="true">Marmalade</button>
+  <button type="button" data-set-theme="cobalt" aria-pressed="false">Cobalt</button>
+</div>
+
+<main>
+<!-- HERO -->
+<!-- THE GAP -->
+</main>
+
+</body>
+</html>
