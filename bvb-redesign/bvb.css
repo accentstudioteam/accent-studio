@@ -56,3 +56,69 @@ a{color:inherit}
 .theme-switch{position:fixed;top:14px;right:14px;z-index:90;display:flex;gap:4px;padding:4px;background:var(--paper);border:2px solid var(--ink);border-radius:99px}
 .theme-switch button{font:500 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);background:none;border:0;border-radius:99px;padding:.8em 1em;cursor:pointer}
 .theme-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:clip;display:flex;min-height:100svh}
+.hero-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-line path{fill:none;stroke:var(--lead);stroke-width:var(--line-w);stroke-linecap:round;stroke-linejoin:round}
+.hero-in{position:relative;width:100%;display:flex;flex-direction:column;padding-top:72px}
+.kick{display:flex;flex-wrap:wrap;gap:.4em 2em;margin-bottom:22px}
+.headline{position:relative;width:fit-content;max-width:100%}
+h1.display{font-size:clamp(3.2rem,11vw,11rem)}
+.hl{color:var(--lead)}
+.hero-pills .pill{position:absolute;white-space:nowrap}
+.hero-pills .pill:nth-child(1){left:74%;top:4%}
+.hero-pills .pill:nth-child(2){left:76%;top:46%}
+.hero-pills .pill:nth-child(3){left:-1%;top:97%}
+.hero-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;margin-top:auto;padding-top:0}
+.headline{margin-bottom:clamp(84px,6vw,110px)}
+.hero-copy{padding-bottom:40px}
+.sub{max-width:68ch;font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.spk{display:block;width:100%;aspect-ratio:240/300;overflow:visible}
+.hop{position:relative;transition:translate .45s cubic-bezier(.34,1.56,.64,1)}
+.hop .pill{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:max-content;max-width:94%;text-align:center;border-radius:22px;transition:opacity .2s,scale .45s cubic-bezier(.34,1.56,.64,1)}
+.spk-back{transform-origin:120px 150px;transition:rotate .45s cubic-bezier(.34,1.56,.64,1)}
+.spk-bar,.spk-eye{transform-box:fill-box;transform-origin:center}
+
+@media (hover:hover) and (min-width:760px){
+  .hop .pill{opacity:0;scale:.6}
+  .cast li:hover .pill{opacity:1;scale:1}
+}
+@media (hover:hover) and (min-width:760px) and (prefers-reduced-motion:no-preference){
+  .cast li:hover .hop{translate:0 -14px}
+  .cast li:hover .spk-back{rotate:8deg}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Hidden until the intro takes over */
+  .js .hero:not(.ready) :is(h1,.hero-pills,.hero-copy,.cast,.hero-line){visibility:hidden}
+  .spk-fig{animation:bob 3.2s ease-in-out var(--wait,0s) infinite}
+  .spk-eye{animation:blink var(--blink,5s) linear infinite}
+  .spk-bar{animation:talk .7s ease-in-out infinite alternate}
+  .spk-bar:nth-child(2){animation-duration:.52s;animation-delay:-.3s}
+  .spk-bar:nth-child(3){animation-duration:.61s;animation-delay:-.15s}
+  .spk-bar:nth-child(4){animation-duration:.45s;animation-delay:-.4s}
+  .spk-bar:nth-child(5){animation-duration:.78s;animation-delay:-.2s}
+  .spk.loud{--quiet:.5;--loud:1.35}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
+@keyframes talk{from{transform:scaleY(var(--quiet,.4))}to{transform:scaleY(var(--loud,.75))}}
+
+@media (max-width:759px){
+  :root{--line-w:8px}
+  .headline{margin-bottom:84px}
+  .hero-pills .pill:nth-child(1){left:auto;right:0;top:-13%}
+  .hero-pills .pill:nth-child(2){left:auto;right:0;top:58%}
+  .hero-row{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero-copy{padding-bottom:0}
+  .cast{display:flex;gap:10px;margin:0 calc(-1*var(--pad));padding:8px var(--pad) 0;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:var(--pad);scrollbar-width:none}
+  .cast::-webkit-scrollbar{display:none}
+  .cast li{flex:0 0 190px;scroll-snap-align:start}
+}
