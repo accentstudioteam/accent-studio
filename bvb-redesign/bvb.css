@@ -67,6 +67,7 @@ h1.display{font-size:clamp(3.2rem,11vw,11rem)}
 .hop{position:relative;transition:translate .45s cubic-bezier(.34,1.56,.64,1)}
 .hop .pill{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:max-content;max-width:94%;text-align:center;border-radius:22px;transition:opacity .2s,scale .45s cubic-bezier(.34,1.56,.64,1)}
 .spk-back{transform-origin:120px 150px;transition:rotate .45s cubic-bezier(.34,1.56,.64,1)}
+.spk-ink2,.spk-smile{visibility:hidden}
 .spk-bar,.spk-eye{transform-box:fill-box;transform-origin:center}
 
 @media (hover:hover) and (min-width:760px){
@@ -88,11 +89,22 @@ h1.display{font-size:clamp(3.2rem,11vw,11rem)}
   .spk-bar:nth-child(3){animation-duration:.61s;animation-delay:-.15s}
   .spk-bar:nth-child(4){animation-duration:.45s;animation-delay:-.4s}
   .spk-bar:nth-child(5){animation-duration:.78s;animation-delay:-.2s}
-  .spk.loud{--quiet:.5;--loud:1.35}
+  /* Line boil: two drawings of the same ink, swapped like animation frames */
+  .spk-ink{animation:boil .7s step-end var(--wait,0s) infinite}
+  .spk-ink2{animation-name:boil2}
+  .spk{--quiet:.45;--loud:1.1}
+  .spk-open{transform-box:fill-box;transform-origin:50% 0;animation:chat .42s ease-in-out infinite alternate}
+  .spk-sound{transition:opacity .25s}
+  .js .spk.loud .spk-smile,.js .spk:not(.loud) .spk-open{visibility:hidden}
+  .js .spk:not(.loud) .spk-sound{opacity:0}
+  .js .spk:not(.loud) .spk-smile{visibility:visible}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+@keyframes chat{from{transform:scaleY(.45)}}
+@keyframes boil{50%{visibility:hidden}}
+@keyframes boil2{0%{visibility:hidden}50%{visibility:visible}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 @keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
 @keyframes talk{from{transform:scaleY(var(--quiet,.4))}to{transform:scaleY(var(--loud,.75))}}
