@@ -191,6 +191,9 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 .step .num{font-family:var(--disp);font-weight:800;font-size:3.4rem;line-height:1;color:transparent;-webkit-text-stroke:1px var(--faint);margin-bottom:18px}
 .step h3{font-family:var(--disp);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin-bottom:10px}
 .step p{color:var(--ink2);font-size:.94rem;margin-bottom:16px}
+@media(min-width:901px){.steps.rq{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.steps.rq{grid-template-columns:1fr}}
+.steps.rq .step p{margin-bottom:0}
 .step .tg{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);border-top:1px dashed var(--line);padding-top:12px;display:block}
 
 /* ---------- language grid ---------- */
@@ -496,9 +499,9 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 <div class="ghost" aria-hidden="true">02</div>
 <div class="wrap">
   <div class="shead-block rv">
-    <div class="eyebrow">02 · How it works</div>
-    <h2>A national asset, built from a <span class="it">company's commitment.</span></h2>
-    <p class="lead">Every hour of commercial voice work we produce generates a deposit of verified, consented voice data for the public archive.</p>
+    <div class="eyebrow">02 · Method</div>
+    <h2>How the work <span class="it">is done.</span></h2>
+    <p class="lead">Every research question below needs speech that does not currently exist in any usable form. We produce it to a standard we will publish, with consent recorded at the point of recording, verification by trained linguists, and open release of the result.</p>
   </div>
   <div class="steps stag">
     <div class="step">
@@ -510,7 +513,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <div class="step">
       <div class="num">02</div>
       <h3>Linguist verified</h3>
-      <p>Trained linguists review every batch. Transcriptions, dialect tags, and metadata are checked before archival.</p>
+      <p>Trained linguists review every batch. Transcriptions, dialect tags, and metadata are checked before archival. Where annotators disagree, the disagreement is recorded rather than resolved silently, because how far they agree is itself our first research question.</p>
       <span class="tg">Same standard as commercial</span>
     </div>
     <div class="step">
@@ -529,8 +532,38 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 </div>
 </section>
 
+<!-- ========== THE OPEN QUESTIONS ========== -->
+<section class="sec tint" id="research">
+<div class="wrap">
+  <div class="shead-block rv">
+    <div class="eyebrow">The research</div>
+    <h2>The open <span class="it">questions</span></h2>
+    <p class="lead">The Bank exists because of questions nobody has answered. We publish them before we have the answers, so that the work can be checked rather than taken on trust.</p>
+  </div>
+  <div class="steps rq stag">
+    <div class="step">
+      <div class="num">Q1</div>
+      <h3>How does orthographic and dialectal variation affect transcription agreement?</h3>
+      <p>When two trained transcribers write down the same regional or dialect speech, they do not always produce the same text, and there is no settled convention for many British dialect forms or for code-switched speech. That matters because word error rate, the standard accuracy score, rests on a reference transcript being treated as correct. We will measure how far human transcribers agree, by accent, before measuring how far machines fall short of them.</p>
+    </div>
+    <div class="step">
+      <div class="num">Q2</div>
+      <h3>At what point does an automated draft stop saving clinician time and start costing it?</h3>
+      <p>Ambient documentation tools are justified by time saved per consultation. That saving only exists while the draft is good enough to review rather than rewrite. Somewhere below a certain accuracy the clinician rewrites, and the saving inverts into a cost. <a href="https://www.cs.cmu.edu/~fmetze/interACT/Publications_files/publications/asr_threshold_w4a.pdf" style="color:var(--acc);text-decoration:underline" rel="noopener" target="_blank">That threshold has been measured for general transcription</a>. We have found no published work that establishes where it sits for clinical documentation, or whether it moves with accent, specialty or clinical setting. Without it there is no way to know which patient groups the business case actually holds for.</p>
+    </div>
+    <div class="step">
+      <div class="num">Q3</div>
+      <h3>Can a transcript that reads perfectly but means the opposite be detected automatically?</h3>
+      <p>The dangerous failure is not a garbled transcript. It is a fluent, grammatical one that drops a negation, flips left for right, or reverses an allergy. A human reviewer sees nothing wrong because nothing looks wrong. We have reproduced this failure mode on a commercial engine, where a complaint about money taken from an account came back as money failing to arrive, in a transcript that read perfectly. We are investigating whether semantic inversion can be detected without a reference transcript. Because ambient documentation products that support diagnosis or treatment are regulated medical devices, this is a safety question rather than a quality one.</p>
+    </div>
+  </div>
+  <p class="lead rv" style="margin-top:34px;color:var(--ink);font-weight:600">Answering these produces a corpus. The corpus is the output, not the point.</p>
+  <p class="rv" style="margin-top:14px;color:var(--mut);font-size:.92rem;line-height:1.65;max-width:78ch">This work sits at technology readiness level 4 to 6: validation and demonstration in a representative setting, ahead of any commercial deployment.</p>
+</div>
+</section>
+
 <!-- ========== TWO THINGS, KEPT SEPARATE ========== -->
-<section class="sec" id="boundary" style="padding-top:0">
+<section class="sec" id="boundary">
 <div class="wrap">
   <div class="shead-block rv">
     <h2>Two things, kept <span class="it">separate.</span></h2>
