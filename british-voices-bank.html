@@ -140,16 +140,16 @@ h1 .it{font-style:italic;color:var(--acc);font-weight:700}
 .voice-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line);opacity:.4}
 .voice-ring:nth-child(2){inset:15%;border-color:color-mix(in srgb,var(--acc) 30%,var(--line))}
 .voice-ring:nth-child(3){inset:30%;border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
-.voice-ring:nth-child(4){inset:42%;background:color-mix(in srgb,var(--acc) 8%,transparent);border-color:var(--acc)}
-.voice-center{position:absolute;inset:42%;border-radius:50%;display:grid;place-items:center;text-align:center}
+.voice-ring:nth-child(4){inset:34%;background:color-mix(in srgb,var(--acc) 8%,transparent);border-color:var(--acc)}
+.voice-center{position:absolute;inset:30%;border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center}
 .voice-num{font-family:var(--disp);font-weight:800;font-size:clamp(2.6rem,5vw,3.8rem);color:var(--acc);line-height:1;letter-spacing:-.03em}
 .voice-lbl{font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:4px}
 .chip{position:absolute;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;background:var(--card2);border:1px solid var(--line);color:var(--ink2);border-radius:100px;padding:8px 14px;box-shadow:0 14px 34px -14px rgba(0,0,0,.7);animation:float 5.5s ease-in-out infinite;z-index:3;white-space:nowrap}
 .chip b{color:var(--acc);font-weight:600}
 .chip.c1{top:8%;left:-2%;animation-delay:.2s}
-.chip.c2{bottom:18%;right:-4%;animation-delay:1.4s}
+.chip.c2{bottom:8%;right:-4%;animation-delay:1.4s}
 .chip.c3{top:42%;right:-8%;animation-delay:2.6s}
-.chip.c4{bottom:38%;left:-6%;animation-delay:3.8s}
+.chip.c4{bottom:24%;left:-8%;animation-delay:3.8s}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
 /* eq strip */
@@ -440,13 +440,13 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
       <div class="voice-ring"></div>
       <div class="voice-ring"></div>
       <div class="voice-center">
-        <div class="voice-num" id="heroCount">7,000</div>
-        <div class="voice-lbl">Languages worldwide</div>
+        <div class="voice-num">9</div>
+        <div class="voice-lbl">Speaker<br>groups</div>
       </div>
-      <div class="chip c1"><b>Yoruba</b> · verified</div>
-      <div class="chip c2"><b>Pidgin</b> · archiving</div>
-      <div class="chip c3"><b>Swahili</b> · queued</div>
-      <div class="chip c4"><b>Igbo</b> · verified</div>
+      <div class="chip c1"><b>Glaswegian</b> · recording</div>
+      <div class="chip c2"><b>Nigerian Pidgin</b> · verified</div>
+      <div class="chip c3"><b>Geordie</b> · planned</div>
+      <div class="chip c4"><b>Doric</b> · recording</div>
     </div>
   </div>
 </div>
@@ -457,14 +457,8 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 <!-- ========== TICKER ========== -->
 <div class="ticker" aria-hidden="true">
 <div class="ticker-in">
-  <span class="hot">Nigerian Pidgin</span><span>Yoruba</span><span>Igbo</span><span class="hot">Hausa</span>
-  <span>Swahili</span><span>Amharic</span><span class="hot">Zulu</span><span>Xhosa</span>
-  <span>Twi</span><span>Wolof</span><span class="hot">Bengali</span><span>Punjabi</span>
-  <span>Tamil</span><span>Caribbean Creoles</span>
-  <span class="hot">Nigerian Pidgin</span><span>Yoruba</span><span>Igbo</span><span class="hot">Hausa</span>
-  <span>Swahili</span><span>Amharic</span><span class="hot">Zulu</span><span>Xhosa</span>
-  <span>Twi</span><span>Wolof</span><span class="hot">Bengali</span><span>Punjabi</span>
-  <span>Tamil</span><span>Caribbean Creoles</span>
+  <span class="hot">Glaswegian</span><span>Doric</span><span>Geordie</span><span class="hot">Scouse</span><span>Welsh English</span><span>Multicultural London English</span><span class="hot">Yorkshire</span><span>West Country</span><span>Northern Irish</span><span class="hot">Scottish Gaelic</span><span>Welsh</span><span>Polish</span><span class="hot">Urdu</span><span>Punjabi</span><span>Somali</span><span class="hot">Sylheti</span><span>Nigerian Pidgin</span><span>Yoruba</span><span class="hot">Igbo</span><span>Hausa</span><span>Swahili</span><span class="hot">Amharic</span><span>Zulu</span><span>Xhosa</span><span class="hot">Twi</span><span>Wolof</span><span>Caribbean Creoles</span>
+  <span class="hot">Glaswegian</span><span>Doric</span><span>Geordie</span><span class="hot">Scouse</span><span>Welsh English</span><span>Multicultural London English</span><span class="hot">Yorkshire</span><span>West Country</span><span>Northern Irish</span><span class="hot">Scottish Gaelic</span><span>Welsh</span><span>Polish</span><span class="hot">Urdu</span><span>Punjabi</span><span>Somali</span><span class="hot">Sylheti</span><span>Nigerian Pidgin</span><span>Yoruba</span><span class="hot">Igbo</span><span>Hausa</span><span>Swahili</span><span class="hot">Amharic</span><span>Zulu</span><span>Xhosa</span><span class="hot">Twi</span><span>Wolof</span><span>Caribbean Creoles</span>
 </div>
 </div>
 
@@ -1120,24 +1114,6 @@ if(eqEl){
     bar.style.animationDelay=(Math.random()*2).toFixed(2)+'s';
     bar.style.animationDuration=(1+Math.random()*1.2).toFixed(2)+'s';
     eqEl.appendChild(bar);
-  }
-}
-
-/* ---------- hero count typewriter ---------- */
-if(!reduced){
-  var hc=document.getElementById('heroCount');
-  if(hc){
-    var nums=['7,000','2,000+','< 100','1 in 10'];
-    var ni=0;
-    setInterval(function(){
-      ni=(ni+1)%nums.length;
-      hc.style.opacity='0';hc.style.transform='translateY(8px)';
-      setTimeout(function(){
-        hc.textContent=nums[ni];
-        hc.style.opacity='1';hc.style.transform='none';
-      },300);
-    },3000);
-    hc.style.transition='opacity .3s var(--ease),transform .3s var(--ease)';
   }
 }
 
