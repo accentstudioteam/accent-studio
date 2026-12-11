@@ -139,7 +139,7 @@ h1 .ch{transform-origin:50% 88%} /* the Anton baseline: letters grow and duck fr
 /* Seven speakers fit at 1440 and the eighth is cut by the edge, so the row reads as a strip. Drag, swipe or arrow keys.
    The bottom padding lets the drawn torsos run on under the curved band. */
 .cast{--w:clamp(172px,12.1vw,236px);position:relative;display:flex;gap:12px;overflow:auto hidden;scrollbar-width:none;
-  padding:30px max(var(--pad),calc((100% - 1280px)/2)) calc(var(--w)*.36)}
+  padding:30px max(var(--pad),calc((100% - 1280px)/2)) calc(var(--w)*.41)}
 .cast::-webkit-scrollbar{display:none}
 .cast li{flex:0 0 var(--w)}
 .cast:focus-visible{outline-offset:-6px}
@@ -201,9 +201,17 @@ h1 .ch{transform-origin:50% 88%} /* the Anton baseline: letters grow and duck fr
   .cast li{scroll-snap-align:start}
 }
 
+/* ---------- Curved band ---------- */
+.band{position:relative;z-index:5;margin:-145px 0 -95px;overflow-x:clip;pointer-events:none}
+.band svg{display:block;position:relative;left:50%;width:max(1200px,112vw);translate:-50% 0;rotate:-3deg;overflow:visible}
+.band path{fill:none;stroke:var(--lead);stroke-width:96}
+.band text{font:400 46px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;fill:var(--ink);white-space:pre}
+.band .d{font-size:24px;fill:var(--paper)}
+@media (max-width:759px){.band{margin:-120px 0 -70px}}
+
 /* ---------- The gap ---------- */
 /* Plain paper, not paper-2: tomato on paper-2 only reaches 2.8:1 */
-.gap{background:var(--paper);border-top:2px solid var(--ink)}
+.gap{background:var(--paper)}
 .gap-head{padding-top:clamp(72px,12vw,180px)}
 .gap-head .label{margin-bottom:22px}
 h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
@@ -216,6 +224,7 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
 .lock-pills .pill:nth-child(2){right:9%;top:0}
 .lock-pills .pill:nth-child(3){left:20%;bottom:6px}
 @media (max-width:759px){
+  .gap-head{padding-top:110px}
   .lock-in{padding-top:110px;padding-bottom:156px}
   .lock-pills .pill{max-width:230px}
   .lock-pills .pill:nth-child(1){left:16px;top:20px}

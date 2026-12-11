@@ -103,6 +103,7 @@
       introPlayed = true;
       undo.push(heroLoops());
       heroParallax(ctx.conditions.phone);
+      undo.push(curvedBand());
       undo.push(lockedText(ctx.conditions.phone));
       return function () { undo.forEach(function (f) { f(); }); };
     });
@@ -234,7 +235,31 @@
   function heroParallax(phone) {
     var st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
     gsap.to(headline, { yPercent: -12, ease: 'none', scrollTrigger: st });
-    if (!phone) gsap.to('.cast', { yPercent: -30, ease: 'none', scrollTrigger: st });
+    if (!phone) gsap.to('.cast', { yPercent: -17, ease: 'none', scrollTrigger: st });
+  }
+
+  /* 3.4 The band. One set of names every 40s. Scrolling down hurries it, scrolling up turns it round, then it eases back. */
+  function curvedBand() {
+    var run = document.querySelector('.band textPath'), plain = run.textContent;
+    var set = plain.split(' ◆ ').map(function (n) { return n + '<tspan class="d" dx="22">◆</tspan><tspan dx="22">​</tspan>'; }).join('');
+    run.innerHTML = set;
+    var one = run.getComputedTextLength(), path = document.getElementById('bandPath').getTotalLength();
+    run.innerHTML = new Array(Math.ceil(path / one) + 2).join(set);
+    var pace = { rate: 1 }, at = 0, on = false;
+    function tick(time, delta) {
+      at = gsap.utils.wrap(-one, 0, at - one / 40 * pace.rate * Math.min(delta, 100) / 1000);
+      run.setAttribute('startOffset', at.toFixed(1));
+    }
+    function go(yes) { if (yes !== on) { on = yes; gsap.ticker[yes ? 'add' : 'remove'](tick); } }
+    ScrollTrigger.create({ trigger: '.band', start: 'top bottom', end: 'bottom top',
+      onToggle: function (self) { go(self.isActive); },
+      onUpdate: function (self) {
+        var v = gsap.utils.clamp(-5, 5, self.getVelocity() / 400);
+        if (Math.abs(v) < 0.2) return;
+        pace.rate = v + (v > 0 ? 1 : -1);
+        gsap.to(pace, { rate: 1, duration: 0.6, overwrite: true });
+      } });
+    return function () { go(false); gsap.killTweensOf(pace); run.textContent = plain; run.removeAttribute('startOffset'); };
   }
 
   /* 3.5 The locked paragraph. One timeline: each word goes faint lead, full lead, then ink. */
