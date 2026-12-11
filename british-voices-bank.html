@@ -51,7 +51,9 @@
   --on-lead:var(--ink);   /* small text on lead: paper on tomato only reaches 3.1:1 */
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+/* No scroll anchoring: the moving band made the browser nudge the page by itself, which flicked the menu in and out */
+html{-webkit-text-size-adjust:100%;overflow-anchor:none}
+section:focus{outline:none}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.1rem/1.5 var(--text);overflow-x:clip}
 h1,h2,p,ul{margin:0;padding:0}
 ul{list-style:none}
@@ -287,12 +289,12 @@ p a{text-decoration-thickness:2px;text-underline-offset:3px}
 .tilts>:nth-child(even){--tilt:1deg}
 @media (prefers-reduced-motion:no-preference){
   .js :is(.rise,.fade,.type):not(.in){opacity:0}
-  .rise.in{animation:rise .75s cubic-bezier(.34,1.4,.64,1) calc(var(--i,0)*80ms) backwards}
-  .fade.in{animation:fade .7s cubic-bezier(.22,1,.36,1) backwards}
+  .rise.in{animation:rise 1.2s cubic-bezier(.16,1,.3,1) calc(var(--i,0)*110ms) backwards}
+  .fade.in{animation:fade 1.2s cubic-bezier(.16,1,.3,1) backwards}
   .type.in{animation:type .5s steps(18) backwards}
 }
-@keyframes rise{from{opacity:0;translate:0 40px;rotate:0deg}}
-@keyframes fade{from{opacity:0;translate:0 24px}}
+@keyframes rise{from{opacity:0;translate:0 90px;rotate:0deg}}
+@keyframes fade{from{opacity:0;translate:0 36px}}
 @keyframes type{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-bottom:clamp(60px,8vw,120px)}

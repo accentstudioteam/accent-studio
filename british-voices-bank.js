@@ -759,6 +759,7 @@
       bar.classList.add('ready');
       if (ctx.conditions.reduce) return;
       var undo = [];
+      undo.push(weight());
       undo.push(header(!introPlayed));
       undo.push(heroTitle(!introPlayed, ctx.conditions.phone));
       introPlayed = true;
@@ -782,18 +783,75 @@
     });
   });
 
+  /* Scrolling with weight. The wheel pulls the page on a critically damped spring: it gathers speed, then settles,
+     and never bounces. Touch, the keyboard and the scrollbar stay native. Links within the page glide to their section. */
+  function weight() {
+    var y = 0, to = 0, speed = 0, soft = 0.2, set = null, glide = null, stop = new AbortController();
+    function max() { return root.scrollHeight - window.innerHeight; }
+    function put(v) { y = v; window.scrollTo({ top: v, behavior: 'instant' }); set = window.scrollY; }
+    function rest() { if (set !== null) { gsap.ticker.remove(step); set = null; speed = 0; } }
+    function halt() { rest(); if (glide) { glide.kill(); glide = null; } }
+    function step(time, delta) {
+      if (Math.abs(window.scrollY - set) > 2) { rest(); return; } /* something else moved the page: let go */
+      var dt = Math.min(delta, 100) / 1000, w = 2 / soft, k = w * dt, fall = 1 / (1 + k + 0.48 * k * k + 0.235 * k * k * k);
+      var gap = y - to, push = (speed + w * gap) * dt;
+      speed = (speed - w * push) * fall;
+      var next = to + (gap + push) * fall;
+      if (Math.abs(next - to) < 0.4 && Math.abs(speed) < 12) { put(to); rest(); return; }
+      put(next);
+    }
+    function scrollsItself(el) {
+      for (; el && el !== document.body && el !== root; el = el.parentElement) {
+        if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return true;
+      }
+      return false;
+    }
+    window.addEventListener('wheel', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (document.body.style.overflow === 'hidden' || scrollsItself(e.target)) return;
+      e.preventDefault();
+      if (glide) halt();
+      var d = e.deltaY * (e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? window.innerHeight : 1);
+      soft = Math.abs(d) < 50 ? 0.1 : 0.22; /* a trackpad brings its own glide, so it gets less of ours */
+      if (set === null) { y = to = set = window.scrollY; speed = 0; gsap.ticker.add(step); }
+      to = gsap.utils.clamp(0, max(), to + d);
+    }, { passive: false, signal: stop.signal });
+    ['touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.addEventListener(t, halt, { passive: true, signal: stop.signal }); });
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]:not(.skip)');
+      if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var el = document.getElementById(a.hash.slice(1));
+      if (!el) return;
+      e.preventDefault();
+      halt();
+      if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+      var end = gsap.utils.clamp(0, max(), el.getBoundingClientRect().top + window.scrollY), far = end - window.scrollY, near = window.innerHeight * 1.6;
+      if (Math.abs(far) > near * 2) put(end - (far > 0 ? near : -near)); /* a long way off: start close, then glide in */
+      var at = { y: window.scrollY };
+      glide = gsap.to(at, { y: end, duration: 1.3, ease: 'power4.out', onUpdate: function () { put(at.y); }, onComplete: function () { glide = null; set = null; } });
+      if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
+      el.focus({ preventScroll: true });
+    }, { signal: stop.signal });
+    return function () { halt(); stop.abort(); };
+  }
+
   /* 3.1 Pills drop in once. The row hides on the way down and returns on the way up, or when the keyboard reaches it. */
   function header(intro) {
-    var nav = bar.querySelector('.nav'), hidden = false;
+    var nav = bar.querySelector('.nav'), hidden = false, from = 0;
     var items = gsap.utils.toArray('.nav > *, .links > *').filter(function (el) { return !el.matches('.links'); });
     if (intro) gsap.from(items, { translate: '0px -20px', opacity: 0, duration: 0.6, stagger: 0.06, delay: 0.3, clearProps: 'translate,opacity' });
     function hide(on) {
       if (on === hidden) return;
       hidden = on;
-      gsap.to(nav, { yPercent: on ? -130 : 0, duration: 0.35, overwrite: true });
+      gsap.to(nav, { yPercent: on ? -130 : 0, duration: on ? 0.6 : 0.8, ease: on ? 'power3.inOut' : 'expo.out', overwrite: true });
     }
+    /* Only a real move of 8px or more counts, so a twitch in the scroll position cannot flick the row in and out */
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (self) {
-      hide(self.direction > 0 && self.scroll() > 200 && !nav.querySelector(':focus-visible'));
+      var y = self.scroll(), down = y > from;
+      if (Math.abs(y - from) < 8) return;
+      from = y;
+      hide(down && y > 200 && !nav.querySelector(':focus-visible'));
     } });
     gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
     function show() { hide(false); }
@@ -969,7 +1027,7 @@
       var text = el.textContent, m = /^(\D*)([\d,]+)(\D*)$/.exec(text);
       if (!m) return function () {};
       var n = { v: 0 }, end = +m[2].replace(/,/g, '');
-      var tween = gsap.to(n, { v: end, duration: 0.9, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      var tween = gsap.to(n, { v: end, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true },
         onUpdate: function () { el.textContent = m[1] + Math.round(n.v).toLocaleString('en-GB') + m[3]; },
         onComplete: function () { el.textContent = text; } });
       return function () { tween.kill(); el.textContent = text; };
@@ -982,9 +1040,9 @@
     var now = { p: 0 }, plays = line.stops.map(function (s, i) {
       var side = window.innerWidth < 760 || i % 2 ? -40 : 40, kids = [].slice.call(s.children);
       return gsap.timeline({ paused: true })
-        .from(kids[0], { scale: 0, transformOrigin: '0 100%', duration: 0.55, ease: 'back.out(2)' }, 0)
-        .from(kids[1], { x: side, autoAlpha: 0, duration: 0.6 }, 0.08)
-        .from(kids.slice(2), { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.1, clearProps: 'transform' }, 0.2);
+        .from(kids[0], { scale: 0, transformOrigin: '0 100%', duration: 0.9, ease: 'expo.out' }, 0)
+        .from(kids[1], { x: side * 1.6, autoAlpha: 0, duration: 1.1, ease: 'expo.out' }, 0.08)
+        .from(kids.slice(2), { y: 36, autoAlpha: 0, duration: 1.1, stagger: 0.12, ease: 'expo.out', clearProps: 'transform' }, 0.2);
     });
     line.show = function () {
       var tip = line.solid.getPointAtLength(line.len * now.p);
@@ -1092,13 +1150,13 @@
   function headings() {
     gsap.utils.toArray('h2.display, .closing').forEach(function (h) {
       var split = new SplitText(h, { type: 'lines', mask: 'lines', aria: 'none' });
-      gsap.from(split.lines, { yPercent: 110, duration: 0.9, stagger: 0.08, scrollTrigger: { trigger: h, start: 'top 82%', once: true }, onComplete: function () { split.revert(); } });
+      gsap.from(split.lines, { yPercent: 115, duration: 1.4, stagger: 0.11, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 82%', once: true }, onComplete: function () { split.revert(); } });
     });
   }
   function reveals() {
     var io = new IntersectionObserver(function (seen) {
       seen.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
-        e.target.style.setProperty('--i', i);
+        e.target.style.setProperty('--i', Math.min(i, 4));
         e.target.classList.add('in');
         io.unobserve(e.target);
       });
