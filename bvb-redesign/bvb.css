@@ -35,13 +35,20 @@ a{color:inherit}
   background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:99px;padding:.7em 1.15em;rotate:var(--tilt,0deg)}
 .pill.rev{background:var(--paper);color:var(--ink)}
 
-.btn{display:inline-flex;align-items:center;gap:.8em;font-weight:600;font-size:1.05rem;line-height:1;text-decoration:none;
-  padding:.5em .5em .5em 1.3em;border-radius:99px;border:2px solid var(--ink)}
-.btn-lead{background:var(--lead);color:var(--on-lead)}
-.btn-ink{background:var(--ink);color:var(--paper)}
-.btn .arrow{display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;border:2px solid currentColor;transition:background .25s,color .25s}
-.btn-lead:hover .arrow{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.btn-ink:hover .arrow{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+/* Buttons share the pill's hand: mono capitals on a tilt. kinetic.js adds the movement. */
+.btn{display:inline-flex;align-items:center;gap:.9em;font:500 .86rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.1em;text-decoration:none;
+  min-height:52px;padding:.45em .5em .45em 1.4em;border-radius:99px;border:2px solid var(--ink);rotate:var(--tilt,0deg);cursor:pointer}
+.btn-lead{--tilt:-2deg;background:var(--lead);color:var(--on-lead)}
+.btn-ink{--tilt:2deg;background:var(--ink);color:var(--paper)}
+.btn .arrow{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid currentColor;font:600 1.1rem/1 var(--text);letter-spacing:0}
+a.pill,.btn,.play,.acc summary{touch-action:manipulation}
+/* Plain hover: what you get with reduced motion, or without GSAP */
+@media (hover:hover){
+  a.pill:hover,.btn:hover,.play:hover{background:#FFC21A;color:var(--ink)}
+  .btn:hover .arrow{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+}
+a.pill:focus-visible,.btn:focus-visible,.play:focus-visible{background:#FFC21A;color:var(--ink)}
+.btn:focus-visible .arrow{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;overflow:clip;display:flex;min-height:100svh}
@@ -63,7 +70,7 @@ h1 .ch{transform-origin:50% 88%} /* the Anton baseline: letters grow and duck fr
 .headline{margin-bottom:clamp(84px,6vw,110px)}
 .hero-copy{padding-bottom:40px}
 .sub{max-width:68ch;font-size:1.1rem}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:28px}
 
 .cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .spk{display:block;width:100%;aspect-ratio:240/300;overflow:visible}
@@ -170,7 +177,6 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
 .source{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:20px 0;border-bottom:2px solid var(--ink)}
 .source p{max-width:68ch}
 .source a.pill{flex:none;max-width:260px;text-align:center;text-decoration:none;border-radius:22px}
-.source a.pill:hover{background:var(--paper);color:var(--ink)}
 
 .acc{border:2px solid var(--ink);border-radius:28px;background:var(--paper);margin-bottom:10px;overflow:hidden}
 .acc{transition:background-color .3s}
@@ -206,5 +212,4 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
 
 /* Kinetic touches (kinetic.js) */
 .kch{transform-origin:50% 80%}
-a.pill,.acc summary{touch-action:manipulation}
 .burst{position:fixed;left:0;top:0;z-index:95;width:7px;border-radius:99px;pointer-events:none}

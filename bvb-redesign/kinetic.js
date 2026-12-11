@@ -1,4 +1,4 @@
-/* Kinetic hover and click for source pills (a.pill) and accordion rows (details.acc).
+/* Kinetic hover and click for every button (a.pill, .btn, .play) and accordion row (details.acc).
    Without GSAP, or with reduced motion, both fall back to plain CSS and native behaviour. */
 (function () {
   'use strict';
@@ -47,23 +47,36 @@
     return new SplitText(el, { type: 'words,chars', charsClass: 'kch', aria: 'none' });
   }
 
-  function pill(el, signal) {
-    var split = splitLabel(el, el), tilt = parseFloat(getComputedStyle(el).getPropertyValue('--tilt')) || 0;
+  /* Every clickable button: a.pill, .btn (label in span.t, optional span.arrow) and the round .play */
+  function button(el, signal) {
+    var icon = el.querySelector('.arrow, svg');
+    var label = el.matches('.play') ? null : el.querySelector('.t') || el;
+    var named = el.hasAttribute('aria-label');
+    var css = getComputedStyle(el), tilt = parseFloat(css.getPropertyValue('--tilt')) || 0, bg = css.backgroundColor, text = css.color;
+    var split = label && splitLabel(label, el);
+    function wave() { if (split) ripple(split.chars); }
     function rest() { gsap.to(el, { scaleX: 1, scaleY: 1, duration: 0.7, ease: 'elastic.out(1.2, 0.4)', overwrite: 'auto' }); }
     onHover(el, function () {
       gsap.to(el, { rotation: tilt > 0 ? -2 * tilt - 2 : -2 * tilt + 2, scaleX: 1.08, scaleY: 1.08, duration: 0.8, ease: 'elastic.out(1.1, 0.4)', overwrite: 'auto' });
       gsap.to(el, { backgroundColor: hot(), color: INK, duration: 0.15 });
-      ripple(split.chars);
+      if (icon) gsap.fromTo(icon, { rotation: label ? -360 : -30, scale: 0.7 }, { rotation: 0, scale: 1.12, duration: 0.9, ease: 'elastic.out(1, 0.55)', overwrite: true });
+      wave();
     }, function () {
       /* GSAP folds the CSS tilt into its own rotation, so rest means the tilt, not 0 */
       gsap.to(el, { rotation: tilt, scaleX: 1, scaleY: 1, duration: 0.7, ease: 'elastic.out(1, 0.5)', overwrite: 'auto' });
-      gsap.to(el, { backgroundColor: INK, color: '#FFF4E4', duration: 0.25, onComplete: function () { gsap.set(el, { clearProps: 'backgroundColor,color' }); } });
+      gsap.to(el, { backgroundColor: bg, color: text, duration: 0.25, onComplete: function () { gsap.set(el, { clearProps: 'backgroundColor,color' }); } });
+      if (icon) gsap.to(icon, { rotation: 0, scale: 1, duration: 0.4, overwrite: true });
     }, signal);
     el.addEventListener('pointerdown', function () { gsap.to(el, { scaleX: 1.14, scaleY: 0.78, duration: 0.1, overwrite: 'auto' }); }, { signal: signal });
     el.addEventListener('pointerup', rest, { signal: signal });
     el.addEventListener('pointercancel', rest, { signal: signal });
-    el.addEventListener('click', function (e) { burstFrom(e, el); ripple(split.chars); }, { signal: signal });
-    return function () { split.revert(); el.removeAttribute('aria-label'); gsap.set(el, { clearProps: 'all' }); if (tilt) el.style.setProperty('--tilt', tilt + 'deg'); };
+    el.addEventListener('click', function (e) { burstFrom(e, el); wave(); }, { signal: signal });
+    return function () {
+      if (split) split.revert();
+      if (!named) el.removeAttribute('aria-label');
+      gsap.killTweensOf([el, icon]);
+      gsap.set([el, icon].filter(Boolean), { clearProps: 'transform,backgroundColor,color' });
+    };
   }
 
   function accordion(row, signal) {
@@ -118,7 +131,7 @@
 
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
     var stop = new AbortController(), undo = [];
-    document.querySelectorAll('a.pill').forEach(function (el) { undo.push(pill(el, stop.signal)); });
+    document.querySelectorAll('a.pill, .btn, .play').forEach(function (el) { undo.push(button(el, stop.signal)); });
     document.querySelectorAll('details.acc').forEach(function (el) { undo.push(accordion(el, stop.signal)); });
     return function () { stop.abort(); undo.forEach(function (f) { f(); }); };
   });
