@@ -490,6 +490,39 @@
       o.face() + '</g></svg>';
   }
 
+  /* ---------- Method icons, same brush, 100 x 100 grid. Usage: <span data-icon="consent"></span> ---------- */
+  var ICONS = {
+    /* a consent slip, and the tick draws itself */
+    consent: function () {
+      return paint('22,12 76,8 82,88 26,92', '#FFC21A', 1200, { loose: 0.8 }) +
+        brush('22,12 48,10 76,8 79,48 82,88 54,90 26,92 24,52 22,10', 7, 1201, INK, { blunt: true }) +
+        many(['36,28 62,26', '37,42 54,41'], 1202, INK, 6) +
+        '<path class="ico-tick" pathLength="1" d="M34 64L48 78L78 40" fill="none" stroke="#FF4A1C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>';
+    },
+    /* a magnifier sweeping over a waveform */
+    verify: function () {
+      return many(['10,44 10,56', '26,32 26,68', '42,20 42,80', '58,34 58,66', '74,24 74,76', '90,42 90,58'], 1210, INK, 7.5, { blunt: true }) +
+        '<g class="ico-sweep">' + paint(ring(46, 44, 25, 25, 12, 0, 330), '#00B8C4', 1220, { opacity: 0.55, dx: 1, dy: 1 }) +
+        brush(ring(46, 44, 26, 26, 16, -60, 300), 7.5, 1221, INK, { blunt: true }) + brush('65,63 76,75 86,88', 11, 1222, INK, { blunt: true }) + '</g>';
+    },
+    /* a box dropping into the bank */
+    deposit: function () {
+      return '<g class="ico-drop">' + paint('36,24 64,22 66,50 38,52', '#FF4A1C', 1230, { loose: 0.6, dx: 1, dy: 1 }) + brush('36,24 64,22 66,50 38,52 36,22', 6.5, 1231, INK, { blunt: true }) + '</g>' +
+        paint('12,56 88,54 84,92 16,92', '#BFD4FF', 1232, { loose: 0.8 }) +
+        brush('12,56 16,92 50,93 84,92 88,54', 7.5, 1233, INK, { blunt: true }) + brush('8,56 34,57', 7.5, 1234, INK, { blunt: true }) + brush('68,56 93,54', 7.5, 1235, INK, { blunt: true }) + brush('40,74 60,73', 6, 1236);
+    },
+    /* an open padlock, the shackle lifting */
+    open: function () {
+      return '<g class="ico-lift">' + brush('30,52 30,30 38,15 52,10 66,16 73,30 73,38', 9, 1240, INK, { blunt: true }) + '</g>' +
+        paint('18,48 82,46 85,90 20,92', '#12A56B', 1241, { loose: 0.8 }) +
+        brush('18,48 50,47 82,46 84,68 85,90 52,91 20,92 18,70 18,46', 7.5, 1242, INK, { blunt: true }) +
+        paint(ring(51, 65, 6, 6, 7, 0, 310), INK, 1243, { dx: 0, dy: 0, loose: 0.3 }) + brush('51,66 51,80', 6, 1244);
+    }
+  };
+  document.querySelectorAll('[data-icon]').forEach(function (el) {
+    el.innerHTML = '<svg class="ico" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + ICONS[el.dataset.icon]() + '</svg>';
+  });
+
   document.querySelectorAll('[data-speaker]').forEach(function (el) {
     el.innerHTML = draw(CAST[el.dataset.speaker]);
   });

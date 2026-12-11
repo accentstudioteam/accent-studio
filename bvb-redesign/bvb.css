@@ -187,3 +187,17 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
 @media (max-width:759px){
   .source{flex-direction:column;align-items:flex-start}
 }
+
+/* Method icons: 44px, sitting between two words of a heading */
+.ico{display:inline-block;width:44px;height:44px;overflow:visible;vertical-align:-.2em}
+.ico-tick{stroke-dasharray:1;stroke-dashoffset:0}
+@media (prefers-reduced-motion:no-preference){
+  .ico-tick{animation:ico-tick 2s ease-in-out infinite}
+  .ico-sweep{animation:ico-sweep 2s ease-in-out infinite alternate}
+  .ico-drop{animation:ico-drop 2s cubic-bezier(.5,0,.6,1) infinite}
+  .ico-lift{transform-box:fill-box;transform-origin:0 100%;animation:ico-lift 2s ease-in-out infinite}
+}
+@keyframes ico-tick{0%,10%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}
+@keyframes ico-sweep{from{transform:translateX(-20px)}to{transform:translateX(26px)}}
+@keyframes ico-drop{0%{transform:translateY(-26px);opacity:0}15%{transform:translateY(-22px);opacity:1}50%{transform:translateY(6px)}58%{transform:translateY(0)}66%,85%{transform:translateY(4px);opacity:1}100%{transform:translateY(34px);opacity:0}}
+@keyframes ico-lift{0%,20%{transform:translateY(9px)}45%,80%{transform:translateY(-3px) rotate(-9deg)}100%{transform:translateY(9px)}}

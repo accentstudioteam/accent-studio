@@ -17,6 +17,8 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
   .cast-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
   .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .icons-lg{gap:40px;padding-top:16px}
+  .icons-lg .ico{width:120px;height:120px}
   .sheet-play .play{position:static}
 </style>
 </head>
@@ -36,6 +38,15 @@
     <div class="spk-card"><div data-speaker="polish"></div><span class="pill" style="--tilt:4deg">Polish</span></div>
     <div class="spk-card"><div data-speaker="urdu"></div><span class="pill" style="--tilt:-4deg">Urdu</span></div>
     <div class="spk-card"><div data-speaker="pidgin"></div><span class="pill" style="--tilt:3deg">Nigerian Pidgin</span></div>
+  </div>
+
+  <h2 class="label">Method icons, large and at their real 44px</h2>
+  <div class="row icons-lg"><span data-icon="consent"></span><span data-icon="verify"></span><span data-icon="deposit"></span><span data-icon="open"></span></div>
+  <div class="row" style="margin-top:20px;gap:32px;font-weight:600;font-size:1.5rem">
+    <span>Consent-first <span data-icon="consent"></span></span>
+    <span>Linguist <span data-icon="verify"></span> verified</span>
+    <span>Deposited <span data-icon="deposit"></span></span>
+    <span>Openly <span data-icon="open"></span> licensed</span>
   </div>
 
   <h2 class="label">Pills and buttons</h2>
