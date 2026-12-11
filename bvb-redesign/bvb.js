@@ -34,6 +34,35 @@
   document.getElementById('ccOk').addEventListener('click',function(){setConsent('all');});
   document.getElementById('ccMin').addEventListener('click',function(){setConsent('essential');});
 
+  /* ---------- Registration form to Supabase. Copied unchanged from the live page. ---------- */
+  var SB_URL='https://uazcoxinsnkjjogfovlg.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVhemNveGluc25rampvZ2ZvdmxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNDEzMzksImV4cCI6MjEwMzkxNzMzOX0.DDicud2wnq6jhF3qsJy8qZ20NUzme32TI1vpY5MqdrQ';
+  var form=document.getElementById('bvbForm'),msg=document.getElementById('bvbMsg'),sbtn=form.querySelector('button[type=submit]');
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.elements.namedItem('name').value.trim();
+    var email=form.elements.namedItem('email').value.trim();
+    var org=form.elements.namedItem('org').value.trim();
+    var aud=form.elements.namedItem('audience_type').value;
+    if(form._gotcha.value){msg.style.color='var(--acc)';msg.textContent='Thank you. We will be in touch.';form.reset();return;}
+    if(name.length<2){msg.style.color='var(--coral)';msg.textContent='Please enter your name.';return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.style.color='var(--coral)';msg.textContent='Please enter a valid email address.';return;}
+    sbtn.disabled=true;msg.style.color='var(--mut)';msg.textContent='Submitting…';
+    fetch(SB_URL+'/rest/v1/bvb_registrations',{
+      method:'POST',
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({name:name,email:email,organisation:org||null,audience_type:aud||null,user_agent:navigator.userAgent.slice(0,400)})
+    })
+    .then(function(r){
+      if(!r.ok)throw new Error('Could not submit right now. Please try again shortly.');
+      msg.style.color='var(--acc)';
+      msg.textContent='Thank you, '+name.split(/\s+/)[0]+'. We will notify you when the Bank launches.';
+      form.reset();
+    })
+    .catch(function(err){msg.style.color='var(--coral)';msg.textContent=err.message||'Something went wrong. Please try again.';})
+    .then(function(){sbtn.disabled=false;});
+  });
+
   /* ---------- Hero: the line ---------- */
   var hero = document.querySelector('.hero'), bar = document.querySelector('.top');
   var lineSvg = hero.querySelector('.hero-line');
@@ -153,6 +182,19 @@
     });
   })();
 
+  /* ---------- 3.12 Footer: the name fitted to the full width, and the line with its two loops ---------- */
+  var foot = document.querySelector('.foot'), footName = foot.querySelector('.foot-name'), footPath = foot.querySelector('.foot-line path');
+  function fitFooter() {
+    var text = footName.firstElementChild, size = parseFloat(getComputedStyle(footName).fontSize);
+    footName.style.fontSize = size * footName.clientWidth / text.offsetWidth * 0.995 + 'px';
+    var W = foot.clientWidth, H = foot.clientHeight, r = W < 760 ? 34 : 74, y = H * 0.4;
+    foot.querySelector('.foot-line').setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    function loop(x) { return 'S' + (x - r) + ' ' + y + ' ' + x + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 -0.1 0'; }
+    footPath.setAttribute('d', 'M' + W * 0.9 + ' -20C' + W * 0.9 + ' ' + H * 0.2 + ' ' + W * 0.1 + ' ' + H * 0.02 + ' -30 ' + H * 0.2 + 'M-30 ' + H * 0.3 + 'C' + W * 0.1 + ' ' + H * 0.3 + ' ' + (W * 0.3 - r) + ' ' + y + ' ' + W * 0.3 + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 -0.1 0' + loop(W * 0.68) + 'S' + W * 0.9 + ' ' + y + ' ' + (W + 30) + ' ' + H * 0.3);
+  }
+  fitFooter();
+  new ResizeObserver(fitFooter).observe(document.body);
+
   var lines = [].map.call(document.querySelectorAll('.path'), drawnLine);
 
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) { root.className = 'no-js'; return; }
@@ -166,6 +208,8 @@
 
   fontsReady.then(function () {
     drawLine();
+    fitFooter();
+    lines.forEach(function (l) { l.lay(); });
     var mm = gsap.matchMedia(), introPlayed = false;
     mm.add({
       motion: '(prefers-reduced-motion: no-preference)',
@@ -190,6 +234,8 @@
       if (ctx.conditions.wide) document.querySelectorAll('.strip').forEach(function (el) { undo.push(slideStrip(el)); });
       undo.push(rideLine(lines[1]));
       headings();
+      undo.push(listener());
+      undo.push(closing());
       undo.push(reveals());
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
@@ -454,6 +500,31 @@
     }
     box.addEventListener('focusin', focus);
     return function () { box.removeEventListener('focusin', focus); plain(); };
+  }
+
+  /* 3.11 The listener tilts towards whichever row opened last */
+  function listener() {
+    var ear = document.querySelector('.ear .spk'), fig = document.querySelector('.ear');
+    function lean(e) {
+      if (!e.target.matches('.acc')) return;
+      ear.classList.toggle('loud', e.target.open);
+      var a = e.target.getBoundingClientRect(), b = fig.getBoundingClientRect();
+      var up = gsap.utils.clamp(-1, 1, (a.top + a.height / 2 - b.top - b.height / 2) / 300);
+      gsap.to(fig, { rotation: e.target.open ? 3 + up * 5 : 0, transformOrigin: '50% 100%', duration: 0.9, ease: 'elastic.out(1, 0.5)' });
+    }
+    document.addEventListener('toggle', lean, true);
+    return function () { document.removeEventListener('toggle', lean, true); };
+  }
+
+  /* 3.10 and 3.12 Lead-coloured panels wipe in with a round top edge; the footer name rises letter by letter */
+  function closing() {
+    gsap.utils.toArray('.wipe').forEach(function (p) {
+      gsap.fromTo(p, { clipPath: 'inset(90px 5% 0px 5% round 80px 80px 0px 0px)' }, { clipPath: 'inset(0px 0% 0px 0% round 0px 0px 0px 0px)', ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'top 45%', scrub: true } });
+    });
+    gsap.fromTo(footPath, { strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: foot, start: 'top 85%', end: 'max', scrub: 1 } });
+    var split = new SplitText(footName.firstElementChild, { type: 'chars', aria: 'none' });
+    gsap.from(split.chars, { yPercent: 60, scaleY: 0, transformOrigin: '50% 88%', duration: 1, stagger: 0.025, ease: 'elastic.out(1, 0.55)', scrollTrigger: { trigger: footName, start: 'top 95%', once: true } });
+    return function () { split.revert(); };
   }
 
   /* 3.8 Scrolling down slides the strip sideways; the second one goes the other way. Cards straighten at the centre. */
