@@ -232,8 +232,83 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
   .lock-pills .pill:nth-child(3){left:16px;bottom:8px}
 }
 
+/* ---------- Every section after the gap ---------- */
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.tint{background:var(--paper-2)}
+.tint .hl{color:var(--pop)} /* tomato fails on paper-2 */
+.head{margin-bottom:clamp(40px,5vw,72px)}
+.head .label{margin-bottom:22px}
+.lead{max-width:60ch;margin-top:28px;font-size:clamp(1.15rem,1.6vw,1.45rem)}
+.small{max-width:68ch;font-size:1rem}
+h3{margin:0}
+h3.display{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1}
+ol{margin:0;padding:0;list-style:none}
+p a{text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* Reveals: bvb.js adds .in once. Hidden only while scripts and motion are both on. */
+.tilts>:nth-child(odd){--tilt:-1.2deg}
+.tilts>:nth-child(even){--tilt:1deg}
+@media (prefers-reduced-motion:no-preference){
+  .js :is(.rise,.fade,.type):not(.in){opacity:0}
+  .rise.in{animation:rise .75s cubic-bezier(.34,1.4,.64,1) calc(var(--i,0)*80ms) backwards}
+  .fade.in{animation:fade .7s cubic-bezier(.22,1,.36,1) backwards}
+  .type.in{animation:type .5s steps(18) backwards}
+}
+@keyframes rise{from{opacity:0;translate:0 40px;rotate:0deg}}
+@keyframes fade{from{opacity:0;translate:0 24px}}
+@keyframes type{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding-bottom:clamp(60px,8vw,120px)}
+.stats .card:nth-child(1){background:#FFC21A}.stats .card:nth-child(2){background:#FF7BB5}.stats .card:nth-child(3){background:#BFD4FF}
+
+/* ---------- The drawn line. bvb.js draws it from where the stops sit. ---------- */
+.path{position:relative;padding:60px 0 40px}
+.path-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.path-line path{fill:none;stroke:var(--lead);stroke-width:var(--line-w);stroke-linecap:round;stroke-linejoin:round}
+.path-line .ghost{opacity:.18}
+.path-line .node{fill:var(--paper);stroke:var(--ink);stroke-width:3;transition:fill .3s}
+.path-line .node.on{fill:#FFC21A}
+.path-line .tip{fill:var(--lead);stroke:var(--ink);stroke-width:3}
+.stop{position:relative;width:40%;padding-bottom:clamp(70px,8vw,120px)}
+.stop:nth-of-type(even){margin-left:60%}
+.stop:last-child{padding-bottom:20px}
+.stop .num{font-size:clamp(3.4rem,6vw,6rem);color:var(--lead);line-height:.95}
+.stop h3{margin:6px 0 16px}
+.stop p{max-width:52ch}
+.stop .pill{margin-top:20px;border-radius:22px}
+
+/* ---------- The question pile ---------- */
+.qs{overflow-x:clip}
+.roll{display:none}
+.pile{display:grid;gap:26px}
+.card.q{--c:var(--paper);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr);gap:20px 40px;background:var(--c);padding:clamp(24px,3vw,40px)}
+.card.q:nth-child(2){--c:#FFC21A}.card.q:nth-child(3){--c:#BFD4FF}
+.q .num{font-size:clamp(3rem,5vw,4.6rem);margin-bottom:12px}
+.q h3{font:600 clamp(1.3rem,1.9vw,1.7rem)/1.22 var(--text);letter-spacing:-.01em}
+.q-text{display:grid;gap:.85em;align-content:start;font-size:1.06rem}
+.qs.stacked{min-height:100svh;display:grid;align-items:center}
+.stacked .qs-in{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:34px;align-items:center}
+.stacked .roll{display:grid;overflow:hidden;font-size:clamp(7rem,11vw,11rem);line-height:1.05}
+.stacked .roll span{grid-area:1/1}
+.stacked .pile{isolation:isolate}
+.stacked .q{grid-area:1/1;transition:none;will-change:transform}
+.stacked .q .num{display:none}
+.stacked .q:hover{translate:none;box-shadow:none}
+.tight .card.q{padding:22px 30px}.tight .q-text{font-size:.92rem;line-height:1.45}.tight .q h3{font-size:1.3rem}
+.closing{max-width:18ch;font-size:clamp(2.4rem,6.4vw,6rem);margin:clamp(40px,5vw,80px) 0 34px}
+
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card.panel{display:flex;align-items:flex-end;min-height:clamp(300px,32vw,440px);padding:clamp(28px,3.6vw,52px);font-weight:500;font-size:clamp(1.2rem,1.75vw,1.6rem);line-height:1.4}
+.panel:not(.dark){background:#FFC21A}
+
+@media (max-width:759px){
+  .stats,.panels,.card.q{grid-template-columns:minmax(0,1fr)}
+  .card.panel{min-height:0}
+  .stop,.stop:nth-of-type(even){width:auto;margin-left:0;padding-left:46px}
+}
+
 /* ---------- Components (all shown on cast.html) ---------- */
-.card{background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:28px;transition:translate .2s,box-shadow .2s}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:28px;rotate:var(--tilt,0deg);transition:translate .2s,rotate .25s,box-shadow .2s}
 .card.tint{background:var(--paper-2)}
 .card.dark{background:var(--ink);color:var(--paper)}
 
@@ -268,7 +343,7 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
 .acc .a{padding:0 28px 26px;max-width:calc(68ch + 56px)}
 
 @media (hover:hover) and (min-width:760px){
-  .card:hover,.spk-card:hover{translate:-3px -3px;box-shadow:6px 6px 0 var(--ink)}
+  .card:hover,.spk-card:hover{translate:-3px -3px;rotate:0deg;box-shadow:6px 6px 0 var(--ink)}
 }
 @media (max-width:759px){
   .source{flex-direction:column;align-items:flex-start}

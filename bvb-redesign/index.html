@@ -120,6 +120,99 @@
       </ul>
     </div>
   </div>
+  <ul class="wrap stats tilts">
+    <li class="card stat rise"><div class="n">2,000+</div><div class="l">Languages spoken<br>across Africa</div></li>
+    <li class="card stat rise"><div class="n">&lt;20</div><div class="l">Represented in<br>modern voice AI</div></li>
+    <li class="card stat rise"><div class="n">1 in 10</div><div class="l">World's languages in<br>open voice datasets</div></li>
+  </ul>
+</section>
+
+<!-- 02 METHOD -->
+<section class="sec" id="how">
+  <div class="wrap head">
+    <div class="label type">02 · Method</div>
+    <h2 class="display">How the work <span class="hl">is done.</span></h2>
+    <p class="lead fade">Every research question below needs speech that does not currently exist in any usable form. We produce it to a standard we will publish, with consent recorded at the point of recording, verification by trained linguists, and open release of the result.</p>
+  </div>
+  <div class="wrap">
+    <ol class="path">
+      <li class="stop">
+        <div class="num display">01</div>
+        <h3 class="display">Consent-first <span data-icon="consent"></span></h3>
+        <p>Contributors consent explicitly to how their data will be used. No scraping. No collection without consent.</p>
+        <span class="pill" style="--tilt:-3deg">Informed · specific · revocable</span>
+      </li>
+      <li class="stop">
+        <div class="num display">02</div>
+        <h3 class="display">Linguist <span data-icon="verify"></span> verified</h3>
+        <p>Trained linguists review every batch. Transcriptions, dialect tags, and metadata are checked before archival. Where annotators disagree, the disagreement is recorded rather than resolved silently, because how far they agree is itself our first research question.</p>
+        <span class="pill rev" style="--tilt:2deg">Same standard as commercial</span>
+      </li>
+      <li class="stop">
+        <div class="num display">03</div>
+        <h3 class="display">Deposited <span data-icon="deposit"></span></h3>
+        <p>A minimum of 20% of our annual commercial production, measured in verified hours, is deposited into the Bank after a twelve month embargo from first commercial delivery.</p>
+        <span class="pill" style="--tilt:-2deg">20% of verified hours · 12 month embargo</span>
+      </li>
+      <li class="stop">
+        <div class="num display">04</div>
+        <h3 class="display">Openly <span data-icon="open"></span> licensed</h3>
+        <p>Bank data will be released under CC BY 4.0. Free for any use, including commercial, with attribution. No approval process and no usage thresholds. Available via API, bulk download and curated collections.</p>
+        <span class="pill rev" style="--tilt:3deg">CC BY 4.0 · no approval needed</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- THE OPEN QUESTIONS -->
+<section class="sec tint" id="research">
+  <div class="wrap head">
+    <div class="label type">The research</div>
+    <h2 class="display">The open <span class="hl">questions</span></h2>
+    <p class="lead fade">The Bank exists because of questions nobody has answered. We publish them before we have the answers, so that the work can be checked rather than taken on trust.</p>
+  </div>
+  <div class="qs"><div class="wrap qs-in">
+    <div class="roll display" aria-hidden="true"><span>Q1</span><span>Q2</span><span>Q3</span></div>
+    <div class="pile">
+      <article class="q card">
+        <div class="q-head"><div class="num display">Q1</div><h3>How does orthographic and dialectal variation affect transcription agreement?</h3></div>
+        <div class="q-text">
+          <p>When two trained transcribers write down the same regional or dialect speech, they do not always produce the same text, and there is no settled convention for many British dialect forms or for code-switched speech. That matters because word error rate, the standard accuracy score, treats one reference transcript as correct.</p>
+          <p>Our December study is not designed to answer this. Its prompts are read from a fixed script, which is what makes the accent comparison valid but also means the words are known in advance. Only the free-speech section of each session carries natural dialect, and we will report what it shows as a pilot signal rather than a finding.</p>
+          <p>Answering this properly needs unscripted conversational speech at scale across accent groups, independently transcribed more than once. That is work for a funded programme, not for a pilot.</p>
+        </div>
+      </article>
+      <article class="q card">
+        <div class="q-head"><div class="num display">Q2</div><h3>At what point does an automated draft stop saving clinician time and start costing it?</h3></div>
+        <div class="q-text">
+          <p>Ambient documentation tools are justified by time saved per consultation. That saving only exists while the draft is good enough to review rather than rewrite. Somewhere below a certain accuracy the clinician rewrites, and the saving inverts into a cost.</p>
+          <p><a href="https://doi.org/10.1186/s12911-025-03061-0" rel="noopener" target="_blank">A 2025 systematic review in BMC Medical Informatics and Decision Making</a> covers 29 studies of AI speech recognition for clinical documentation. Word error rates ranged from 0.087 in controlled conditions to over 50% in conversational or multi-speaker encounters. Effects on time were mixed, with some studies finding that post-editing often negated the gains. It reports no accuracy threshold at which that happens.</p>
+          <p><a href="https://www.cs.cmu.edu/~fmetze/interACT/Publications_files/publications/asr_threshold_w4a.pdf" rel="noopener" target="_blank">A threshold has been measured for general transcription</a>. We have found none for clinical documentation, and no study testing whether it moves with accent, dialect or clinical setting. Without that number there is no way to know which patient groups the business case for these tools actually holds for.</p>
+        </div>
+      </article>
+      <article class="q card">
+        <div class="q-head"><div class="num display">Q3</div><h3>Can a transcript that reads perfectly but means the opposite be detected automatically?</h3></div>
+        <div class="q-text">
+          <p>The dangerous failure is not a garbled transcript. It is a fluent, grammatical one that drops a negation, flips left for right, or reverses an allergy. A human reviewer sees nothing wrong because nothing looks wrong. We have reproduced this failure mode on a commercial engine, where a complaint about money taken from an account came back as money failing to arrive, in a transcript that read perfectly. We are investigating whether semantic inversion can be detected without a reference transcript. Tools that only transcribe or summarise for a clinician to review are not regulated as medical devices, so that review is what has to catch the error, and this is the kind it misses most easily.</p>
+        </div>
+      </article>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <p class="display closing">Answering these produces a corpus. The corpus is the output, not the point.</p>
+    <p class="fade small">This work sits at technology readiness level 4 to 6: validation and demonstration in a representative setting, ahead of any commercial deployment.</p>
+  </div>
+</section>
+
+<!-- TWO THINGS, KEPT SEPARATE -->
+<section class="sec" id="boundary">
+  <div class="wrap head">
+    <h2 class="display">Two things, kept <span class="hl">separate.</span></h2>
+  </div>
+  <div class="wrap panels tilts">
+    <div class="card panel rise"><p>The British Voices Bank is an openly licensed public archive. Anyone can download it and use it for anything, including commercially, with attribution.</p></div>
+    <div class="card panel dark rise"><p>Our commissioned corpus is what we produce for paying customers. It is not open, it is not in the Bank, and we do not call it the Bank. The commercial work is what funds the deposits.</p></div>
+  </div>
 </section>
 </main>
 

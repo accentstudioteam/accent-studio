@@ -77,6 +77,47 @@
     row.addEventListener('lostpointercapture', function () { from = null; row.classList.remove('drag'); });
   })(hero.querySelector('.cast'));
 
+  /* ---------- 3.6 The drawn line: built from where the stops sit, so the two can never drift apart ---------- */
+  var SVG = 'http://www.w3.org/2000/svg';
+  function drawnLine(box) {
+    var stops = [].slice.call(box.querySelectorAll('.stop')), svg = document.createElementNS(SVG, 'svg');
+    function add(tag, name) { var el = document.createElementNS(SVG, tag); el.setAttribute('class', name); svg.append(el); return el; }
+    svg.setAttribute('class', 'path-line');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var ghost = add('path', 'ghost'), solid = add('path', 'solid');
+    var nodes = stops.map(function (s) { var c = add('circle', 'node on' + (s.matches('.now') ? ' now' : '')); c.setAttribute('r', 11); return c; });
+    var tip = add('circle', 'tip');
+    tip.setAttribute('r', 0);
+    box.prepend(svg);
+    var line = { box: box, stops: stops, solid: solid, nodes: nodes, tip: tip, at: [], len: 0 };
+    line.lay = function () {
+      var W = box.clientWidth, H = box.clientHeight, phone = window.innerWidth < 760;
+      var ys = stops.map(function (s) { var n = s.firstElementChild; return s.offsetTop + n.offsetTop + Math.min(n.offsetHeight, 90) / 2; });
+      var d = 'M' + (phone ? 12 : W / 2) + ' 0', x = phone ? 12 : W / 2, y = 0, marks = [];
+      /* every join is vertical, so the line swings through the empty half of each row and meets each stop from above */
+      function to(nx, ny) { var k = (ny - y) * 0.55; d += 'C' + x + ' ' + (y + k) + ' ' + nx + ' ' + (ny - k) + ' ' + nx + ' ' + ny; x = nx; y = ny; }
+      function mark(i) { solid.setAttribute('d', d); marks.push(solid.getTotalLength()); nodes[i].setAttribute('cx', x); nodes[i].setAttribute('cy', y); }
+      ys.forEach(function (ny, i) {
+        if (phone) { to(12, ny); mark(i); return; }
+        to(W * (i % 2 ? 0.54 : 0.46), ny); mark(i);
+        if (i === ys.length - 1) return;
+        to(W * (i % 2 ? 0.24 : 0.76), (ny + ys[i + 1]) / 2);
+        if (i === 1) { var r = Math.min(58, (ys[2] - ny) * 0.2); d += 'a' + r + ' ' + r + ' 0 1 1 ' + -2 * r + ' 0a' + r + ' ' + r + ' 0 1 1 ' + 2 * r + ' 0'; }
+      });
+      to(phone ? 12 : W / 2, H);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      ghost.setAttribute('d', d);
+      solid.setAttribute('d', d);
+      line.len = solid.getTotalLength();
+      line.at = marks.map(function (m) { return m / line.len; });
+    };
+    line.lay();
+    new ResizeObserver(function () { line.lay(); if (line.show) line.show(); }).observe(box);
+    return line;
+  }
+  var lines = [].map.call(document.querySelectorAll('.path'), drawnLine);
+
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) { root.className = 'no-js'; return; }
   gsap.registerPlugin(ScrollTrigger, SplitText);
   gsap.defaults({ ease: 'power3.out' });
@@ -92,7 +133,8 @@
     mm.add({
       motion: '(prefers-reduced-motion: no-preference)',
       reduce: '(prefers-reduced-motion: reduce)',
-      phone: '(max-width: 759px)'
+      phone: '(max-width: 759px)',
+      wide: '(min-width: 1000px)'
     }, function (ctx) {
       hero.classList.add('ready');
       bar.classList.add('ready');
@@ -105,6 +147,13 @@
       heroParallax(ctx.conditions.phone);
       undo.push(curvedBand());
       undo.push(lockedText(ctx.conditions.phone));
+      undo.push(countUp());
+      undo.push(rideLine(lines[0]));
+      if (ctx.conditions.wide) undo.push(questionPile());
+      headings();
+      undo.push(reveals());
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
       return function () { undo.forEach(function (f) { f(); }); };
     });
   });
@@ -288,5 +337,102 @@
     });
 
     return function () { split.revert(); spoken.remove(); text.removeAttribute('aria-hidden'); };
+  }
+
+  /* The live numbers, counted up once and left exactly as written */
+  function countUp() {
+    var undo = gsap.utils.toArray('.stats .n').map(function (el) {
+      var text = el.textContent, m = /^(\D*)([\d,]+)(\D*)$/.exec(text);
+      if (!m) return function () {};
+      var n = { v: 0 }, end = +m[2].replace(/,/g, '');
+      var tween = gsap.to(n, { v: end, duration: 0.9, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        onUpdate: function () { el.textContent = m[1] + Math.round(n.v).toLocaleString('en-GB') + m[3]; },
+        onComplete: function () { el.textContent = text; } });
+      return function () { tween.kill(); el.textContent = text; };
+    });
+    return function () { undo.forEach(function (f) { f(); }); };
+  }
+
+  /* 3.6 Scroll draws the line. A stop plays when the tip reaches it and rewinds when the tip goes back past it. */
+  function rideLine(line) {
+    var now = { p: 0 }, plays = line.stops.map(function (s, i) {
+      var side = window.innerWidth < 760 || i % 2 ? -40 : 40, kids = [].slice.call(s.children);
+      return gsap.timeline({ paused: true })
+        .from(kids[0], { scale: 0, transformOrigin: '0 100%', duration: 0.55, ease: 'back.out(2)' }, 0)
+        .from(kids[1], { x: side, autoAlpha: 0, duration: 0.6 }, 0.08)
+        .from(kids.slice(2), { y: 24, autoAlpha: 0, duration: 0.6, stagger: 0.1, clearProps: 'transform' }, 0.2);
+    });
+    line.show = function () {
+      var tip = line.solid.getPointAtLength(line.len * now.p);
+      line.solid.style.strokeDasharray = line.len + ' ' + line.len;
+      line.solid.style.strokeDashoffset = line.len * (1 - now.p);
+      line.tip.setAttribute('cx', tip.x); line.tip.setAttribute('cy', tip.y); line.tip.setAttribute('r', now.p > 0.002 ? 15 : 0);
+      line.at.forEach(function (at, i) {
+        var on = now.p >= at - 0.004;
+        if (line.nodes[i].classList.contains('on') === on) return;
+        line.nodes[i].classList.toggle('on', on);
+        plays[i][on ? 'play' : 'reverse']();
+      });
+    };
+    line.nodes.forEach(function (n) { n.classList.remove('on'); });
+    line.show();
+    gsap.to(now, { p: 1, ease: 'none', onUpdate: function () { line.show(); }, scrollTrigger: { trigger: line.box, start: 'top 70%', end: 'bottom 60%', scrub: 1.2 } });
+    return function () {
+      line.show = null;
+      plays.forEach(function (t) { t.progress(1).kill(); });
+      line.solid.removeAttribute('style'); line.tip.setAttribute('r', 0);
+      line.nodes.forEach(function (n) { n.classList.add('on'); });
+    };
+  }
+
+  /* 3.7 The pile. Only when the longest card fits the screen whole; otherwise it stays a plain list. */
+  function questionPile() {
+    var box = document.querySelector('.qs'), cards = gsap.utils.toArray('.q'), rolls = gsap.utils.toArray('.roll span');
+    function tooTall() { return cards[0].offsetHeight > window.innerHeight - 70; }
+    function plain() { box.classList.remove('stacked', 'tight'); }
+    box.classList.add('stacked');
+    if (tooTall()) box.classList.add('tight');
+    if (tooTall()) { plain(); return plain; }
+    var slots = [{ x: 0, y: 0, rotation: 0 }, { x: 12, y: 12, rotation: 2 }, { x: -8, y: 20, rotation: -2.4 }];
+    cards.forEach(function (c, i) { gsap.set(c, Object.assign({ zIndex: 3 - i }, slots[i])); });
+    gsap.set(rolls.slice(1), { yPercent: 105 });
+    var tl = gsap.timeline({ defaults: { ease: 'power1.inOut', duration: 0.5 }, scrollTrigger: { trigger: box, start: 'top top', end: '+=220%', pin: true, scrub: 0.6 } });
+    [0, 1].forEach(function (i) {
+      var t = 0.8 + i * 2;
+      tl.to(cards[i], { x: function () { return -cards[i].offsetWidth * 1.06; }, y: -40, rotation: -8 }, t)
+        .set(cards[i], { zIndex: -i }, t + 0.5)
+        .to(cards[i], slots[2], t + 0.5)
+        .to(cards[i + 1], slots[0], t + 0.5)
+        .to(cards[(i + 2) % 3], slots[1], t + 0.5)
+        .to(rolls[i], { yPercent: -105 }, t + 0.25)
+        .to(rolls[i + 1], { yPercent: 0 }, t + 0.25);
+    });
+    tl.to({}, { duration: 0.9 }, 3.8);
+    /* Keyboard: bring a card to the top when focus lands in it */
+    function focus(e) {
+      var i = cards.indexOf(e.target.closest('.q')), st = tl.scrollTrigger;
+      if (i > -1) st.scroll(st.start + (st.end - st.start) * [0.05, 0.47, 0.95][i]);
+    }
+    box.addEventListener('focusin', focus);
+    return function () { box.removeEventListener('focusin', focus); plain(); };
+  }
+
+  /* 3.10 Section headings rise out of a mask, line by line, then go back to plain text */
+  function headings() {
+    gsap.utils.toArray('h2.display, .closing').forEach(function (h) {
+      var split = new SplitText(h, { type: 'lines', mask: 'lines', aria: 'none' });
+      gsap.from(split.lines, { yPercent: 110, duration: 0.9, stagger: 0.08, scrollTrigger: { trigger: h, start: 'top 82%', once: true }, onComplete: function () { split.revert(); } });
+    });
+  }
+  function reveals() {
+    var io = new IntersectionObserver(function (seen) {
+      seen.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+        e.target.style.setProperty('--i', i);
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.rise, .fade, .type').forEach(function (el) { io.observe(el); });
+    return function () { io.disconnect(); };
   }
 })();
