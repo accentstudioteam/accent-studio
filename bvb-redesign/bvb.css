@@ -173,11 +173,13 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
 .source a.pill:hover{background:var(--paper);color:var(--ink)}
 
 .acc{border:2px solid var(--ink);border-radius:28px;background:var(--paper);margin-bottom:10px;overflow:hidden}
-.acc[open]{background:var(--paper-2)}
+.acc{transition:background-color .3s}
+.acc[open]:not(.closing){background:var(--paper-2)}
 .acc summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 20px 20px 28px;font-weight:600;font-size:1.2rem;cursor:pointer;list-style:none}
 .acc summary::-webkit-details-marker{display:none}
-.acc summary::after{content:'+';flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 1.5rem/1 var(--text);transition:rotate .3s}
-.acc[open] summary::after{rotate:45deg}
+.acc .plus{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 1.5rem/1 var(--text);}
+.acc .plus::before{content:'+';display:block;transition:rotate .5s cubic-bezier(.34,1.8,.64,1)}
+.acc[open]:not(.closing) .plus::before{rotate:45deg}
 .acc summary:focus-visible{outline-offset:-6px;border-radius:28px}
 .acc .a{padding:0 28px 26px;max-width:calc(68ch + 56px)}
 
@@ -201,3 +203,8 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
 @keyframes ico-sweep{from{transform:translateX(-20px)}to{transform:translateX(26px)}}
 @keyframes ico-drop{0%{transform:translateY(-26px);opacity:0}15%{transform:translateY(-22px);opacity:1}50%{transform:translateY(6px)}58%{transform:translateY(0)}66%,85%{transform:translateY(4px);opacity:1}100%{transform:translateY(34px);opacity:0}}
 @keyframes ico-lift{0%,20%{transform:translateY(9px)}45%,80%{transform:translateY(-3px) rotate(-9deg)}100%{transform:translateY(9px)}}
+
+/* Kinetic touches (kinetic.js) */
+.kch{transform-origin:50% 80%}
+a.pill,.acc summary{touch-action:manipulation}
+.burst{position:fixed;left:0;top:0;z-index:95;width:7px;border-radius:99px;pointer-events:none}

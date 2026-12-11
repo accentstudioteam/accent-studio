@@ -9,7 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="bvb.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
 <script defer src="art/speakers.js"></script>
+<script defer src="kinetic.js"></script>
 <style>
   /* Sheet layout only */
   main{padding:56px 0 96px}
@@ -77,11 +80,11 @@
 
   <h2 class="label">Accordion rows</h2>
   <details class="acc" open>
-    <summary>What it means to contribute</summary>
+    <summary><span class="q">What it means to contribute</span><span class="plus" aria-hidden="true"></span></summary>
     <div class="a">You record short pieces of speech, conversation, and language improv, guided by prompts, in your native language. Every recording is reviewed by a linguist. Every contribution gets you paid. Every voice gets credited.</div>
   </details>
   <details class="acc">
-    <summary>What happens to your voice</summary>
+    <summary><span class="q">What happens to your voice</span><span class="plus" aria-hidden="true"></span></summary>
     <div class="a">Your voice data is used in two ways: in Accent Studio's commercial dataset for AI labs, and in the British Voices Bank for public use. You consent to both uses explicitly. You can withdraw at any time.</div>
   </details>
 </main>
