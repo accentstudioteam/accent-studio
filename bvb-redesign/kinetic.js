@@ -43,7 +43,7 @@
   }
   /* The name is set on the control, so a screen reader never hears single letters */
   function splitLabel(el, control) {
-    control.setAttribute('aria-label', el.textContent.trim());
+    if (!control.hasAttribute('aria-label')) control.setAttribute('aria-label', el.textContent.trim());
     return new SplitText(el, { type: 'words,chars', charsClass: 'kch', aria: 'none' });
   }
 

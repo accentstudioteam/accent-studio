@@ -4,8 +4,31 @@
   'use strict';
   var root = document.documentElement;
 
+  /* ---------- Menu. Needs no GSAP: the sheet and the links move in CSS. ---------- */
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu'), menuX = document.getElementById('menuX');
+  function behindMenu(off) {
+    Array.prototype.forEach.call(document.body.children, function (el) { if (el !== menu) el.inert = off; });
+  }
+  function closeMenu() {
+    if (!menu.classList.contains('open')) return;
+    menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = '';
+    behindMenu(false);
+  }
+  burger.addEventListener('click', function () {
+    var b = burger.getBoundingClientRect();
+    menu.style.setProperty('--bx', b.left + b.width / 2 + 'px');
+    menu.style.setProperty('--by', b.top + b.height / 2 + 'px');
+    menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); burger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden';
+    behindMenu(true);
+    menuX.focus({ preventScroll: true });
+  });
+  function backToBurger() { closeMenu(); burger.focus({ preventScroll: true }); }
+  menuX.addEventListener('click', backToBurger);
+  menu.addEventListener('keydown', function (e) { if (e.key === 'Escape') backToBurger(); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+
   /* ---------- Hero: the line ---------- */
-  var hero = document.querySelector('.hero');
+  var hero = document.querySelector('.hero'), bar = document.querySelector('.top');
   var lineSvg = hero.querySelector('.hero-line');
   var linePath = lineSvg.querySelector('path');
   var headline = hero.querySelector('.headline');
@@ -57,8 +80,10 @@
       phone: '(max-width: 759px)'
     }, function (ctx) {
       hero.classList.add('ready');
+      bar.classList.add('ready');
       if (ctx.conditions.reduce) return;
       var undo = [];
+      undo.push(header(!introPlayed));
       undo.push(heroTitle(!introPlayed, ctx.conditions.phone));
       introPlayed = true;
       undo.push(heroLoops());
@@ -67,6 +92,25 @@
       return function () { undo.forEach(function (f) { f(); }); };
     });
   });
+
+  /* 3.1 Pills drop in once. The row hides on the way down and returns on the way up, or when the keyboard reaches it. */
+  function header(intro) {
+    var nav = bar.querySelector('.nav'), hidden = false;
+    var items = gsap.utils.toArray('.nav > *, .links > *').filter(function (el) { return !el.matches('.links'); });
+    if (intro) gsap.from(items, { translate: '0px -20px', opacity: 0, duration: 0.6, stagger: 0.06, delay: 0.3, clearProps: 'translate,opacity' });
+    function hide(on) {
+      if (on === hidden) return;
+      hidden = on;
+      gsap.to(nav, { yPercent: on ? -130 : 0, duration: 0.35, overwrite: true });
+    }
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (self) {
+      hide(self.direction > 0 && self.scroll() > 200 && !nav.querySelector(':focus-visible'));
+    } });
+    gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+    function show() { hide(false); }
+    nav.addEventListener('focusin', show);
+    return function () { nav.removeEventListener('focusin', show); };
+  }
 
   /* 3.2 The title is a waveform made of letters. It springs up from the baseline once, then keeps talking. */
   var FLASH = ['#FF7BB5', '#FFC21A', '#1F3BFF', '#12A56B', '#8E4BFF', '#FF4A1C'];
