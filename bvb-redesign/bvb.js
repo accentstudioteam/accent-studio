@@ -4,14 +4,6 @@
   'use strict';
   var root = document.documentElement;
 
-  /* Run 1 only: colour switch */
-  var themeButtons = document.querySelectorAll('[data-set-theme]');
-  themeButtons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      root.dataset.theme = b.dataset.setTheme;
-      themeButtons.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
-    });
-  });
   /* ---------- Hero: the line ---------- */
   var hero = document.querySelector('.hero');
   var lineSvg = hero.querySelector('.hero-line');
