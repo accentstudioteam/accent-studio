@@ -15,6 +15,7 @@
   main{padding:56px 0 96px}
   h2.label{margin:56px 0 18px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .cast-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
   .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
   .sheet-play .play{position:static}
 </style>
@@ -23,11 +24,18 @@
 <main class="wrap">
   <h1 class="display" style="font-size:clamp(2.4rem,7vw,6.5rem)">Cast and components</h1>
 
-  <h2 class="label">The cast, 3 of 10</h2>
-  <div class="grid">
+  <h2 class="label">The cast</h2>
+  <div class="grid cast-grid">
     <div class="spk-card"><div data-speaker="ssbe"></div><span class="pill" style="--tilt:-3deg">Southern Standard British English</span></div>
     <div class="spk-card"><div data-speaker="glaswegian"></div><span class="pill" style="--tilt:3deg">Glaswegian</span></div>
-    <div class="spk-card"><div data-speaker="geordie"></div><span class="pill" style="--tilt:-4deg">Geordie</span></div>
+    <div class="spk-card"><div data-speaker="doric"></div><span class="pill" style="--tilt:-4deg">Doric</span></div>
+    <div class="spk-card"><div data-speaker="geordie"></div><span class="pill" style="--tilt:3deg">Geordie</span></div>
+    <div class="spk-card"><div data-speaker="scouse"></div><span class="pill" style="--tilt:-3deg">Scouse</span></div>
+    <div class="spk-card"><div data-speaker="welsh"></div><span class="pill" style="--tilt:4deg">Welsh English</span></div>
+    <div class="spk-card"><div data-speaker="mle"></div><span class="pill" style="--tilt:-3deg">Multicultural London English</span></div>
+    <div class="spk-card"><div data-speaker="polish"></div><span class="pill" style="--tilt:4deg">Polish</span></div>
+    <div class="spk-card"><div data-speaker="urdu"></div><span class="pill" style="--tilt:-4deg">Urdu</span></div>
+    <div class="spk-card"><div data-speaker="pidgin"></div><span class="pill" style="--tilt:3deg">Nigerian Pidgin</span></div>
   </div>
 
   <h2 class="label">Pills and buttons</h2>
