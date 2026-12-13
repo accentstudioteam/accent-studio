@@ -39,6 +39,7 @@ interface Recording {
   participant_id: string;
   utterance_id: string | null;
   storage_path: string;
+  mp4_storage_path: string | null;
   duration_ms: number | null;
   mime_type: string | null;
   sample_rate_hz: number | null;
@@ -365,12 +366,17 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
 
                           {r.upload_status === "uploaded" && (
                             <>
-                              {audio[r.storage_path] ? (
-                                <audio src={audio[r.storage_path]} controls style={{ width: "100%", marginTop: 6 }} />
-                              ) : (
-                                <button type="button" className="bvb-btn bvb-btn-xs" onClick={() => void play(r.storage_path)}>
-                                  Play
-                                </button>
+                              {[
+                                { path: r.storage_path, label: r.mp4_storage_path ? "Play original" : "Play" },
+                                ...(r.mp4_storage_path ? [{ path: r.mp4_storage_path, label: "Play MP4" }] : []),
+                              ].map(({ path, label }) =>
+                                audio[path] ? (
+                                  <audio key={path} src={audio[path]} controls aria-label={label} style={{ width: "100%", marginTop: 6 }} />
+                                ) : (
+                                  <button key={path} type="button" className="bvb-btn bvb-btn-xs" onClick={() => void play(path)}>
+                                    {label}
+                                  </button>
+                                ),
                               )}
                             </>
                           )}
