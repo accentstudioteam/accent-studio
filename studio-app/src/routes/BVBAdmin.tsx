@@ -67,6 +67,48 @@ function dur(ms: number | null): string {
   return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m${String(s % 60).padStart(2, "0")}s`;
 }
 
+const BUCKET = "bvb-recordings";
+/** The upload queue stores the file before its row, so a newer file with no row may be a live upload. */
+const ORPHAN_MIN_AGE_MS = 24 * 60 * 60 * 1000;
+
+interface BucketFile {
+  path: string;
+  size: number | null;
+  createdAt: string | null;
+}
+
+const fileName = (path: string) => path.split("/").pop() ?? path;
+
+/** The WebM and MP4 paths of a recording, once each (a native MP4 recording is its own copy). */
+const filesOf = (r: Recording) =>
+  [...new Set([r.storage_path, r.mp4_storage_path].filter((p): p is string => !!p))];
+
+const isRecent = (f: BucketFile) => !f.createdAt || Date.now() - new Date(f.createdAt).getTime() < ORPHAN_MIN_AGE_MS;
+
+function kb(bytes: number | null): string {
+  return bytes == null ? "--" : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+/** Every file under prefix. Storage lists one folder at a time; folders come back with no id. */
+async function listBucket(prefix: string, depth = 0): Promise<BucketFile[]> {
+  const out: BucketFile[] = [];
+  for (let offset = 0; ; offset += 1000) {
+    const { data, error } = await supabase.storage.from(BUCKET).list(prefix, { limit: 1000, offset });
+    if (error) throw error;
+    for (const item of data ?? []) {
+      const path = prefix ? `${prefix}/${item.name}` : item.name;
+      if (item.id === null) {
+        if (depth < 6) out.push(...(await listBucket(path, depth + 1)));
+      } else {
+        const size = (item.metadata as { size?: number } | null)?.size;
+        out.push({ path, size: typeof size === "number" ? size : null, createdAt: item.created_at ?? null });
+      }
+    }
+    if (!data || data.length < 1000) break;
+  }
+  return out;
+}
+
 export function BVBAdmin({ onBack }: { onBack: () => void }) {
   const [cohorts, setCohorts] = useState<Cohort[]>([]);
   const [participants, setParticipants] = useState<Participant[]>([]);
@@ -80,6 +122,9 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
   const [saving, setSaving] = useState<string | null>(null);
   const [filter, setFilter] = useState<"all" | string>("all");
   const [sourceFilter, setSourceFilter] = useState<"all" | "prolific" | "volunteer">("all");
+  const [busy, setBusy] = useState<string | null>(null);
+  const [orphans, setOrphans] = useState<BucketFile[] | null>(null);
+  const [scanning, setScanning] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -146,12 +191,88 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
 
   const play = async (path: string) => {
     if (audio[path]) return;
-    const { data, error } = await supabase.storage.from("bvb-recordings").createSignedUrl(path, 600);
+    const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, 600);
     if (error || !data) {
       setErr(`Could not get audio URL: ${error?.message ?? "unknown"}`);
       return;
     }
     setAudio((m) => ({ ...m, [path]: data.signedUrl }));
+  };
+
+  const download = async (path: string) => {
+    const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, 60, { download: fileName(path) });
+    if (error || !data) {
+      setErr(`Could not download ${fileName(path)}: ${error?.message ?? "unknown"}`);
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = data.signedUrl;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  /** Deletes the row, then its WebM and MP4 files. Row first: a file left behind shows up under "Files with no row". */
+  const deleteRecording = async (r: Recording) => {
+    const files = filesOf(r);
+    const ok = window.confirm(
+      `Delete this recording for good?\n\n${files.join("\n")}\n\n` +
+        `The table row and ${files.length === 1 ? "this file" : "both files"} will be removed. This cannot be undone.`,
+    );
+    if (!ok) return;
+    setBusy(r.id);
+    setErr(null);
+    const { data: gone, error } = await supabase.from("bvb_recordings").delete().eq("id", r.id).select("id");
+    if (error || !gone?.length) {
+      setErr(`Could not delete the row: ${error?.message ?? "not allowed (admins only)"}`);
+      setBusy(null);
+      return;
+    }
+    setRecordings((rs) => rs.filter((x) => x.id !== r.id));
+    const { data: removed, error: fileErr } = await supabase.storage.from(BUCKET).remove(files);
+    if (fileErr || (removed?.length ?? 0) < files.length) {
+      setErr(`Row deleted, but not every file was (${fileErr?.message ?? "see Files with no row"}).`);
+    }
+    setBusy(null);
+  };
+
+  const findOrphans = async () => {
+    setScanning(true);
+    setErr(null);
+    try {
+      // Fresh list of every path a row points at, so a row written since the page loaded counts.
+      const { data: rows, error } = await supabase.from("bvb_recordings").select("storage_path,mp4_storage_path");
+      if (error) throw error;
+      const known = new Set<string>();
+      for (const row of (rows ?? []) as { storage_path: string; mp4_storage_path: string | null }[]) {
+        known.add(row.storage_path);
+        if (row.mp4_storage_path) known.add(row.mp4_storage_path);
+      }
+      const all = await listBucket("");
+      setOrphans(all.filter((f) => !known.has(f.path)).sort((a, b) => a.path.localeCompare(b.path)));
+    } catch (e) {
+      setErr(`Could not list files: ${e instanceof Error ? e.message : "unknown"}`);
+    } finally {
+      setScanning(false);
+    }
+  };
+
+  const deleteOrphans = async (paths: string[]) => {
+    if (paths.length === 0) return;
+    const ok = window.confirm(
+      `Delete ${paths.length === 1 ? "this file" : `these ${paths.length} files`} for good?\n\n${paths.join("\n")}\n\nThis cannot be undone.`,
+    );
+    if (!ok) return;
+    setBusy("orphans");
+    setErr(null);
+    const { data: removed, error } = await supabase.storage.from(BUCKET).remove(paths);
+    const gone = new Set((removed ?? []).map((o) => o.name));
+    setOrphans((list) => (list ?? []).filter((f) => !gone.has(f.path)));
+    if (error || gone.size < paths.length) {
+      setErr(`Deleted ${gone.size} of ${paths.length} files${error ? `: ${error.message}` : " (admins only)"}.`);
+    }
+    setBusy(null);
   };
 
   const saveQC = async (recId: string) => {
@@ -381,6 +502,23 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
                             </>
                           )}
 
+                          <div className="bvb-admin-rec-actions" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 6 }}>
+                            {r.upload_status === "uploaded" &&
+                              filesOf(r).map((path) => (
+                                <button key={path} type="button" className="bvb-btn bvb-btn-xs bvb-btn-ghost" onClick={() => void download(path)}>
+                                  {filesOf(r).length === 1 ? "Download" : path === r.mp4_storage_path ? "Download MP4" : "Download original"}
+                                </button>
+                              ))}
+                            <button
+                              type="button"
+                              className="bvb-btn bvb-btn-xs bvb-btn-coral"
+                              disabled={busy === r.id}
+                              onClick={() => void deleteRecording(r)}
+                            >
+                              {busy === r.id ? "Deleting..." : "Delete"}
+                            </button>
+                          </div>
+
                           <div className="bvb-admin-qc">
                             <div className="bvb-admin-qc-btns">
                               {QC_STATUSES.map((s) => (
@@ -423,6 +561,58 @@ export function BVBAdmin({ onBack }: { onBack: () => void }) {
             <p className="bvb-admin-empty">No participants yet. Data will appear here once Prolific studies are live.</p>
           )}
         </div>
+
+        <section className="bvb-admin-orphans" style={{ marginTop: 32 }}>
+          <h2 className="h2">Files with no row</h2>
+          <p className="bvb-admin-empty">
+            Audio files in storage that no recording row points at, such as test uploads. Files from the last 24 hours
+            are shown but can't be deleted here, because a live upload saves its file a moment before its row.
+          </p>
+          <button type="button" className="bvb-btn bvb-btn-xs" disabled={scanning} onClick={() => void findOrphans()}>
+            {scanning ? "Looking..." : orphans ? "Look again" : "Look for files with no row"}
+          </button>
+
+          {orphans && orphans.length === 0 && <p className="bvb-admin-empty">None. Every file has a row.</p>}
+
+          {orphans && orphans.length > 0 && (
+            <>
+              <ul style={{ listStyle: "none", padding: 0, margin: "12px 0" }}>
+                {orphans.map((f) => (
+                  <li key={f.path} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, padding: "6px 0", borderTop: "1px solid rgba(0,0,0,0.08)" }}>
+                    <code style={{ flex: "1 1 320px", wordBreak: "break-all" }}>{f.path}</code>
+                    <span>{kb(f.size)}</span>
+                    <span>{f.createdAt ? new Date(f.createdAt).toLocaleString("en-GB") : "--"}</span>
+                    <button type="button" className="bvb-btn bvb-btn-xs bvb-btn-ghost" onClick={() => void download(f.path)}>
+                      Download
+                    </button>
+                    {isRecent(f) ? (
+                      <span className="bvb-chip bvb-chip-xs bvb-chip-cream">under 24h</span>
+                    ) : (
+                      <button
+                        type="button"
+                        className="bvb-btn bvb-btn-xs bvb-btn-coral"
+                        disabled={busy === "orphans"}
+                        onClick={() => void deleteOrphans([f.path])}
+                      >
+                        Delete
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {orphans.filter((f) => !isRecent(f)).length > 1 && (
+                <button
+                  type="button"
+                  className="bvb-btn bvb-btn-xs bvb-btn-coral"
+                  disabled={busy === "orphans"}
+                  onClick={() => void deleteOrphans(orphans.filter((f) => !isRecent(f)).map((f) => f.path))}
+                >
+                  {busy === "orphans" ? "Deleting..." : `Delete all ${orphans.filter((f) => !isRecent(f)).length} older than 24h`}
+                </button>
+              )}
+            </>
+          )}
+        </section>
       </div>
     </div>
   );
