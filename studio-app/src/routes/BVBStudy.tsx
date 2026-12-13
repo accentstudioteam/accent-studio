@@ -77,7 +77,10 @@ function buildRecordingMetadata(
     duration_ms: Math.round(duration * 1000),
     file_size_bytes: blob.size,
     mime_type: mime,
-    codec: mime.split(";")[0],
+    codec: codecFromMime(mime),
+    // A native AAC recording is its own MP4 copy; anything else is converted after upload.
+    mp4_storage_path: isAacMp4(mime) ? path : null,
+    mp4_file_size_bytes: isAacMp4(mime) ? blob.size : null,
     sample_rate_hz: ts?.sampleRate ?? null,
     channels: ts?.channelCount ?? null,
     take_number: takeNum,
@@ -92,8 +95,21 @@ function buildRecordingMetadata(
   };
 }
 
+/** The codec the browser reports, e.g. "mp4a.40.2" or "opus"; null when it names none. */
+function codecFromMime(mime: string): string | null {
+  const m = /codecs="?([^";,]+)/i.exec(mime);
+  return m ? m[1].trim().toLowerCase() : null;
+}
+
+/** AAC in MP4. Safari reports plain "audio/mp4", and AAC is the only codec it records there. */
+function isAacMp4(mime: string): boolean {
+  if (!mime.includes("mp4")) return false;
+  const codec = codecFromMime(mime);
+  return codec === null || codec.startsWith("mp4a");
+}
+
 function fileExtFromMime(mime: string): string {
-  if (mime.includes("mp4")) return "m4a";
+  if (mime.includes("mp4")) return "mp4";
   if (mime.includes("ogg")) return "ogg";
   return "webm";
 }
