@@ -11,13 +11,15 @@ import { Projects } from "@/routes/Projects";
 import { Contributors } from "@/routes/Contributors";
 import { Team } from "@/routes/Team";
 import { Home } from "@/routes/Home";
+import { LinguistGuide, type GuideTarget } from "@/routes/LinguistGuide";
 import { demoVerify } from "@/lib/demoVerify";
 import { demoAdmin } from "@/lib/demoAdmin";
 import { overview, type Overview } from "@/lib/admin";
 
-type Tab = "home" | "queue" | "audit" | "cases" | "payouts" | "projects" | "contributors" | "team" | "contributor";
+type Tab = "guide" | "home" | "queue" | "audit" | "cases" | "payouts" | "projects" | "contributors" | "team" | "contributor";
 
 const NOTE: Record<Tab, string> = {
+  guide: "",
   home: "Founder view. The dashboard: the numbers, what is waiting on someone, and the mail. Linguists see a simpler home with the Cutting Room doors.",
   queue: "",
   audit: "Okada Price was verified by Ada three days ago and drawn for the random audit. Listen from the bench, then uphold it or adjust the score; the unpaid lines are re-priced.",
@@ -28,6 +30,8 @@ const NOTE: Record<Tab, string> = {
   team: "Founder view. Invite a linguist or an admin by email; roles switch on and off here and every change is logged.",
   contributor: "Signed in as the contributor who rated turn 4 (spk_pcm_ng_48213). The notice appears here once it is sent from Cases.",
 };
+
+const DEMO_TAB: Partial<Record<GuideTarget, Tab>> = { verify: "queue", audit: "audit", integrity: "cases" };
 
 /** The Cutting Room demo in the studio shell: the queue and bench, the audit queue, clause 15 cases, the founder's screens, and the contributor's side of a case. Nothing is saved. */
 export function LinguistDemo() {
@@ -53,6 +57,7 @@ export function LinguistDemo() {
     if (k === "home") loadOv();
   };
   const items = [
+    { key: "guide", label: "Linguist guide", group: "" },
     { key: "home", label: "Home (founder only)", group: "" },
     { key: "queue", label: "Queue", group: "Cutting Room", count: 2 },
     { key: "audit", label: "Audit", group: "Cutting Room", count: 1 },
@@ -84,6 +89,7 @@ export function LinguistDemo() {
             </div>
             {NOTE[tab] && <div className="tbody muted small" style={{ marginBottom: 8 }}>{NOTE[tab]}</div>}
           </div>
+          {tab === "guide" && <LinguistGuide onGo={(t: GuideTarget) => go(DEMO_TAB[t] ?? "queue")} targets={["verify", "audit", "integrity"]} />}
           {tab === "home" && <Home ov={ov} onGo={go} onRefresh={loadOv} asAdmin />}
           {tab === "queue" && (bench ?? <Verify onBack={() => undefined} onOpen={setSid} onCases={() => go("cases")} embedded />)}
           {tab === "audit" && (bench ?? <Audit onBack={() => go("queue")} onOpen={setSid} embedded />)}

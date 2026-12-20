@@ -50,6 +50,8 @@ export function Home({ ov, onGo, onRefresh, asAdmin }: Props) {
         <div className="sheet">
           <div className="handle" />
           <div className="shead"><i className="g" />Your desk</div>
+          <div className="tile"><div className="tlbl">New here?</div><div className="tbody muted small">A step-by-step guide to the whole job, in plain words. Open it any time.</div></div>
+          <button className="pill ghost" onClick={() => onGo("guide")}>Open the guide</button>
           <div className="tile"><div className="tlbl">Verification queue</div><div className="tbody muted small">Finished rallies waiting for a linguist. Listen, transcribe as spoken, gloss, align, mark confidence, verify.</div></div>
           <button className="pill mint" onClick={() => onGo("verify")}>Open the queue</button>
           <div className="tile"><div className="tlbl">Audit</div><div className="tbody muted small">A second ear on sampled rallies verified by someone else.</div></div>

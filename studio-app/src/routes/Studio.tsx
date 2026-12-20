@@ -18,14 +18,16 @@ import { Contributors } from "@/routes/Contributors";
 import { Audit } from "@/routes/Audit";
 import { RallyBoard } from "@/routes/RallyBoard";
 import { LinguistEarnings } from "@/routes/LinguistEarnings";
+import { LinguistGuide, guideSeen } from "@/routes/LinguistGuide";
 
-type View = "home" | "settings" | "applications" | "labs" | "cards" | "rallies" | "verify" | "audit" | "integrity" | "payouts" | "projects" | "team" | "contributors" | "earnings";
+type View = "home" | "settings" | "applications" | "labs" | "cards" | "rallies" | "verify" | "audit" | "integrity" | "payouts" | "projects" | "team" | "contributors" | "earnings" | "guide";
 interface NavState { view: View; sessionId: string | null }
 
 /** The signed-in studio: one shell, a sidebar (or a strip on phones) with what is waiting, and the current screen inside it. */
 export function Studio() {
   const { profile, signOut } = useAuth();
-  const [view, setView] = useState<View>("home");
+  // A linguist's first visit on this browser opens the guide; after that it waits in the menu.
+  const [view, setView] = useState<View>(() => (profile?.is_linguist && !profile?.is_admin && !guideSeen() ? "guide" : "home"));
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [ov, setOv] = useState<Overview | null>(null);
   const admin = !!profile?.is_admin;
@@ -83,6 +85,7 @@ export function Studio() {
           { key: "audit", label: "Audit", group: "Cutting Room", count: ov?.cutting_room.audit_pending },
           { key: "integrity", label: "Cases", group: "Cutting Room", count: ov?.cutting_room.cases_open, accent: "gold" as const },
           { key: "earnings", label: "Earnings", group: "Your work" },
+          ...(admin ? [] : [{ key: "guide", label: "Guide", group: "Your work" }]),
         ]
       : []),
     ...(admin
@@ -146,6 +149,9 @@ export function Studio() {
       break;
     case "earnings":
       content = <LinguistEarnings onBack={back} embedded />;
+      break;
+    case "guide":
+      content = <LinguistGuide onGo={go} practiceHref={`${import.meta.env.BASE_URL}?demo=linguist`} />;
       break;
     case "contributors":
       content = <Contributors onBack={back} embedded />;
