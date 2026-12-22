@@ -29,10 +29,10 @@ const CLAUSES = [
   },
   {
     id: "withdrawal",
-    clause: "6",
+    clause: "8",
     heading: "Your right to withdraw",
     text:
-      "I understand that I may withdraw my consent at any time under clause 6, that new use stops and undelivered recordings are deleted within 30 days, that deliveries already made to a buyer are covered by clause 6, and that verified earnings are still paid.",
+      "I understand that I may withdraw my consent at any time under clause 8, that new use stops and undelivered recordings are deleted within 30 days, that deliveries already made to a buyer are covered by clause 8, and that verified earnings are still paid.",
   },
 ] as const;
 
