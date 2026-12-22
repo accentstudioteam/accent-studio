@@ -487,7 +487,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     </div>
     <div class="hero-stage">
       <div class="chip c1">zero PII · <b>consent signed</b></div>
-      <div class="chip c2">24 kHz · dual channel · <b>editor verified</b></div>
+      <div class="chip c2">24 kHz · one speaker per file · <b>linguist reviewed</b></div>
       <div class="sheet hero-sheet">
         <div class="shead"><i></i>Live corpus <span class="fn">acc_sess_20260828_pcm_00892.jsonl</span></div>
         <div class="code">{
@@ -514,7 +514,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 <!-- TICKER -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-in" id="ticker">
-    <span class="hot">Dual channel WAV</span><span>Turn level JSONL</span><span>Parquet index</span><span class="hot">Word level alignment</span><span>Emotion tags</span><span>Latency maps</span><span class="hot">Code-switch spans</span><span>Consent log</span><span>SHA-256 sums</span><span>Presigned S3</span><span>Clean rooms</span>
+    <span class="hot">Speaker-separated WAV</span><span>Turn level JSONL</span><span>Parquet index</span><span class="hot">Word level alignment</span><span>Emotion tags</span><span>Latency maps</span><span class="hot">Code-switch spans</span><span>Consent log</span><span>SHA-256 sums</span><span>Presigned S3</span><span>Clean rooms</span>
   </div>
 </div>
 
@@ -583,15 +583,15 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <div class="pipe stag">
       <article class="pstep">
         <div class="num">01</div>
-        <h3>Live improv, dual track</h3>
-        <p>Two anonymously paired native speakers play a scene from a card authored in the target language by a linguist, presented as audio with text as a fallback: a fraud dispute, a market haggle, a KYC call. Nothing is translated from English, so the speech is native, not calqued. Each voice records to its own channel.</p>
-        <span class="tg">output · raw dual-channel audio</span>
+        <h3>Improvised conversation, speakers apart</h3>
+        <p>Two anonymously paired native speakers play a scene from a card authored in the target language by a linguist, presented as audio with text as a fallback: a fraud dispute, a market haggle, a KYC call. Nothing is translated from English, so the speech is native, not calqued. Each speaker records on their own device, so the voices stay apart.</p>
+        <span class="tg">output · raw audio, one speaker per file</span>
       </article>
       <article class="pstep">
         <div class="num">02</div>
         <h3>A linguist verifies every transcript</h3>
-        <p>Editors are recruited and trained language professionals, not players. Each transcript is verified by one of them, with an English gloss written downstream from what was actually said, and slang, code-switches and tone tags corrected. Peer ratings below 4 force a retake before anything ships.</p>
-        <span class="tg">output · verified transcript + labels</span>
+        <p>Editors are recruited and trained language professionals, not players. Each transcript is reviewed by one of them before delivery, with an English gloss written downstream from what was actually said, and slang, code-switches and tone tags corrected. Peer ratings below 4 force a retake before anything ships.</p>
+        <span class="tg">output · reviewed transcript + labels</span>
       </article>
       <article class="pstep">
         <div class="num">03</div>
@@ -635,7 +635,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
       </div>
       <div class="rv">
         <div class="spec-list">
-          <div class="spec"><span class="k">Audio</span><span class="v">Dual-channel WAV · 24 kHz · PCM 16-bit · speaker per channel</span></div>
+          <div class="spec"><span class="k">Audio</span><span class="v">WAV · 24 kHz · PCM 16-bit · one speaker per file</span></div>
           <div class="spec"><span class="k">Metadata</span><span class="v">JSONL, one row per session · full turn objects</span></div>
           <div class="spec"><span class="k">Index</span><span class="v">Parquet, turn level, dictionary encoded for filter pushdown</span></div>
           <div class="spec"><span class="k">Labels</span><span class="v">Emotion (10 class) · latency · code-switch spans · peer QA</span></div>
@@ -673,7 +673,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
       <div class="al-row">
         <span class="tok p1">Good morning.</span><span class="tok p2">I woke up</span><span class="tok p3">and saw that</span><span class="tok p4">₦50,000</span><span class="tok p5">left</span><span class="tok p1">my account</span>
       </div>
-      <div class="al-lb">Pidgin · verified take</div>
+      <div class="al-lb">Pidgin · reviewed take</div>
       <div class="al-row">
         <span class="tok p1">Good morning.</span><span class="tok p2">I wake up</span><span class="tok p3">see say</span><span class="tok p4">POS commot 50k</span><span class="tok nul">for</span><span class="tok p1">my account!</span>
       </div>
@@ -735,7 +735,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
       <article class="sku">
         <span class="k">Scale</span>
         <h3>Standing subscription</h3>
-        <p>A monthly flow of fresh verified hours in the locales you pick. Same schema, versioned releases, replacement SLA.</p>
+        <p>A monthly flow of fresh, linguist-reviewed hours in the languages you pick. Same schema, versioned releases, replacement SLA.</p>
         <span class="ft">recurring · volume priced</span>
       </article>
       <article class="sku">
@@ -810,7 +810,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <div class="faq rv">
       <details>
         <summary>What formats do you deliver?</summary>
-        <div class="a">Dual-channel WAV at 24 kHz PCM 16-bit, JSONL manifests with full turn objects, a Parquet index for filtering and streaming, plus consent logs, checksums and a schema reference. Hugging Face Datasets, PyTorch DataLoader and NeMo recipes ship in the bundle.</div>
+        <div class="a">WAV at 24 kHz PCM 16-bit with one speaker per file, JSONL manifests with full turn objects, a Parquet index for filtering and streaming, plus consent logs, checksums and a schema reference. Hugging Face Datasets, PyTorch DataLoader and NeMo recipes ship in the bundle.</div>
       </details>
       <details>
         <summary>How do you handle PII?</summary>

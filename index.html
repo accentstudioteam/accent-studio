@@ -890,7 +890,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
         </ul>
       </article>
       <article class="game">
-        <div class="gk"><span><b>Live</b> · 2 players</span><span>voice-to-voice · dual channel</span></div>
+        <div class="gk"><span><b>Live</b> · 2 players</span><span>voice-to-voice · a track each</span></div>
         <h3>Live Arena</h3>
         <p>Two players hold a flowing, natural conversation. A market haggle, a support call, a complaint that escalates. The scene card is in your language: the situation, and who each of you is in it. The result is the rich, emotional audio voice agents are starved for, verified afterwards by a trained linguist.</p>
         <div class="mock ank">
@@ -938,7 +938,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
         <ul>
           <li>Real turn taking, real interruptions, real emotion</li>
           <li>A trained linguist verifies the transcript and fixes slang afterwards</li>
-          <li>Produces dual channel, latency mapped conversation</li>
+          <li>Produces latency mapped conversation, each voice on its own track</li>
         </ul>
       </article>
     </div>
@@ -1110,7 +1110,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <div class="shead-block rv">
       <div class="eyebrow">04 · Hear a scene</div>
       <h2>Press play. This is a <span class="it">flowing take.</span></h2>
-      <p class="lead">Real scenes from the game: dual channel, transcribed, emotion tagged, latency mapped. English source on every line.</p>
+      <p class="lead">Real scenes from the game: each voice on its own track, transcribed, emotion tagged, latency mapped. English source on every line.</p>
     </div>
     <div class="scene rv" id="sceneBox">
       <div class="scene-tabs" role="tablist">
@@ -1121,7 +1121,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
         <div class="scene-left">
           <div class="scene-play">
             <button class="pbtn" id="playBtn" aria-label="Play scene">▶</button>
-            <div class="scene-meta" id="sceneMeta">Nigerian Pidgin / English<br>2 speakers · 24 kHz · dual channel</div>
+            <div class="scene-meta" id="sceneMeta">Nigerian Pidgin / English<br>2 speakers · 24 kHz · a track each</div>
           </div>
           <div class="scene-eq" id="sceneEq" aria-hidden="true"></div>
           <div class="scene-note">Recorded by the founding cast, unedited. Two speakers, one phone each, one take.</div>
@@ -1164,11 +1164,11 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
       <div>
         <div class="eyebrow" style="color:var(--goldb)">For labs</div>
         <h2 style="font-size:clamp(1.7rem,3.4vw,2.6rem)">Every scene played becomes the <span class="it">exact row</span> a lab pays for.</h2>
-        <p class="lead" style="margin-bottom:26px">Clean, multi turn, non Western conversational audio. Born digital, editor verified, consent signed, ready for a training pipeline on day one.</p>
+        <p class="lead" style="margin-bottom:26px">Natural multi-turn conversation, reviewed by linguists, with signed consent.</p>
         <a class="btn btn-a" href="labs.html">Explore the data <span class="ar">→</span></a>
       </div>
       <div class="mono-list">
-        <b>WAV</b> · dual channel · 24 kHz<br>
+        <b>WAV</b> · one speaker per file · 24 kHz<br>
         <b>JSONL</b> · turn level metadata<br>
         <b>Parquet</b> · searchable index<br>
         <b>Aligned</b> · word level EN ↔ target<br>
@@ -1395,7 +1395,7 @@ menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeM
 
 /* scenes data */
 var SCENES={
-  bank:{meta:'Nigerian Pidgin / English<br>2 speakers · 24 kHz · dual channel',turns:[
+  bank:{meta:'Nigerian Pidgin / English<br>2 speakers · 24 kHz · a track each',turns:[
     {who:'Customer · frustrated',t:'Morning o. Naso I wake this morning see say POS wey i no use commot 50k for my account!',en:'I woke up and saw ₦50,000 leave my account through a POS I never used.',b:false},
     {who:'Agent · empathetic',t:'Ah, we dey sorry sir. Abeg dey calm, make I quick check your account.',en:'I am so sorry. Please stay calm, let me check your account right now.',b:true},
     {who:'Customer · tense',t:'Abeg sharp-sharp. I need my money back today-today!',en:'Please don’t waste time. I need my money back today.',b:false},
