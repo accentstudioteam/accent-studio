@@ -139,7 +139,7 @@ h1{margin:14px 0 6px;font:900 30px/1.1 ${DISPLAY};letter-spacing:-.7px;color:${I
 </table>
 
 <div class="disclaimer">
-  <b>About your recordings.</b> This payment confirms that the recordings listed above have been licensed. Under clause 6 of the Contributor Agreement you signed, these recordings may be included in deliveries to buyers. If you later withdraw your consent, no new deliveries will include your recordings, but deliveries already made remain covered by that clause. You may withdraw at any time from Settings in the app or by emailing <a href="mailto:privacy@accentstudio.io" style="color:${DEEP}">privacy@accentstudio.io</a>.
+  <b>About your recordings.</b> This payment confirms that the recordings listed above have been licensed. Under clause 14 of the Contributor Agreement you signed, these recordings may be included in deliveries to buyers. If you later withdraw your consent, no new deliveries will include your recordings, but deliveries already made remain covered by clause 8. You may withdraw at any time from Settings in the app or by emailing <a href="mailto:privacy@accentstudio.io" style="color:${DEEP}">privacy@accentstudio.io</a>.
 </div>
 </div>
 <div class="foot">Receipt generated on ${esc(printed)} for ${esc(alias)} (${esc(r.speaker_id)}). This is not a tax document.<br>Accent AI Studio Ltd, registered in England and Wales (17536012) &middot; <a href="https://accentstudio.io/privacy">privacy</a></div>
@@ -260,7 +260,7 @@ Deno.serve(async (req: Request) => {
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:separate"><tr>
       <td bgcolor="${CREAM}" style="background:${CREAM};border:2px solid ${INK};padding:12px 14px">
         <div style="font-family:${MONO};font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:${MUTED};margin:0 0 5px">About your recordings</div>
-        <div style="font-family:${TEXT};font-size:13px;line-height:1.55;color:${BODY_C}">This payment confirms that the recordings listed above have been licensed. Under clause 6 of the Contributor Agreement you signed, these recordings may be included in deliveries to buyers. If you later withdraw your consent, no new deliveries will include your recordings, but deliveries already made remain covered by that clause. You may withdraw at any time from Settings in the app or by emailing <a href="mailto:privacy@accentstudio.io" style="color:${DEEP}">privacy@accentstudio.io</a>.</div>
+        <div style="font-family:${TEXT};font-size:13px;line-height:1.55;color:${BODY_C}">This payment confirms that the recordings listed above have been licensed. Under clause 14 of the Contributor Agreement you signed, these recordings may be included in deliveries to buyers. If you later withdraw your consent, no new deliveries will include your recordings, but deliveries already made remain covered by clause 8. You may withdraw at any time from Settings in the app or by emailing <a href="mailto:privacy@accentstudio.io" style="color:${DEEP}">privacy@accentstudio.io</a>.</div>
       </td></tr></table>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="10" style="height:10px;font-size:0;line-height:0">&nbsp;</td></tr></table>
     ${tile("Attached: your full receipt", "We&rsquo;ve attached a printable receipt to this email. Open <b>receipt-accent-studio.html</b> in your browser, then tap the green <b>Save as PDF</b> button (or use Print &gt; Save as PDF).")}
@@ -285,10 +285,10 @@ Deno.serve(async (req: Request) => {
     "",
     "About your recordings:",
     "This payment confirms that the recordings listed above have been licensed.",
-    "Under clause 6 of the Contributor Agreement you signed, these recordings",
+    "Under clause 14 of the Contributor Agreement you signed, these recordings",
     "may be included in deliveries to buyers. If you later withdraw your consent,",
     "no new deliveries will include your recordings, but deliveries already made",
-    "remain covered by that clause. You may withdraw at any time from Settings",
+    "remain covered by clause 8. You may withdraw at any time from Settings",
     "in the app or by emailing privacy@accentstudio.io.",
     "",
     "A printable receipt is attached to this email (receipt-accent-studio.html).",

@@ -122,7 +122,7 @@ export function Earnings({ onBack, embedded }: Props) {
         <div className="card pad" style={{ marginTop: 14 }}>
           <div className="eyebrow">About your recordings</div>
           <p className="note-p" style={{ marginTop: 8 }}>
-            This payment confirms that the recordings listed above have been licensed. Under clause 6 of the Contributor Agreement you signed, these recordings may be included in deliveries to buyers. If you later withdraw your consent, no new deliveries will include your recordings, but deliveries already made remain covered by that clause. You may withdraw at any time from Settings or by emailing privacy@accentstudio.io.
+            This payment confirms that the recordings listed above have been licensed. Under clause 14 of the Contributor Agreement you signed, these recordings may be included in deliveries to buyers. If you later withdraw your consent, no new deliveries will include your recordings, but deliveries already made remain covered by clause 8. You may withdraw at any time from Settings or by emailing privacy@accentstudio.io.
           </p>
         </div>
 
