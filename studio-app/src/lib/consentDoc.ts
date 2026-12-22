@@ -102,7 +102,7 @@ ${tile("Clauses initialled", marks)}
 ${f.withdrawn_at ? tile("Withdrawn", `${mono(utc(f.withdrawn_at))}<br><span class="muted">New use stopped from this moment; undelivered recordings are deleted within 30 days; deliveries already made are covered by clause 6 of the agreement.</span>`) : ""}
 ${tile("Consent record fingerprint (SHA-256)", `<span class="fp">${esc(f.record_sha256)}</span><br><span class="muted">This fingerprint travels inside every dataset session the speaker recorded. It is the SHA-256 of the canonical JSON of the record, so anyone holding the record can recompute it.</span>`)}
 </div>
-<div class="foot">Printed from the Accent Studio admin on ${esc(printed)}. Contains the signer&rsquo;s legal name: for Accent Studio, its counsel and a buyer&rsquo;s diligence under NDA only.<br>Accent Studio, Inc. &middot; <a href="https://accentstudio.io/privacy">privacy</a></div>
+<div class="foot">Printed from the Accent Studio admin on ${esc(printed)}. Contains the signer&rsquo;s legal name: for Accent Studio, its counsel and a buyer&rsquo;s diligence under NDA only.<br>Accent AI Studio Ltd, registered in England and Wales (17536012) &middot; <a href="https://accentstudio.io/privacy">privacy</a></div>
 </div></body></html>`;
 }
 

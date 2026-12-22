@@ -79,7 +79,7 @@ export function renderHtml(first: string, languages: string[], hasSamples: boole
     <div style="font-family:Consolas,'Courier New',monospace;font-size:12px;color:#96897a;margin-top:4px">or copy: accentstudio.io/apply &nbsp;·&nbsp; the more voices in a language, the sooner it opens</div>
   </td></tr>
   <tr><td style="padding:22px 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b6152">
-    You're getting this because you applied at accentstudio.io/apply. Reply to this email with any question. Your voice is biometric data and we treat it that way: <a href="${SITE}/privacy" style="color:#96897a">privacy policy</a>.<br>Accent Studio, Inc.
+    You're getting this because you applied at accentstudio.io/apply. Reply to this email with any question. Your voice is biometric data and we treat it that way: <a href="${SITE}/privacy" style="color:#96897a">privacy policy</a>.<br>Accent AI Studio Ltd, registered in England and Wales (17536012)
   </td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -98,7 +98,7 @@ export function renderText(first: string, languages: string[], hasSamples: boole
     `Share on WhatsApp: ${shareLinks().whatsapp}`,
     "",
     `You're getting this because you applied at accentstudio.io/apply. Privacy: ${SITE}/privacy`,
-    "Accent Studio, Inc.",
+    "Accent AI Studio Ltd, registered in England and Wales (17536012)",
   ].join("\n");
 }
 

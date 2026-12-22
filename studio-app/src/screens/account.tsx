@@ -146,7 +146,7 @@ export function DataCopyRequest({ nav }: { nav: Nav }) {
         <li><span className="rico">🪪</span> We re-check your identity before anything leaves the vault. Nobody can request your data for you.</li>
         <li><span className="rico">📦</span> You get your profile, consent records, ledger and payouts, transcripts, session metadata, and your recordings in listening quality (watermarked). Studio masters stay in the vault.</li>
         <li><span className="rico">🗓️</span> One request per 90 days. Each fulfilment is written into your consent record.</li>
-        <li><span className="rico">⚖️</span> Your recordings are assigned to Accent Studio under the Voice IP Assignment you signed. A copy is for your records and carries no right to sell, license, or publish it.</li>
+        <li><span className="rico">⚖️</span> You keep every right in your voice. Accent Studio holds a licence to your recordings under the Contributor Agreement you signed. A copy is for your records.</li>
       </ul>
       {sent ? (
         <div className="tile"><div className="tlbl">Request received</div><div className="tbody">We'll verify your identity next and email a download link when the package is ready. This request is now logged in your consent record.</div></div>

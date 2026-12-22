@@ -277,7 +277,7 @@ export function DocSign({ nav }: { nav: Nav }) {
         </CheckRow>
         <CheckRow checked={assign} onToggle={() => setAssign(!assign)}>
           I irrevocably assign ownership of my recordings and roleplay content to
-          Accent Studio, Inc., I consent to the processing of my voice as biometric
+          Accent AI Studio Ltd, I consent to the processing of my voice as biometric
           data, and I confirm I am 18 or older.
         </CheckRow>
       </div>

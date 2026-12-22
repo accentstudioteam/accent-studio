@@ -54,7 +54,7 @@ export function ackHtml(name: string, org: string, message: string | null): stri
     <table role="presentation" cellpadding="0" cellspacing="0" style="margin:10px 0 4px"><tr><td style="background:${AMBER};border-radius:999px">
       <a href="mailto:${INBOX}?subject=${encodeURIComponent(`Accent Studio · ${org}`)}" style="display:inline-block;padding:14px 24px;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:15px;color:#0d0b08;text-decoration:none">Reply with your locales and target hours</a></td></tr></table>
     <div style="font-family:Consolas,'Courier New',monospace;font-size:12px;color:#96897a;margin-top:10px">or just reply to this email, it reaches a founder directly</div>`;
-  const footer = `You're getting this because someone at ${esc(org)} requested the sample bundle at accentstudio.io/labs. If that wasn't you, ignore this email and nothing else will follow.<br>Accent Studio, Inc. &middot; <a href="${SITE}/privacy" style="color:#96897a">privacy</a>`;
+  const footer = `You're getting this because someone at ${esc(org)} requested the sample bundle at accentstudio.io/labs. If that wasn't you, ignore this email and nothing else will follow.<br>Accent AI Studio Ltd, registered in England and Wales (17536012) &middot; <a href="${SITE}/privacy" style="color:#96897a">privacy</a>`;
   return shell(inner, footer);
 }
 
@@ -71,7 +71,7 @@ export function ackText(name: string, org: string, message: string | null): stri
     "",
     `Reply to this email with your locales and target hours. It reaches a founder directly. ${SAMPLE_URL}`,
     "",
-    `Accent Studio, Inc. · ${SITE}/privacy`,
+    `Accent AI Studio Ltd, registered in England and Wales (17536012) · ${SITE}/privacy`,
   ].join("\n");
 }
 

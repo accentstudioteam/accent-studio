@@ -185,7 +185,7 @@ img{-ms-interpolation-mode:bicubic}
       </td></tr>
     </table>
   </td></tr>
-  <tr><td style="padding:20px 6px 0;font-family:${TEXT};font-size:12px;line-height:1.6;color:${INK_MUTED}">${relight(footer)}<br>Accent Studio, Inc. &middot; <a href="${SITE}/privacy" style="color:${DEEP};text-decoration:underline">privacy</a></td></tr>
+  <tr><td style="padding:20px 6px 0;font-family:${TEXT};font-size:12px;line-height:1.6;color:${INK_MUTED}">${relight(footer)}<br>Accent AI Studio Ltd, registered in England and Wales (17536012) &middot; <a href="${SITE}/privacy" style="color:${DEEP};text-decoration:underline">privacy</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
 

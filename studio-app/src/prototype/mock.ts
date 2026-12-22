@@ -52,7 +52,7 @@ export const AGREEMENTS = [
 export const IP_CLAUSES: { h: string; body: string }[] = [
   {
     h: "1 · Grant of Ownership & Assignment",
-    body: "You irrevocably assign to Accent Studio, Inc. all worldwide right, title, and interest in the audio and roleplay content you produce (\"User Content\"), including copyright, database rights, trade secrets, and derivative synthetic AI models trained on it.",
+    body: "You irrevocably assign to Accent AI Studio Ltd all worldwide right, title, and interest in the audio and roleplay content you produce (\"User Content\"), including copyright, database rights, trade secrets, and derivative synthetic AI models trained on it.",
   },
   {
     h: "2 · Voice Likeness & Audio Release",

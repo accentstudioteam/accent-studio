@@ -27,7 +27,7 @@ const IP_ASSIGNMENT: Agreement = {
     {
       h: "1 · Definitions",
       body:
-        '"Company" means Accent Studio, Inc., a Delaware corporation, and its successors and assigns. "Creator", "you", and "your" mean the individual accepting this Agreement. "User Content" means all audio recordings, spoken performances, roleplay dialogue, transcripts, ratings, and related material you produce, submit, or generate through the platform. "Derived Materials" means any transcription, annotation, alignment, acoustic feature set, embedding, statistical model, machine-learning model, dataset, or other work created from or trained on User Content. "Platform" means the Accent Studio applications, websites, and services.',
+        '"Company" means Accent AI Studio Ltd, a company registered in England and Wales, number 17536012, and its successors and assigns. "Creator", "you", and "your" mean the individual accepting this Agreement. "User Content" means all audio recordings, spoken performances, roleplay dialogue, transcripts, ratings, and related material you produce, submit, or generate through the platform. "Derived Materials" means any transcription, annotation, alignment, acoustic feature set, embedding, statistical model, machine-learning model, dataset, or other work created from or trained on User Content. "Platform" means the Accent Studio applications, websites, and services.',
     },
     {
       h: "2 · Grant of Ownership and Assignment",
@@ -107,7 +107,7 @@ const IP_ASSIGNMENT: Agreement = {
     {
       h: "17 · Governing Law and Dispute Resolution",
       body:
-        "This Agreement is governed by the laws of the State of Delaware, United States, without regard to conflict-of-laws principles, except that mandatory data-protection and consumer-protection provisions of the jurisdiction in which you reside continue to apply where required. The parties will attempt in good faith to resolve disputes informally; unresolved disputes will be submitted to binding arbitration or to the courts of Delaware, as elected by the Company, except for claims that must be heard in your local courts under mandatory law.",
+        "This Agreement is governed by the law of England and Wales, except that mandatory data-protection and consumer-protection provisions of the jurisdiction in which you reside continue to apply where required. The parties will attempt in good faith to resolve disputes informally within 30 days; unresolved disputes may be brought in the courts of England and Wales, or in your local courts where mandatory law allows.",
     },
     {
       h: "18 · Consent Record and Electronic Signature",
