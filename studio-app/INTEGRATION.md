@@ -1,6 +1,6 @@
 # Accent Studio · Integration Roadmap
 
-The prototype at `/studio?proto` is all screens, no backend. This doc maps every
+The prototype (once at `/studio?proto`, no longer served) is all screens, no backend. This doc maps every
 flow to the real service it needs, a recommended provider, and the order to wire
 them. It's the checklist for the "set up accounts + connect APIs" phase.
 

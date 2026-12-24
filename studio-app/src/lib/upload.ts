@@ -6,7 +6,10 @@ export interface UploadResult {
 }
 
 export class UploadError extends Error {
-  constructor(message: string, public readonly status: number, public readonly retryable: boolean) {
+  /** `alreadyThere`: the bucket holds a file at this exact path. For the sessions bucket that can only be
+   *  this person's own earlier take for this turn and attempt (the upload policy fixes the path to the
+   *  member and the turn), so the caller may register it instead of asking for another upload. */
+  constructor(message: string, public readonly status: number, public readonly retryable: boolean, public readonly alreadyThere = false) {
     super(message);
   }
 }
@@ -15,7 +18,8 @@ const RETRY_DELAYS_MS = [1200, 3000, 6000];
 
 function describe(status: number, body: string): UploadError {
   if (status === 0) return new UploadError("The upload didn't reach our server. Check your connection and tap Upload again.", 0, true);
-  if (status === 409) return new UploadError("A take with this name already exists. Tap Upload again.", 409, false);
+  // Storage answers a duplicate path with 409, or with 400 and a body naming the duplicate (seen live, 22 Dec 2026).
+  if (status === 409 || /already ?exists|duplicate/i.test(body)) return new UploadError("This take already reached our server.", 409, false, true);
   if (status === 413) return new UploadError("That recording is too large. Record a shorter take.", 413, false);
   if (status === 415 || /mime/i.test(body)) return new UploadError("This phone's recording format isn't accepted yet. Try another browser.", status, false);
   if (status === 400 || status === 403) return new UploadError("Our server refused the file. Tap Upload again, or re-record.", status, false);

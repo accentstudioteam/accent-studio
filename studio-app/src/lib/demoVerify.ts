@@ -549,7 +549,7 @@ export const demoVerify = {
       prompt_direction: "target_native", modality: "async_voice_notes", audio_layout: "per_turn_files", duration_seconds: s?.result?.verified_seconds ?? 30, recorded_at: s?.turns[0]?.created_at ?? now(), latency_source: "async_none",
       participants: [{ speaker_id: s?.speakers.a ?? A1, channel: 0, role: "speaker_a", persona_card: s?.persona_a, demographics: { age_band: "25-34", gender: "Man", accent_region: "Lagos_NG" }, consent_record_sha256: fakeSha("consent-a") }, { speaker_id: s?.speakers.b ?? B1, channel: 1, role: "speaker_b", persona_card: s?.persona_b, demographics: { age_band: "35-44", gender: "Woman", accent_region: "Ibadan_NG" }, consent_record_sha256: fakeSha("consent-b") }],
       verified_by_qc: { editor_id: ME, verification_timestamp: now(), confidence_score: 0.96, editor_score: s?.editor_score ?? 5, peer_score: s?.result?.peer_score ?? null, quality_score: s?.result?.quality_score ?? null, quality_tier: s?.result?.quality_tier ?? null, audit_status: "not_sampled" },
-      license: { type: "commercial_non_exclusive", territory: "worldwide", term: "perpetual", license_id: `LIC-${bundle}`, buyer_ref: "buyer_accent_studio_standing" },
+      license: { type: "commercial_non_exclusive", territory: "worldwide", term: "time_bound", license_id: `LIC-${bundle}`, buyer_ref: "buyer_accent_studio_standing" },
       turns,
     };
     return JSON.stringify(row, null, 2);

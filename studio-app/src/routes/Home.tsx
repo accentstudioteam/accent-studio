@@ -72,6 +72,7 @@ export function Home({ ov, onGo, onRefresh, asAdmin }: Props) {
         { key: "verify", n: cr!.queue, label: "Rallies to verify", sub: "finished, waiting for a linguist" },
         { key: "audit", n: cr!.audit_pending, label: "Audits drawn", sub: "a second ear before delivery" },
         { key: "integrity", n: cr!.cases_open, label: "Open cases", sub: "clause 15, in review or awaiting a decision", gold: true },
+        { key: "rallies", n: pl!.stuck_uploads ?? 0, label: "Stuck uploads", sub: "a take reached the server but was never registered as a turn", gold: true },
         { key: "payouts", n: ov.money.requested_count, label: "Payouts to send", sub: `${money(m!.requested_usd)} requested`, gold: true },
         { key: "contributors", n: c!.identity_pending, label: "Identity checks", sub: "photos waiting for a look", gold: true },
         { key: "contributors", n: c!.data_requests_open, label: "Data requests", sub: "a copy or deletion, 30 days", gold: true },

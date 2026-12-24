@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useRecorder } from "@/lib/recorder";
-import { uploadRecording } from "@/lib/upload";
+import { UploadError, uploadRecording } from "@/lib/upload";
 import { cardAudioUrl, dueLabel, LANG_NAME, loadRally, markHeard, rateTurn, setRecording, submitTurn, turnUrl, type Rally as RallyState, type RallyTurn } from "@/lib/game";
 import { demo, demoSampleTake, isDemo } from "@/lib/demo";
 import { avatarById, avatarFor, avatarSVG, UNKNOWN_AVATAR, type AnkaraAvatar } from "@/components/ankara-avatars";
@@ -98,6 +98,18 @@ function Ava({ who, size, className = "" }: { who: AnkaraAvatar; size: number; c
 
 /* ---------- voice note ---------- */
 type NoteState = "idle" | "uploading";
+
+/** The server refuses a take with a one-line reason meant for a log. This says the same thing in
+ *  words the contributor can act on. The real error is kept in the console. */
+function plainSendError(e: unknown, maxSeconds: number): string {
+  const raw = e instanceof Error ? e.message : "";
+  if (/bad duration/.test(raw)) return `Your take was longer than ${fmt(maxSeconds)}. Record it again, a little shorter.`;
+  if (/not your turn/.test(raw)) return "It isn't your turn in this rally any more. This screen will catch up in a moment.";
+  if (/not your rally/.test(raw)) return "This rally isn't yours. Go back to your rallies.";
+  if (/audio not uploaded/.test(raw)) return "The recording didn't reach our server. Tap Send again.";
+  if (/unexpected audio path/.test(raw)) return "This rally moved on while you were recording. Wait for the screen to catch up, then record again.";
+  return raw ? raw.replace(/^.*?: /, "") : "Couldn't send your take.";
+}
 
 /** What the tick under one of my own notes says, in words, for the label. */
 const STATUS_WORDS: Record<string, string> = {
@@ -627,8 +639,18 @@ export function Rally({ sessionId, onBack }: { sessionId: string; onBack: () => 
         setSample(null);
       } else {
         const base = rec.mime.split(";")[0] || "audio/webm";
-        await uploadRecording(path, rec.blob!, base, (pct) => setProgress(pct), "sessions");
-        await submitTurn(r.session_id, path, rec.seconds);
+        // A take that ran to the cap can clock 120.3 s between start and the recorder's stop
+        // event. The cap is the length we mean, and the server accepts nothing much above it.
+        const seconds = Math.min(rec.seconds, r.max_turn_seconds);
+        try {
+          await uploadRecording(path, rec.blob!, base, (pct) => setProgress(pct), "sessions");
+        } catch (e) {
+          // An earlier Send got the file up but never wrote the row (the server refused the
+          // duration, say). The same path is rebuilt each time, so the bucket now says "already
+          // there" and only registering it can move the rally on.
+          if (!(e instanceof UploadError && e.alreadyThere)) throw e;
+        }
+        await submitTurn(r.session_id, path, seconds);
       }
       rec.reset();
       setProgress(null);
@@ -638,7 +660,8 @@ export function Rally({ sessionId, onBack }: { sessionId: string; onBack: () => 
       setFlash(r.has_partner ? "Sent. Your partner is up next." : "Sent. We'll pair you with a partner; you'll see it here when they reply.");
       await load();
     } catch (e) {
-      setErr(e instanceof Error ? e.message.replace(/^.*?: /, "") : "Couldn't send your take.");
+      console.error("rally send failed", e);
+      setErr(plainSendError(e, r.max_turn_seconds));
       setProgress(null);
     }
     setBusy(false);

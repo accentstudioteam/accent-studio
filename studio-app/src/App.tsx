@@ -3,7 +3,6 @@ import { SignIn } from "@/routes/SignIn";
 import { Blocked } from "@/routes/Blocked";
 import { Onboarding } from "@/routes/Onboarding";
 import { Studio } from "@/routes/Studio";
-import { Prototype } from "@/prototype/Prototype";
 import { Apply } from "@/routes/Apply";
 import { BVBStudy } from "@/routes/BVBStudy";
 import { BVBAdmin } from "@/routes/BVBAdmin";
@@ -38,12 +37,6 @@ export function App() {
   // Invited applicants join here: sign in by email, sign the agreement. Public until signed in.
   const joining = typeof window !== "undefined" && /\/studio\/join\/?$/.test(window.location.pathname);
   if (joining && !loading) return <Join />;
-
-  // Click-through prototype of every screen, activated via /studio?proto.
-  // Renders before the auth gate so flows can be reviewed without signing in.
-  if (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("proto")) {
-    return <Prototype />;
-  }
 
   if (loading) {
     return (

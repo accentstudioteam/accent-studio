@@ -42,7 +42,7 @@ function redact(s: string | null, spans: { text: string; type: string }[]): stri
 const bundleAudioPath = (bundle: string, s: Session, t: Turn) => `${bundle}/audio/${s.locale}/${s.session_id}/turn-${String(t.turn_no).padStart(2, "0")}-${t.speaker_id}.${ext(t.audio_path)}`;
 
 function licenseFor(tier: string, bundle: string, buyer: string) {
-  return { type: tier === "exclusive" ? "commercial_exclusive" : "commercial_non_exclusive", territory: "worldwide", term: "perpetual", license_id: `LIC-${bundle}`, buyer_ref: buyer ? `buyer_${buyer.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 24)}` : "buyer_unassigned" };
+  return { type: tier === "exclusive" ? "commercial_exclusive" : "commercial_non_exclusive", territory: "worldwide", term: "time_bound", license_id: `LIC-${bundle}`, buyer_ref: buyer ? `buyer_${buyer.toLowerCase().replace(/[^a-z0-9]+/g, "_").slice(0, 24)}` : "buyer_unassigned" };
 }
 
 function manifestRow(p: Payload, s: Session, fileOf: Map<string, FileRow>) {
