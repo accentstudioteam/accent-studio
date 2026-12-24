@@ -12,6 +12,9 @@ const since = (iso: string): string => {
   return h < 48 ? `${h} h ago` : `${Math.round(h / 24)} days ago`;
 };
 
+/** The hold length in words: 30 becomes "30 minute", 2880 becomes "48 hour". */
+const holdLength = (min: number): string => (min >= 60 && min % 60 === 0 ? `${min / 60} hour` : `${min} minute`);
+
 interface VerifyProps {
   onBack: () => void;
   onOpen: (sessionId: string) => void;
@@ -79,7 +82,7 @@ export function Verify({ onBack, onOpen, onCases, embedded }: VerifyProps) {
 
       <div className={`sx-bar${reading ? " sx-working" : ""}`}>
         <span className="sx-bar-lab">Oldest first</span>
-        {q && <span className="chip num">hold {q.claim_minutes} min</span>}
+        {q && <span className="chip num">{holdLength(q.claim_minutes)} hold</span>}
         {q && <span className="chip num">{q.verified_count} verified</span>}
         <div className="sx-bar-end">
           <button type="button" className="pill ghost" onClick={() => void load()}>Refresh</button>
@@ -89,7 +92,7 @@ export function Verify({ onBack, onOpen, onCases, embedded }: VerifyProps) {
 
       <p className="sx-note">
         Every finished rally lands here, oldest first. Claim one and it stays assigned to you until it is verified, so you can leave
-        and come back. The {q?.claim_minutes ?? 30} minute hold only stops two people editing at once. Listen to each take, write the transcript as spoken and the English gloss, mark your confidence and any issues, and check each peer rating against
+        and come back. {q ? `The ${holdLength(q.claim_minutes)} hold` : "The hold"} only stops two people editing at once, and the person a rally is assigned to can always take it back. Listen to each take, write the transcript as spoken and the English gloss, mark your confidence and any issues, and check each peer rating against
         the audio. Verify to lock the rally and set its quality tier.
       </p>
 
