@@ -27,9 +27,9 @@ const STEPS: Step[] = [
     lines: [
       "Click Queue in the menu. On a phone, use the Queue button at the bottom.",
       "Finished rallies are listed oldest first. Click the top one.",
-      "Once you open it, it's yours for a set time (usually 30 minutes; the number shows at the top). Nobody else can work on it while you hold it.",
+      "Once you claim it, it stays assigned to you until it is verified. You can leave and come back, and you do not need to claim it again. If you leave it for 7 days, another linguist can take it.",
     ],
-    tip: "Each rally is marked Open, Yours, or Held by another editor. Pick an Open one or one that says Yours.",
+    tip: "Each rally is marked Open, Yours, Assigned to someone else, or Held by another editor. Pick an Open one or one that says Yours.",
     target: "verify",
     go: "Open the Queue",
   },

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { Num, useRowMotion } from "@/components/sx-motion";
 import { LANG_NAME } from "@/lib/game";
-import { queue, type Queue, type QueueItem } from "@/lib/verify";
+import { assign, queue, when, type Queue, type QueueItem } from "@/lib/verify";
 import { isDemo } from "@/lib/demo";
 
 const since = (iso: string): string => {
@@ -54,8 +54,19 @@ export function Verify({ onBack, onOpen, onCases, embedded }: VerifyProps) {
   const rowCls = useRowMotion(
     q?.sessions,
     (s) => s.session_id,
-    (s) => `${s.status}|${s.claimed_by_me ? 1 : 0}|${s.claim_editor ?? ""}|${s.session_status}|${s.turns}|${s.hold ? 1 : 0}`,
+    (s) => `${s.status}|${s.claimed_by_me ? 1 : 0}|${s.claim_editor ?? ""}|${s.session_status}|${s.turns}|${s.hold ? 1 : 0}|${s.assigned_editor ?? ""}|${s.turns_done ?? 0}`,
   );
+
+  const move = async (sid: string, editor: string | null) => {
+    try {
+      await assign(sid, editor);
+      setErr(null);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message.replace(/^.*?: /, "") : "Couldn't reassign the rally.");
+      return;
+    }
+    await load();
+  };
 
   const body = (
     <div className="shell wide">
@@ -77,14 +88,14 @@ export function Verify({ onBack, onOpen, onCases, embedded }: VerifyProps) {
       </div>
 
       <p className="sx-note">
-        Every finished rally lands here, oldest first. Open one to hold it for {q?.claim_minutes ?? 30} minutes, listen to each take,
-        write the transcript as spoken and the English gloss, mark your confidence and any issues, and check each peer rating against
+        Every finished rally lands here, oldest first. Claim one and it stays assigned to you until it is verified, so you can leave
+        and come back. The {q?.claim_minutes ?? 30} minute hold only stops two people editing at once. Listen to each take, write the transcript as spoken and the English gloss, mark your confidence and any issues, and check each peer rating against
         the audio. Verify to lock the rally and set its quality tier.
       </p>
 
       {err && (
         <div className="sx-block sx-block-coral sx-pop" style={{ marginBottom: 12 }}>
-          <div className="tlbl">The queue didn&rsquo;t load</div>
+          <div className="tlbl">That didn&rsquo;t work</div>
           <div className="tbody">{err}</div>
         </div>
       )}
@@ -99,7 +110,7 @@ export function Verify({ onBack, onOpen, onCases, embedded }: VerifyProps) {
       {q && q.sessions.length > 0 && (
         <div className="sx-list sx-enter">
           {q.sessions.map((s) => (
-            <QueueRow key={s.session_id} s={s} cls={rowCls(s)} leaving={leaving === s.session_id} onPick={setLeaving} />
+            <QueueRow key={s.session_id} s={s} cls={rowCls(s)} leaving={leaving === s.session_id} onPick={setLeaving} editors={q.can_assign ? q.editors ?? [] : null} onAssign={move} />
           ))}
         </div>
       )}
@@ -118,19 +129,29 @@ export function Verify({ onBack, onOpen, onCases, embedded }: VerifyProps) {
   );
 }
 
-/** One rally in the queue. Its state is the spine on the leading edge — mint if it
- *  is yours, gold if another editor holds it, coral if integrity has it on hold. */
-function QueueRow({ s, cls, leaving, onPick }: { s: QueueItem; cls: string; leaving: boolean; onPick: (id: string) => void }) {
+/** One rally in the queue. Its state is the spine on the leading edge: mint if it
+ *  is yours, gold if it belongs to another editor, coral if integrity has it on hold.
+ *  Admins also get a reassign control under the row (editors is null for everyone else). */
+function QueueRow({ s, cls, leaving, onPick, editors, onAssign }: { s: QueueItem; cls: string; leaving: boolean; onPick: (id: string) => void; editors: string[] | null; onAssign: (id: string, editor: string | null) => Promise<void> }) {
+  const [moving, setMoving] = useState(false);
   const held = s.status === "in_progress" && !s.claimed_by_me;
-  const state = s.claimed_by_me ? "Yours" : held ? `Held by ${s.claim_editor ?? "another editor"}` : "Open";
+  const mine = Boolean(s.claimed_by_me || s.assigned_to_me);
+  const others = !mine && Boolean(s.assigned_editor);
+  const state = held ? `Held by ${s.claim_editor ?? "another editor"}` : mine ? "Yours" : others ? (s.assignment_stale ? "Free to take" : "Assigned") : "Open";
+  const progress = [
+    s.assigned_editor ? `Assigned to ${s.assigned_editor}` : "Not assigned",
+    `${s.turns_done ?? 0} of ${s.turns_total ?? s.turns} ${s.mode === "live" ? "tracks" : "turns"}`,
+    s.last_edit ? `last worked ${when(s.last_edit)}` : "not started",
+  ].join(", ");
   const closed = s.session_status === "abandoned";
-  const spine = s.hold ? " sx-spine-coral" : s.claimed_by_me ? " sx-spine-mint" : held ? " sx-spine-gold" : "";
-  return (
+  const spine = s.hold ? " sx-spine-coral" : mine ? " sx-spine-mint" : held || others ? " sx-spine-gold" : "";
+  const row = (
     <button
       type="button"
+      style={editors ? { borderBottom: 0 } : undefined}
       className={`sx-row${spine}${cls}${leaving ? " sx-leave" : ""}`}
       onClick={() => onPick(s.session_id)}
-      aria-label={`${s.title} · ${state}`}
+      aria-label={`${s.title} · ${state} · ${progress}`}
     >
       <div className="sx-row-top">
         <div className="sx-row-main">
@@ -138,6 +159,7 @@ function QueueRow({ s, cls, leaving, onPick }: { s: QueueItem; cls: string; leav
           <div className="sx-row-s">
             {LANG_NAME[s.language] ?? s.language} · {s.mode === "live" ? "live scene, two tracks" : closed ? "closed, partner went quiet" : "complete"} · {s.turns} {s.mode === "live" ? "tracks" : "turns"} · {Math.round(s.seconds)} s · ready {since(s.ready_since)}
           </div>
+          <div className="sx-row-s">{progress}</div>
           <div className="sx-row-m sx-clip">{s.speakers.filter(Boolean).join(" · ")}</div>
           {(s.flags.length > 0 || s.hold) && (
             <div className="chips">
@@ -148,9 +170,32 @@ function QueueRow({ s, cls, leaving, onPick }: { s: QueueItem; cls: string; leav
           )}
         </div>
         <div className="sx-row-end">
-          <span className={`chip${s.claimed_by_me ? " on" : ""}`} style={held ? { opacity: 0.72 } : undefined}>{state}</span>
+          <span className={`chip${mine ? " on" : ""}`} style={held ? { opacity: 0.72 } : undefined}>{state}</span>
         </div>
       </div>
     </button>
+  );
+  if (!editors) return row;
+  const id = `assign-${s.session_id}`;
+  return (
+    <div style={{ borderBottom: "2px solid var(--line-soft)" }}>
+      {row}
+      <div className="sx-meta" style={{ display: "flex", alignItems: "center", gap: 8, padding: "0 14px 12px" }}>
+        <label htmlFor={id}>Assign to</label>
+        <select
+          id={id}
+          value={s.assigned_editor ?? ""}
+          disabled={moving}
+          style={{ width: "auto", minHeight: 36 }}
+          onChange={(e) => {
+            setMoving(true);
+            void onAssign(s.session_id, e.target.value || null).finally(() => setMoving(false));
+          }}
+        >
+          <option value="">Nobody</option>
+          {editors.map((x) => <option key={x} value={x}>{x}</option>)}
+        </select>
+      </div>
+    </div>
   );
 }

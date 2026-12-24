@@ -28,6 +28,15 @@ export interface QueueItem {
   claimed_by_me: boolean | null;
   claimed_at: string | null;
   claim_editor: string | null;
+  /** Who the rally belongs to. It outlives the hold, which only stops two people editing at once. */
+  assigned_editor?: string | null;
+  assigned_to_me?: boolean;
+  assigned_at?: string | null;
+  /** Assigned and untouched for 7 days, so another editor may claim it. */
+  assignment_stale?: boolean;
+  turns_done?: number;
+  turns_total?: number;
+  last_edit?: string | null;
   ready_since: string;
   hold: boolean;
 }
@@ -37,6 +46,8 @@ export interface Queue {
   claim_minutes: number;
   sessions: QueueItem[];
   verified_count: number;
+  can_assign?: boolean;
+  editors?: string[];
 }
 
 export interface TurnRating {
@@ -132,6 +143,11 @@ export interface SessionVerification {
   claimed_by: string | null;
   claimed_by_me: boolean | null;
   claimed_at: string | null;
+  assigned_editor?: string | null;
+  assigned_to_me?: boolean;
+  assigned_at?: string | null;
+  assignment_stale?: boolean;
+  can_assign?: boolean;
   editor_score: number | null;
   peer_score: number | null;
   quality_score: number | null;
@@ -285,6 +301,8 @@ async function rpc<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
 
 export const queue = (): Promise<Queue> => (isDemo() ? demoVerify.queue() : rpc<Queue>("vq_queue"));
 export const claim = (sid: string): Promise<void> => (isDemo() ? demoVerify.claim(sid) : rpc<unknown>("vq_claim", { sid }).then(() => undefined));
+/** Admins only: moves a rally to another editor, or frees it with null. */
+export const assign = (sid: string, editor: string | null): Promise<void> => (isDemo() ? demoVerify.assign(sid, editor) : rpc<unknown>("vq_assign", { sid, editor }).then(() => undefined));
 export const workbench = (sid: string): Promise<Workbench> => (isDemo() ? demoVerify.workbench(sid) : rpc<Workbench>("vq_session", { sid }));
 export const savePii = (tid: string, spans: PiiSpan[]): Promise<void> => (isDemo() ? demoVerify.savePii(tid, spans) : rpc<unknown>("vq_save_pii", { tid, pii: spans }).then(() => undefined));
 export const saveTurn = (i: SaveTurnInput): Promise<void> =>

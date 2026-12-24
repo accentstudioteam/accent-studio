@@ -130,8 +130,12 @@ export function Workbench({ sessionId, onBack, onCases, embedded }: Props) {
   const heldByOther = v.status === "in_progress" && !v.claimed_by_me;
   const latest = w.turns.filter((t) => t.latest);
   const saved = latest.filter((t) => t.verification?.verified_text && t.verification.confidence != null).length;
+  const left = latest.length - saved;
+  const leftLine = `${left} ${left === 1 ? "turn still needs" : "turns still need"} a transcript and a confidence.`;
+  const othersRally = v.status === "pending" && Boolean(v.assigned_editor) && !v.assigned_to_me;
+  const canClaim = v.status === "pending" && (!othersRally || Boolean(v.assignment_stale) || Boolean(v.can_assign));
   const cardAudio = cardAudioUrl(w.card.audio_path);
-  const title = v.status === "verified" ? `Verified · ${TIER_LABEL[v.quality_tier ?? ""] ?? v.quality_tier}.` : v.status === "forfeited" ? "Forfeited under clause 15." : mine ? "Verify this rally." : heldByOther ? "Held by another editor." : "Claim it to start.";
+  const title = v.status === "verified" ? `Verified · ${TIER_LABEL[v.quality_tier ?? ""] ?? v.quality_tier}.` : v.status === "forfeited" ? "Forfeited under clause 15." : mine ? "Verify this rally." : heldByOther ? "Held by another editor." : othersRally ? `Assigned to ${v.assigned_editor}.` : "Claim it to start.";
   const needDrafts = mine && !drafting && w.stt.engine !== "none" && latest.some((t) => !t.draft || t.draft.status === "failed" || t.draft.status === "skipped");
 
   const body = (
@@ -154,7 +158,7 @@ export function Workbench({ sessionId, onBack, onCases, embedded }: Props) {
           {needDrafts && (
             <button type="button" className="pill ghost" onClick={() => void runDrafts(true)}>{latest.some((t) => t.draft) ? "Retry the machine drafts" : "Ask for machine drafts"}</button>
           )}
-          {v.status === "pending" && <button type="button" className="pill mint" disabled={busy} onClick={() => void doClaim()}>{busy ? "Claiming…" : "Claim this rally"}</button>}
+          {canClaim && <button type="button" className="pill mint" disabled={busy} onClick={() => void doClaim()}>{busy ? "Claiming…" : othersRally && !v.assignment_stale ? "Work on it without taking it over" : "Claim this rally"}</button>}
         </div>
       </div>
 
@@ -203,7 +207,9 @@ export function Workbench({ sessionId, onBack, onCases, embedded }: Props) {
               </div>
             )}
             {heldByOther && <p className="sx-note">Another editor is working on it. It frees itself when their hold expires.</p>}
-            {mine && <div className="sx-meta">Held by you since {when(v.claimed_at)}.</div>}
+            {othersRally && !v.assignment_stale && <p className="sx-note">This rally belongs to {v.assigned_editor}. An admin can reassign it from the queue.</p>}
+            {othersRally && v.assignment_stale && <p className="sx-note">Nobody has worked on this rally for 7 days, so you can claim it.</p>}
+            {mine && <div className="sx-meta">Held by you since {when(v.claimed_at)}.{v.assigned_to_me ? " It stays assigned to you when you leave." : ""}</div>}
           </div>
         </div>
 
@@ -232,7 +238,9 @@ export function Workbench({ sessionId, onBack, onCases, embedded }: Props) {
               <p className="sx-note" style={{ margin: 0 }}>
                 Thresholds: {w.tiers.filter((t) => t.min > 0).map((t) => `${TIER_LABEL[t.tier] ?? t.tier} from ${t.min} (x${t.x})`).join(" · ")} · below that the floor (x0.5). Verifying locks the transcripts and sets the tier; pay for the rally follows unless a case holds it.
               </p>
-              <button type="button" className="pill mint" disabled={busy || saved < latest.length} onClick={() => void doVerify()}>{busy ? "Verifying…" : saved < latest.length ? `Save all ${latest.length} takes first` : "Verify this rally"}</button>
+              {left > 0
+                ? <p className="sx-note sx-note-gold" role="status">{leftLine}</p>
+                : <button type="button" className="pill mint" disabled={busy} onClick={() => void doVerify()}>{busy ? "Verifying…" : "Verify this rally"}</button>}
             </div>
           )}
 

@@ -97,6 +97,8 @@ interface DemoSession {
   turns: DemoTurn[];
   status: Workbench["verification"]["status"];
   claimed: "me" | "other" | null;
+  assigned?: "me" | "other" | null;
+  assigned_at?: string | null;
   claimed_at: string | null;
   result: VerifyResult | null;
   earnings: EarningPost[];
@@ -166,7 +168,7 @@ function seed() {
     persona_a: "Subscriber wey confuse and vex small. E wan know where the data go.", persona_b: "Customer care person wey dey try explain the plan and offer something.",
     domain: "telco_support", session_status: "complete", flags: [], abandoned_reason: null, completed_at: ago(25), speakers: { a: B1, b: B2 },
     turns: [1, 2, 3, 4, 5, 6].map((n) => turn("demo-s3", n, n % 2 ? "a" : "b", n % 2 ? B1 : B2, `scene_bank_0${((n - 1) % 5) + 1}`, 5, rating(n % 2 ? "b" : "a", 4, 5, 4, 5), 40 - n * 2)),
-    status: "in_progress", claimed: "other", claimed_at: ago(6), result: null, earnings: [], editor_score: null, notes: null, hold: false, verified_by: null, verified_at: null, audit_pick: false, audit: null,
+    status: "in_progress", claimed: "other", claimed_at: ago(6), assigned: "other", assigned_at: ago(26), result: null, earnings: [], editor_score: null, notes: null, hold: false, verified_by: null, verified_at: null, audit_pick: false, audit: null,
   };
   // verified three days ago by Ada and drawn for the random audit: the one you can audit
   const okadaTurns = [1, 2, 3, 4, 5, 6].map((n) => turn("demo-s0", n, n % 2 ? "a" : "b", n % 2 ? A1 : B2, `scene_mkt_0${n}`, [6, 5, 5, 6, 4, 4][n - 1], rating(n % 2 ? "b" : "a", 5, 4, 5, 4), 3 * 24 * 60 + 60 - n * 3));
@@ -219,11 +221,15 @@ export const demoVerify = {
     const open = state.sessions.filter((s) => s.status === "pending" || s.status === "in_progress");
     return {
       me: "demo-editor", my_editor: ME, claim_minutes: 30, verified_count: state.sessions.filter((s) => s.status === "verified").length,
+      can_assign: true, editors: [ME, OTHER],
       sessions: open.sort((a, b) => (a.completed_at < b.completed_at ? -1 : 1)).map((s) => ({
         session_id: s.id, status: s.status, session_status: s.session_status, title: s.title, language: "pcm", domain: s.domain,
         turns: latest(s).length, seconds: latest(s).reduce((n, t) => n + t.seconds, 0), flags: s.flags, abandoned_reason: s.abandoned_reason,
         speakers: [s.speakers.a, s.speakers.b], claimed_by: s.claimed ? (s.claimed === "me" ? "demo-editor" : "demo-other") : null, claimed_by_me: s.claimed === "me",
         claimed_at: s.claimed_at, claim_editor: s.claimed === "me" ? ME : s.claimed === "other" ? OTHER : null, ready_since: s.completed_at, hold: s.hold,
+        assigned_editor: s.assigned === "me" ? ME : s.assigned === "other" ? OTHER : null, assigned_to_me: s.assigned === "me", assigned_at: s.assigned_at ?? null, assignment_stale: false,
+        turns_done: latest(s).filter((t) => t.verification?.verified_text && t.verification.confidence != null).length, turns_total: latest(s).length,
+        last_edit: latest(s).map((t) => t.verification?.updated_at ?? "").sort().pop() || null,
       })),
     };
   },
@@ -235,6 +241,21 @@ export const demoVerify = {
     s.status = "in_progress";
     s.claimed = "me";
     s.claimed_at = now();
+    if (!s.assigned) {
+      s.assigned = "me";
+      s.assigned_at = now();
+    }
+  },
+
+  assign: async (sid: string, editor: string | null): Promise<void> => {
+    const s = find(sid);
+    s.assigned = editor === ME ? "me" : editor === OTHER ? "other" : null;
+    s.assigned_at = s.assigned ? now() : null;
+    if (s.claimed !== s.assigned) {
+      s.status = "pending";
+      s.claimed = null;
+      s.claimed_at = null;
+    }
   },
 
   workbench: async (sid: string): Promise<Workbench> => {
@@ -247,6 +268,7 @@ export const demoVerify = {
       speakers: s.speakers, peer_score: peer,
       verification: {
         status: s.status, claimed_by: s.claimed ? "x" : null, claimed_by_me: s.claimed === "me", claimed_at: s.claimed_at,
+        assigned_editor: s.assigned === "me" ? ME : s.assigned === "other" ? OTHER : null, assigned_to_me: s.assigned === "me", assigned_at: s.assigned_at ?? null, assignment_stale: false, can_assign: true,
         editor_score: s.editor_score, peer_score: s.result?.peer_score ?? null, quality_score: s.result?.quality_score ?? null, quality_tier: s.result?.quality_tier ?? null,
         multiplier: s.status === "forfeited" ? 0 : s.result?.multiplier ?? null, verified_seconds: s.result?.verified_seconds ?? null, notes: s.notes, hold: s.hold,
         verified_at: s.verified_at ?? (s.result ? now() : null), editor_id: s.result ? (s.verified_by === "other" ? OTHER : ME) : null, audit_pick: s.audit_pick,
