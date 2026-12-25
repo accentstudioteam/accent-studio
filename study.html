@@ -6,6 +6,9 @@
 <title>The Listening Test: what an accuracy score leaves out | Accent Studio</title>
 <meta name="claude:search" content="An interactive page from Accent Studio that shows what a December 2026 study found when two open speech recognition models transcribed 57 acted GP consultations: medicine names came back wrong far more often than other words. A reader scrolls through animated figures, plays example clips, and compares speakers across accent groups, then can open the full case study. It looks like a cream and orange editorial data story.">
 <meta name="description" content="We played 57 acted GP consultations to two open speech recognition models. Medicine names came back wrong far more often than other words. Here is what we found, with the recordings.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5/index.css">
@@ -60,7 +63,11 @@ section{padding:clamp(72px,9vw,128px) 0;position:relative}
 nav.top{position:sticky;top:0;z-index:50;background:rgba(255,244,228,.86);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
 nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
-.brand .mark{width:30px;height:28px}
+.brand .lockup{height:24px;width:auto;flex:none}
+nav.top .btn{flex:none;white-space:nowrap;padding:10px 20px;font-size:15px}
+.brand small{white-space:nowrap}
+@media (max-width:1240px){.brand small{display:none}}
+@media (max-width:620px){nav.top .btn{display:none}}
 .brand small{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-left:8px}
 .navlinks{display:flex;gap:22px;font-size:15px;font-weight:600}
 .navlinks a{text-decoration:none;opacity:.8}
@@ -216,9 +223,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <nav class="top">
   <div class="wrap">
-    <a class="brand" href="/">
-      <svg class="mark" viewBox="0 0 94 86" aria-hidden="true"><path d="M20 0h54l20 24v38L74 86H20L0 62V24z" fill="#17130E"/><rect x="40" y="18" width="14" height="30" rx="7" fill="#FFF4E4" transform="rotate(14 47 33)"/><path d="M47 52v22M38 74h18" stroke="#FFF4E4" stroke-width="6" stroke-linecap="round" transform="rotate(14 47 60)"/></svg>
-      Accent Studio <small>The Listening Test</small>
+    <a class="brand" href="/" aria-label="Accent Studio home">
+      <img class="lockup" src="/brand/svg/lockup/accent-studio-lockup-light.svg" alt="Accent Studio" width="240" height="24">
+      <small>The Listening Test</small>
     </a>
     <div class="navlinks">
       <a href="#numbers">Number</a>
