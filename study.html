@@ -446,7 +446,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 const EXAMPLES = [
   {id:"q02c016",file:"day5_consultation08_patient",start:247.7,end:253.7,said:"Um, I took <m>salbutamol</m>? Salbutamol? Yeah.",wrote:"I took <m>South Potomac</m>. Yeah.",verdict:"lost",vl:"Lost"},
   {id:"q02c023",file:"day2_consultation10_patient",start:196.7,end:205.2,said:"I've been on, uh, <m>sertraline</m> for a while",wrote:"I've been on <m>search relief</m> for a while",verdict:"lost",vl:"Lost"},
-  {id:"q02c003",file:"day1_consultation06_patient",start:296.0,end:298.8,said:"Yeah, I take something called <m>furosemide</m>.",wrote:"Yeah, I take something called <m>ferrozemide</m>.",verdict:"diff",vl:"Read as a different medicine"},
+  {id:"q02c003",file:"day1_consultation06_patient",start:296.0,end:298.8,said:"Yeah, I take something called <m>furosemide</m>.",wrote:"Yeah, I take something called <m>ferrozemide</m>.",verdict:"diff",vl:""},
   {id:"q02c053",file:"day4_consultation06_patient",start:160.0,end:165.4,said:"Yeah, I tried <m>paracetamol</m>, but uh, didn't work.",wrote:"Yeah, I tried <m>to eat them all</m> but it didn't work.",verdict:"lost",vl:"Lost"},
   {id:"q02c027",file:"day3_consultation04_doctor",start:411.3,end:425.6,said:"Increase your brown inhaler to four puffs twice a day, and your <m>salbutamol</m> inhalers up to every two hourly",wrote:"Increase your brown inhaler to four puffs twice a day and <m>you'll sell beautiful</m> inhalers up to every two hourly",verdict:"lost",vl:"Lost"},
   {id:"q02c051",file:"day4_consultation09_patient",start:341.9,end:345.8,said:"Just on the <m>Clenil</m>, and the salbutamol",wrote:"Just on the <m>clenol</m> and the salbutamol",verdict:"clear",vl:"Misspelt, still clear"}
@@ -471,7 +471,7 @@ const SP={said:$('#sp-said'),wrote:$('#sp-wrote'),v:$('#sp-verdict'),id:$('#sp-i
 const strip=s=>s.replace(/<\/?m>/g,'');
 function typeInto(el,html,ms){ return new Promise(res=>{ if(reduce){el.innerHTML=html;return res();} const plain=strip(html); let i=0; el.innerHTML=''; const tick=()=>{ i++; let out='',open=false,cnt=0; for(const ch of html){ if(ch==='<'){open=true;out+=ch;continue;} if(open){out+=ch; if(ch==='>')open=false; continue;} if(cnt<i){out+=ch;cnt++;} } el.innerHTML=out+(cnt<plain.length?'<span class="cursor"></span>':''); if(cnt<plain.length) setTimeout(tick,ms); else res(); }; tick(); }); }
 let ei=0;
-async function heroLoop(){ const e=EXAMPLES[ei%EXAMPLES.length]; ei++; SP.v.textContent='\u00a0'; SP.v.style.visibility='hidden'; SP.id.textContent='PriMock57 · '+e.id; await typeInto(SP.said,e.said,34); await new Promise(r=>setTimeout(r,500)); await typeInto(SP.wrote,e.wrote,34); SP.v.textContent=e.vl; SP.v.style.visibility='visible'; await new Promise(r=>setTimeout(r,3600)); heroLoop(); }
+async function heroLoop(){ const e=EXAMPLES[ei%EXAMPLES.length]; ei++; SP.v.textContent='\u00a0'; SP.v.style.visibility='hidden'; SP.id.textContent='PriMock57 · '+e.id; await typeInto(SP.said,e.said,34); await new Promise(r=>setTimeout(r,500)); await typeInto(SP.wrote,e.wrote,34); if(e.vl){SP.v.textContent=e.vl; SP.v.style.visibility='visible';} await new Promise(r=>setTimeout(r,3600)); heroLoop(); }
 heroLoop();
 
 // bars
@@ -482,7 +482,7 @@ const playSvg='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 $('#examples').innerHTML=EXAMPLES.map(e=>`<div class="card rv">
   <div class="tag">What was said</div><div class="said">${e.said.replace(/<m>/g,'<span class="med">').replace(/<\/m>/g,'</span>')}</div>
   <div class="tag" style="margin-top:6px">What the model wrote</div><div class="wrote">${e.wrote.replace(/<m>/g,'<span class="med">').replace(/<\/m>/g,'</span>')}</div>
-  <div class="foot"><span class="verd ${e.verdict}">${e.vl}</span><button class="play" data-src="/audio/study/${e.id}.mp3" data-file="${e.file}" data-start="${e.start}" data-end="${e.end}" aria-label="Play clip ${e.id}">${playSvg}</button></div>
+  <div class="foot">${e.vl?`<span class="verd ${e.verdict}">${e.vl}</span>`:''}<button class="play" style="margin-left:auto" data-src="/audio/study/${e.id}.mp3" data-file="${e.file}" data-start="${e.start}" data-end="${e.end}" aria-label="Play clip ${e.id}">${playSvg}</button></div>
 </div>`).join('');
 $$('#examples .rv').forEach(el=>io.observe(el));
 let audio=null;
