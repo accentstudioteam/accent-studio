@@ -19,6 +19,7 @@ mkdirSync(dist, { recursive: true });
 const staticFiles = [
   "index.html",
   "labs.html",
+  "study.html",
   "brand-kit.html",
   "pay.js",
   "robots.txt",

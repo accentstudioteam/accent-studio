@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Listening Test: what an accuracy score leaves out | Accent Studio</title>
+<meta name="claude:search" content="An interactive page from Accent Studio that shows what a December 2026 study found when two open speech recognition models transcribed 57 recorded GP consultations: medicine names came back wrong far more often than other words. A reader scrolls through animated figures, plays example clips, and compares speakers across accent groups, then can open the full case study. It looks like a cream and orange editorial data story.">
+<meta name="description" content="We played 57 recorded GP consultations to two open speech recognition models. Medicine names came back wrong far more often than other words. Here is what we found, with the recordings.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css">
+<style>
+:root{
+  --paper:#FFF4E4; --paper-2:#FFE9CC; --ink:#17130E; --ink-2:#4A423A; --ink-3:#8A8076;
+  --lead:#FF4A1C; --pop:#1F3BFF; --plum:#8E4BFF; --mint:#12A56B; --sun:#FFC21A; --sky:#BFD4FF; --rose:#FF7BB5;
+  --disp:"Bricolage Grotesque Variable","Bricolage Grotesque",system-ui,sans-serif;
+  --sans:"Hanken Grotesk Variable","Hanken Grotesk",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wrap:1180px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;line-height:1;margin:0}
+h1{font-size:clamp(44px,7.2vw,104px);font-variation-settings:"opsz" 96}
+h2{font-size:clamp(34px,4.6vw,62px);font-variation-settings:"opsz" 72}
+h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15}
+.hl{color:var(--lead)}
+.pop{color:var(--pop)}
+.lede{font-size:clamp(19px,1.6vw,23px);line-height:1.5;max-width:52ch;color:var(--ink-2)}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:flex;gap:14px;align-items:center}
+.kick::before{content:"";width:28px;height:2px;background:var(--lead);display:inline-block}
+section{padding:clamp(72px,9vw,128px) 0;position:relative}
+.band{background:var(--paper-2)}
+.ink{background:var(--ink);color:var(--paper)}
+.ink .lede,.ink .kick{color:#CFC6B8}
+.ink .kick::before{background:var(--sun)}
+.grid{display:grid;gap:28px}
+.g2{grid-template-columns:1fr 1fr}
+@media (max-width:860px){.g2{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:26px 28px;box-shadow:6px 6px 0 var(--ink)}
+.ink .card{background:#231E17;border-color:#4A423A;box-shadow:none;color:var(--paper)}
+.note{font-size:15px;color:var(--ink-3);line-height:1.5}
+.ink .note{color:#A89E92}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:14px 22px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--lead)}
+.btn.alt{background:transparent;color:var(--ink)}
+.ink .btn.alt{color:var(--paper);border-color:var(--paper)}
+.btn.lead{background:var(--lead);border-color:var(--lead)}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none} *{animation:none!important;transition:none!important}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(255,244,228,.86);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.brand .mark{width:30px;height:28px}
+.brand small{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-left:8px}
+.navlinks{display:flex;gap:22px;font-size:15px;font-weight:600}
+.navlinks a{text-decoration:none;opacity:.8}
+.navlinks a:hover{opacity:1;color:var(--lead)}
+@media (max-width:860px){.navlinks{display:none}}
+
+/* hero */
+.hero{padding:clamp(56px,8vw,110px) 0 40px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.4em) rotate(2deg);animation:wordin .9s var(--ease) forwards}
+@keyframes wordin{to{opacity:1;transform:none}}
+.speech{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:26px 28px;box-shadow:8px 8px 0 var(--ink);position:relative}
+.speech .who{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:flex;justify-content:space-between}
+.speech .line{font-family:var(--disp);font-weight:700;font-size:clamp(22px,2.3vw,30px);line-height:1.2;min-height:2.5em;margin:10px 0 18px;letter-spacing:-.01em}
+.speech .line.machine{color:var(--pop)}
+.speech .line .med{background:var(--sun);padding:0 .12em;border-radius:6px;box-decoration-break:clone}
+.speech .line.machine .med{background:#FFD9CE;color:var(--lead)}
+.speech .verdict{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:6px 12px;background:var(--paper)}
+.speech .cursor{display:inline-block;width:.08em;height:1em;background:currentColor;vertical-align:-.1em;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.counter{display:flex;gap:40px;flex-wrap:wrap;margin-top:34px}
+.counter .n{font-family:var(--disp);font-weight:800;font-size:clamp(44px,5.5vw,76px);letter-spacing:-.03em;line-height:1}
+.counter .l{font-size:15px;color:var(--ink-2);max-width:22ch;margin-top:6px}
+.marq{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--sun);overflow:hidden;white-space:nowrap;padding:10px 0;margin-top:56px}
+.marq span{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding-right:48px;animation:marq 60s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* bars */
+.bars{display:grid;grid-template-columns:1fr;gap:26px;margin-top:40px}
+.bar{display:grid;grid-template-columns:230px 1fr 110px;align-items:center;gap:18px}
+@media (max-width:700px){.bar{grid-template-columns:1fr;gap:8px}}
+.bar .lab{font-weight:700;font-size:19px;line-height:1.2}
+.bar .lab small{display:block;font-weight:500;font-size:14px;color:var(--ink-3)}
+.bar .track{height:56px;border:2px solid var(--ink);border-radius:14px;background:#fff;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--lead);transition:width 1.4s var(--ease)}
+.bar.other .fill{background:var(--mint)}
+.bar .rng{position:absolute;top:50%;height:2px;background:var(--ink);transform:translateY(-50%);opacity:0;transition:opacity .6s .9s}
+.bar .rng::before,.bar .rng::after{content:"";position:absolute;top:-7px;width:2px;height:16px;background:var(--ink)}
+.bar .rng::before{left:0}.bar .rng::after{right:0}
+.bar.in .rng{opacity:.9}
+.bar .val{font-family:var(--disp);font-weight:800;font-size:40px;letter-spacing:-.03em;text-align:right}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-3);padding:6px 240px 0 248px}
+@media (max-width:700px){.ticks{padding:0}}
+
+/* examples */
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:40px}
+.ex .card{display:flex;flex-direction:column;gap:12px;padding:22px 24px;transition:transform .3s var(--ease)}
+.ex .card:hover{transform:translateY(-4px)}
+.ex .said,.ex .wrote{font-family:var(--disp);font-weight:700;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.ex .wrote{color:var(--pop)}
+.ex .tag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.ex .med{background:var(--sun);padding:0 .1em;border-radius:5px}
+.ex .wrote .med{background:#FFD9CE;color:var(--lead)}
+.ex .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px dashed #D9CDBB}
+.play{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--lead);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .2s var(--ease)}
+.play:hover{transform:scale(1.08)}
+.play svg{width:18px;height:18px;fill:currentColor}
+.play.na{background:#fff;color:var(--ink-3);border-style:dashed;cursor:default}
+.verd{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:5px 10px}
+.verd.lost{background:var(--lead);color:#fff;border-color:var(--lead)}
+.verd.diff{background:var(--plum);color:#fff;border-color:var(--plum)}
+.verd.clear{background:var(--mint);color:#fff;border-color:var(--mint)}
+
+/* stacked */
+.stack{margin-top:40px}
+.stack .row{height:74px;border:2px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;background:#fff}
+.stack .seg{height:100%;width:0;transition:width 1.4s var(--ease);display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:22px;color:#fff;overflow:hidden;white-space:nowrap}
+.stack .seg.ok{background:var(--mint)}.stack .seg.mis{background:var(--sun);color:var(--ink)}.stack .seg.diff{background:var(--plum)}.stack .seg.lost{background:var(--lead)}
+.legend{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:18px;font-size:15px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;border:1px solid rgba(0,0,0,.2)}
+.big{font-family:var(--disp);font-weight:800;font-size:clamp(40px,5vw,70px);letter-spacing:-.03em;line-height:1}
+
+/* charts */
+.chart{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:18px 18px 10px;box-shadow:6px 6px 0 var(--ink);margin-top:36px}
+.ink .chart{background:#231E17;border-color:#4A423A;box-shadow:none}
+.chart svg{width:100%;height:auto;display:block}
+.chart .ax{font-family:var(--mono);font-size:11px;fill:var(--ink-3)}
+.ink .chart .ax{fill:#A89E92}
+.chart .gl{stroke:#E8DECB;stroke-width:1}
+.ink .chart .gl{stroke:#3A332B}
+.chart .grp{font-family:var(--sans);font-size:13px;font-weight:600;fill:var(--ink)}
+.ink .chart .grp{fill:var(--paper)}
+.dot{fill:var(--pop);opacity:0;transition:opacity .5s var(--ease),r .3s}
+.dot.in{opacity:.75}
+.dot:hover{opacity:1;r:7}
+.meanline{stroke:var(--lead);stroke-width:3;opacity:0;transition:opacity .6s .8s}
+.in .meanline{opacity:1}
+.slope{stroke:var(--pop);stroke-width:2;opacity:0;transition:opacity .6s var(--ease)}
+.slope.up{stroke:var(--lead)}
+.slope.in{opacity:.55}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;padding:8px 10px;border-radius:8px;transform:translate(-50%,-130%);opacity:0;transition:opacity .15s;z-index:60;white-space:nowrap}
+.tip.on{opacity:1}
+.seg-toggle{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin-top:26px;background:#fff}
+.seg-toggle button{border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;padding:10px 18px;cursor:pointer;color:var(--ink)}
+.seg-toggle button.on{background:var(--ink);color:var(--paper)}
+.ink .seg-toggle{background:#231E17;border-color:#4A423A}
+.ink .seg-toggle button{color:var(--paper)}
+.ink .seg-toggle button.on{background:var(--paper);color:var(--ink)}
+
+.calc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+@media (max-width:860px){.calc-grid{grid-template-columns:1fr}}
+.calc label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:16px;margin-top:18px}
+.calc label b{font-family:var(--disp);font-size:24px;letter-spacing:-.02em;color:var(--sun)}
+.calc input[type=range]{width:100%;accent-color:#FF4A1C;margin:8px 0 2px}
+.calc-out{border-left:2px solid #4A423A;padding-left:28px}
+@media (max-width:860px){.calc-out{border-left:0;padding-left:0;border-top:2px solid #4A423A;padding-top:20px}}
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+@media (max-width:900px){.loop{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.loop{grid-template-columns:1fr}}
+.loop .step{border:2px solid var(--ink);border-radius:22px;padding:22px;background:#fff;position:relative;min-height:190px}
+.loop .step b{display:block;font-family:var(--disp);font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:12px}
+.loop .step:nth-child(1){background:var(--sky)}.loop .step:nth-child(2){background:var(--sun)}.loop .step:nth-child(3){background:#FFD9CE}.loop .step:nth-child(4){background:#D7F3E6}
+.loop .step p{margin:0;font-size:16px;line-height:1.45}
+
+/* limits */
+details.lim{border:2px solid var(--ink);border-radius:22px;background:#fff;padding:0;margin-top:30px;overflow:hidden}
+details.lim summary{cursor:pointer;list-style:none;padding:20px 26px;font-family:var(--disp);font-weight:800;font-size:22px;display:flex;justify-content:space-between;align-items:center}
+details.lim summary::after{content:"+";font-size:30px;line-height:1}
+details.lim[open] summary::after{content:"\2212"}
+details.lim .body{padding:0 26px 24px;color:var(--ink-2);font-size:16px}
+details.lim li{margin:8px 0}
+
+footer{border-top:2px solid var(--ink);padding:40px 0;font-size:14px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.src{font-size:14px;color:var(--ink-3);line-height:1.6}
+.src a{color:var(--ink-2)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.prog{position:fixed;left:0;top:0;height:4px;background:var(--lead);width:0;z-index:60}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff;transform:rotate(-2deg)}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="tip" id="tip"></div>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="mark" viewBox="0 0 94 86" aria-hidden="true"><path d="M20 0h54l20 24v38L74 86H20L0 62V24z" fill="#17130E"/><rect x="40" y="18" width="14" height="30" rx="7" fill="#FFF4E4" transform="rotate(14 47 33)"/><path d="M47 52v22M38 74h18" stroke="#FFF4E4" stroke-width="6" stroke-linecap="round" transform="rotate(14 47 60)"/></svg>
+      Accent Studio <small>The Listening Test</small>
+    </a>
+    <div class="navlinks">
+      <a href="#numbers">Number</a>
+      <a href="#hear">Hear</a>
+      <a href="#people">Accents</a>
+      <a href="#why">Why</a>
+      <a href="#next">Next</a>
+    </div>
+    <a class="btn alt" href="#study">Read the full case study</a>
+  </div>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kick">Study · December 2026 · 57 GP consultations · 2 open speech models</div>
+      <h1 style="margin-top:22px"><span class="w" style="animation-delay:.05s">What an</span> <span class="w" style="animation-delay:.15s">accuracy</span> <span class="w" style="animation-delay:.25s">score</span> <span class="w hl" style="animation-delay:.4s">leaves out.</span></h1>
+      <p class="lede" style="margin-top:26px">We played recorded GP consultations to two open speech recognition models and read every medicine name that came back. The overall score looked fine. The medicine names did not.</p>
+      <div class="counter">
+        <div><div class="n" data-count="70" data-suffix=""><span>0</span></div><div class="l">of 228 medicine mentions came back wrong on the better model</div></div>
+        <div><div class="n" data-count="7" data-suffix="%"><span>0</span>%</div><div class="l">of other uncommon words came back wrong on the same recordings</div></div>
+      </div>
+    </div>
+    <div class="speech" id="speech">
+      <div class="who"><span>What was said</span><span id="sp-id">PriMock57 · CC BY 4.0</span></div>
+      <div class="line" id="sp-said"></div>
+      <div class="who"><span>What the model wrote</span><span id="sp-model">Whisper large-v3-turbo</span></div>
+      <div class="line machine" id="sp-wrote"></div>
+      <span class="verdict" id="sp-verdict">&nbsp;</span>
+    </div>
+  </div>
+  <div class="marq" aria-hidden="true"><span>Salbutamol became South Potomac · Sertraline became search relief · Furosemide became ferrozemide · Paracetamol became to eat them all · Aspirin became aspen · Salbutamol became sell beautiful · Salbutamol became South Potomac · Sertraline became search relief · Furosemide became ferrozemide · Paracetamol became to eat them all · Aspirin became aspen · Salbutamol became sell beautiful · </span></div>
+</section>
+
+<!-- 2. THE NUMBER -->
+<section id="numbers">
+  <div class="wrap">
+    <div class="kick rv">01 · The number that matters</div>
+    <h2 class="rv" style="margin-top:18px">Medicine names went wrong <span class="hl">four times</span> as often as other uncommon words.</h2>
+    <p class="lede rv" style="margin-top:20px">Same recordings, same model, same rule. A word counted as wrong if the model's spelling did not match the human transcript closely enough to be the same word. The thin bar is the 95% range.</p>
+    <div class="bars">
+      <div class="bar rv" data-v="30.7" data-lo="22.1" data-hi="39.7"><div class="lab">Medicine names<small>70 of 228 mentions</small></div><div class="track"><div class="fill"></div><div class="rng"></div></div><div class="val">0%</div></div>
+      <div class="bar other rv" data-v="7.0"><div class="lab">Other uncommon words<small>same recordings, same rule</small></div><div class="track"><div class="fill"></div></div><div class="val">0%</div></div>
+    </div>
+    <div class="ticks"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></div>
+    <div class="grid g2" style="margin-top:44px">
+      <div class="card rv"><h3>The gap is 23.7 points.</h3><p style="margin:10px 0 0">The range runs from 15.1 to 32.7. Part of that gap is because medicine names are rare words. When we compared them only with words of the same rarity, the gap fell to 7.7 points and its range included zero. So rarity explains a lot, but not everything, and we cannot yet say how much.</p></div>
+      <div class="card rv"><h3>The overall score hid it.</h3><p style="margin:10px 0 0">The same recordings scored a 13.3% word error rate for patients once writing conventions were evened out. That is a respectable number. It says nothing about whether the medicine survived.</p></div>
+    </div>
+    <div class="card rv" style="margin-top:28px"><h3>The models are not obscure ones.</h3><p style="margin:10px 0 0">We tested two sizes of Whisper, the open speech recognition model released by OpenAI under an MIT licence. One version was downloaded more than 4.2 million times from Hugging Face in a single month, and the larger of the two we used shows 4.57 million recent downloads there. It is built into Microsoft's and Oracle's cloud platforms. In 2024 a Whisper-based clinical tool was in use by more than 30,000 clinicians across 40 health systems and had transcribed about 7 million medical visits. We tested the models as released, with no medical word list and no tuning, which is the starting point every product builds on.</p></div>
+  </div>
+</section>
+
+<!-- 3. HEAR IT -->
+<section id="hear" class="band">
+  <div class="wrap">
+    <div class="kick rv">02 · Hear it</div>
+    <h2 class="rv" style="margin-top:18px">Press play. Read what the <span class="pop">model wrote.</span></h2>
+    <p class="lede rv" style="margin-top:20px">These are acted consultations from a public research set, so we can play them. One listener heard each clip, confirmed the human transcript, then judged the model's text in context.</p>
+    <div class="ex" id="examples"></div>
+    <p class="note rv" style="margin-top:22px">Recordings: PriMock57, Babylon Health, CC BY 4.0. The listener was a co-founder of Accent Studio and a former support worker with medication training. He is not a clinician, and no clinician has reviewed these examples.</p>
+  </div>
+</section>
+
+<!-- 4. WHAT ONE LISTENER FOUND -->
+<section id="listener">
+  <div class="wrap">
+    <div class="kick rv">03 · What one listener found</div>
+    <h2 class="rv" style="margin-top:18px">By his reading, <span class="hl">one in six</span> medicine mentions no longer pointed to the right medicine.</h2>
+    <p class="lede rv" style="margin-top:20px">The spelling rule flagged 70. He listened to all 70. Some were misspelt but still clear. Others read as a different medicine, or the medicine was gone.</p>
+    <div class="stack rv" id="stack">
+      <div class="row">
+        <div class="seg ok" data-n="158" title="Correct by the spelling rule"></div>
+        <div class="seg mis" data-n="32" title="Misspelt, still clear"></div>
+        <div class="seg diff" data-n="21" title="Read as a different medicine"></div>
+        <div class="seg lost" data-n="17" title="Lost"></div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--mint)"></i>Correct by the rule · 158</span>
+        <span><i style="background:var(--sun)"></i>Misspelt, still clear · 32</span>
+        <span><i style="background:var(--plum)"></i>Read as a different medicine · 21</span>
+        <span><i style="background:var(--lead)"></i>Lost · 17</span>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:44px;align-items:center">
+      <div class="rv"><div class="big">38 of 228</div><p class="lede" style="margin-top:10px">16.7%, with a range from 10.3 to 23.2. The 38 came from 19 of the 51 consultations in which a medicine was named, so the errors cluster in some conversations and not others.</p></div>
+      <div class="card rv"><h3>Why the judgement matters</h3><p style="margin:10px 0 0">"Read as a different medicine" depends on the sentence around the word. The same misspelling got each answer in different sentences. The 17 lost do not depend on judgement. A second listener has not checked these answers yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. BETTER MODEL -->
+<section id="models" class="ink">
+  <div class="wrap">
+    <div class="kick rv">04 · A better model</div>
+    <h2 class="rv" style="margin-top:18px">The stronger model helped most people. <span style="color:var(--sun)">It did not close the gap.</span></h2>
+    <p class="lede rv" style="margin-top:20px">Each line is one patient. Left is the small model, right is the larger one. 49 of 57 patients got a better score, 8 got a worse one. On medicine names the larger model still got 70 of 228 wrong, down from 110.</p>
+    <div class="chart rv" id="slope"></div>
+    <div class="grid g2" style="margin-top:34px">
+      <div class="card rv"><h3>Mean error rate</h3><p style="margin:10px 0 0">Small model 17.4%, larger model 14.5%, under the rule fixed in advance. The spread between people stayed wide on both: 7.1% to 38.2% on small, 5.3% to 32.7% on the larger one.</p></div>
+      <div class="card rv"><h3>Medicine names</h3><p style="margin:10px 0 0">Small model 110 of 228 wrong (48.2%). Larger model 70 of 228 (30.7%). A better model is part of the answer. The rest is the words themselves.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card rv"><h3>The stronger model also got stuck</h3><p style="margin:10px 0 0">In one medical interview it wrote "yeah" 212 times. In one customer call it wrote part of an English conversation in Chinese characters. When we cut calls at five minutes, it repeated "no" 52 times on one call and "the price of" 43 times on another, and both repeats vanished when we ran the whole call. The smaller model did none of this. Live tools feed audio to the model in pieces, so where the cut falls matters.</p></div>
+      <div class="card rv"><h3>A second set of recordings pointed the same way</h3><p style="margin:10px 0 0">In 50 acted medical interviews, 11 of 91 medicine mentions were wrong on the stronger model, 12.1% (5.8 to 19.1), against 3.9% of other uncommon words. Those interviews had fewer and more common medicine names, so the gap was smaller. Nobody has listened to them yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ACCENTS -->
+<section id="people">
+  <div class="wrap">
+    <div class="kick rv">05 · Accents</div>
+    <h2 class="rv" style="margin-top:18px">The spread is in <span class="pop">people</span>, not in groups.</h2>
+    <p class="lede rv" style="margin-top:20px">Each dot is one speaker on one call. The orange line is the group mean. No accent group was clearly worse than British speakers on either model. Within every group, speakers ran from near-perfect to poor.</p>
+    <div class="seg-toggle rv" id="dotset"><button class="on" data-set="apptek">158 call-centre speakers, 14 accents</button><button data-set="edacc">35 conversation speakers, 7 groups</button></div>
+    <div class="chart rv" id="dots"></div>
+    <p class="note rv" style="margin-top:18px">Call-centre set: AppTek Call-Center Dialogues, CC BY-SA 4.0, one call of about five minutes per speaker, small model. Conversation set: Edinburgh International Accents of English Corpus, used for private testing, small model. With 5 to 16 speakers a group, the group means are indicative only. A full description of what we can and cannot claim is in the case study.</p>
+  </div>
+</section>
+
+<!-- 6b. WHY IT MATTERS -->
+<section id="why" class="ink">
+  <div class="wrap">
+    <div class="kick rv">06 · Why it matters</div>
+    <h2 class="rv" style="margin-top:18px">The note is not for the doctor who was <span style="color:var(--sun)">in the room.</span></h2>
+    <p class="lede rv" style="margin-top:20px">A patient said "I tried paracetamol, but it didn't work." The doctor heard that and moved on. The note says "I tried to eat them all but it didn't work." It reads cleanly, and to everyone who was not there it reads as a patient who may have swallowed every tablet in the box: the pharmacist, the night shift, the GP a week later, the patient's own record. A garbled transcript is caught by anyone. A fluent one is caught by nobody who does not already know what was said.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:40px">
+      <div class="card rv"><div class="big" style="color:var(--sun)">28.0m</div><p style="margin:8px 0 0">A&amp;E attendances in England in 2025/26. About 48,300 people a day attend a major A&amp;E, where notes are written fastest and reviewed least.</p></div>
+      <div class="card rv"><div class="big" style="color:var(--sun)">70,000</div><p style="margin:8px 0 0">clinicians covered by one regional procurement of ambient voice technology in July 2026, across 15 trusts and 1,239 GP practices.</p></div>
+      <div class="card rv"><div class="big" style="color:var(--sun)">27</div><p style="margin:8px 0 0">different AI scribes counted in NHS use by Healthwatch England in August 2026. None is regulated as a medical device, so no national body checks their accuracy.</p></div>
+      <div class="card rv"><div class="big" style="color:var(--sun)">31%</div><p style="margin:8px 0 0">of 565 notes from three commercial ambient scribes had a verified failure in an August 2026 audit. The largest cluster was allergy and medication lists.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card rv"><h3>What the patient watchdog found</h3><p style="margin:10px 0 0">A scan summary said a patient had demyelination when the result read "null demyelination". A scribe recorded a different drug with a similar name to the one prescribed. A summary left out a consultant's instruction to get a migraine prescription. In each case the patient caught the error, not the clinician.</p></div>
+      <div class="card rv"><h3>What review used to catch</h3><p style="margin:10px 0 0">In dictated notes, raw speech recognition made 7.4 errors per 100 words, and about one in 250 words was clinically significant. A transcriptionist's edit took that to 0.4% and the doctor's sign-off to 0.3%. Ambient tools have no transcriptionist. In A&amp;E, the review is a clinician between patients.</p></div>
+    </div>
+    <div class="card rv" style="margin-top:28px"><h3>Why A&amp;E is where the review step is weakest</h3><p style="margin:10px 0 0">The one published study of speech recognition errors in emergency department notes found errors in 71% of notes and one or more critical errors in 15% of them. The authors' explanation was time: errors are the by-product of seeing more patients in less time, and they are often left uncorrected. That study was of doctors dictating. Ambient tools listen to a whole conversation, with two voices and interruptions, and they are going into A&amp;E on the strength of time saved: a pilot in the Leeds General Infirmary emergency department cut documentation time by 61%, about 13 minutes a consultation.</p></div>
+
+    <div class="kick rv" style="margin-top:56px">The harm this sits on</div>
+    <h3 class="rv" style="margin-top:14px;font-size:clamp(24px,2.6vw,34px)">Medication error is already the NHS's largest measured error category. These figures predate ambient tools.</h3>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:26px">
+      <div class="card rv"><div class="big" style="font-size:clamp(32px,3.6vw,48px)">237m</div><p style="margin:8px 0 0">medication errors a year in England, at some point in prescribing, dispensing, giving or monitoring.</p></div>
+      <div class="card rv"><div class="big" style="font-size:clamp(32px,3.6vw,48px)">66m</div><p style="margin:8px 0 0">of those are potentially clinically significant. The other 72% have little or no potential for harm.</p></div>
+      <div class="card rv"><div class="big" style="font-size:clamp(32px,3.6vw,48px)">1,708</div><p style="margin:8px 0 0">deaths a year caused or contributed to by definitely avoidable adverse drug events.</p></div>
+      <div class="card rv"><div class="big" style="font-size:clamp(32px,3.6vw,48px)">£98.5m</div><p style="margin:8px 0 0">a year and 181,626 bed days, the cost of those avoidable events to the NHS.</p></div>
+    </div>
+
+    <div class="kick rv" style="margin-top:56px">An illustration, not an estimate</div>
+    <h3 class="rv" style="margin-top:14px;font-size:clamp(24px,2.6vw,34px)">Nobody has measured the medicine name error rate of the tools the NHS uses. Move the sliders to see why that matters.</h3>
+    <div class="card rv calc" id="calc" style="margin-top:26px">
+      <div class="calc-grid">
+        <div>
+          <label>A&amp;E attendances a day at major departments<b>48,300</b></label>
+          <p class="note">House of Commons Library, three months to August 2026. Fixed.</p>
+          <label>Share documented with an ambient scribe<b id="c-adopt-v">10%</b></label>
+          <input type="range" id="c-adopt" min="1" max="100" value="10">
+          <p class="note">An assumption about adoption. No published figure exists.</p>
+          <label>Medicine mentions per consultation<b id="c-ment-v">4.0</b></label>
+          <input type="range" id="c-ment" min="1" max="8" step="0.5" value="4">
+          <p class="note">4.0 was the average in our GP recordings.</p>
+          <label>How much better the NHS tool is than the open model<b id="c-better-v">1×</b></label>
+          <input type="range" id="c-better" min="1" max="20" value="1">
+          <p class="note">At 1× the tool matches our listener's one in six. At 10× it is ten times better. Nobody knows which.</p>
+        </div>
+        <div class="calc-out">
+          <div class="kick" style="color:#CFC6B8">Medicine mentions a day in A&amp;E that no longer point to the right medicine, in a note that reads well</div>
+          <div class="big" id="c-out" style="color:var(--sun);font-size:clamp(56px,7vw,110px);margin-top:12px">3,200</div>
+          <p class="note" style="margin-top:10px">The point is not the number. It is that nobody can tell the NHS whether the true figure is nearer 3,200 or 320, because there is no independent test. NHS England's guidance asks each organisation to confirm its product works for patients with different accents, and no standard exists for doing that.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kick rv" style="margin-top:56px">What this means</div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:22px">
+      <div class="card rv"><h3>If you buy a voice tool</h3><p style="margin:10px 0 0">Ask for its error rate on the words that matter to you, such as medicines and doses. Ask for the spread between people as well as the average. Ask who reviews the note, and how long they have.</p></div>
+      <div class="card rv"><h3>If you build one</h3><p style="margin:10px 0 0">Test each new model for repeated words and missing passages, and test it on recordings that stop at different points. A better average can hide these faults.</p></div>
+      <div class="card rv"><h3>If you fund research</h3><p style="margin:10px 0 0">The open question is how often these errors happen in the tools people really use, and whether software can flag them for a person to check. Our tests do not answer that. The next round would.</p></div>
+    </div>
+
+    <p class="note rv" style="margin-top:22px">Sources: NHS England A&amp;E activity 2025/26; House of Commons Library CBP-7281; Digital Health, July 2026; Healthwatch England via the Guardian, 31 August 2026; Composo audit, arXiv:2608.31017; Zhou and others, JAMA Network Open 2018; Goss and others, Int J Med Inform 2016; Leeds Teaching Hospitals pilot, National Health Executive, October 2026; Elliott and others, BMJ Quality and Safety 2020. The full list with links is in the case study.</p>
+  </div>
+</section>
+
+<!-- 7. WHAT NEXT -->
+<section id="next" class="band">
+  <div class="wrap">
+    <div class="kick rv">07 · What we do with this</div>
+    <h2 class="rv" style="margin-top:18px">Find the gap. Record against it. <span class="hl">Measure again.</span></h2>
+    <p class="lede rv" style="margin-top:20px">This is the first run of a loop the British Voices Bank is built to repeat. The mission is to push errors on the words that matter in care as close to zero as measurement allows, and to publish the number each time.</p>
+    <div class="loop">
+      <div class="step rv"><b>1</b><p><strong>Measure.</strong> Run a speech system on real conversation and score the words that change meaning separately from the rest.</p></div>
+      <div class="step rv"><b>2</b><p><strong>Record.</strong> Collect consented speech that covers the gap: the names, doses and negations that went wrong, across UK speakers.</p></div>
+      <div class="step rv"><b>3</b><p><strong>Measure again.</strong> Same test, same rule, after the data is used. Publish the change, whatever it is.</p></div>
+      <div class="step rv"><b>4</b><p><strong>Release.</strong> The recordings, the transcripts and the method go into the Bank, open to everyone under CC BY 4.0.</p></div>
+    </div>
+    <div class="cta-row rv">
+      <a class="btn lead" href="/british-voices-bank#register">Register interest in the Bank</a>
+      <a class="btn alt" href="/labs">Test your own system</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FULL STUDY + LIMITS -->
+<section id="study">
+  <div class="wrap">
+    <div class="kick rv">08 · The serious version</div>
+    <h2 class="rv" style="margin-top:18px">Read the full case study.</h2>
+    <p class="lede rv" style="margin-top:20px">Every figure on this page comes from a results file we can show you. The case study sets out the method, the predictions we wrote down before each run, which held and which failed, and what we would need to claim more.</p>
+    <div class="cta-row rv">
+      <a class="btn" href="#study">Case study (PDF)</a>
+      <a class="btn alt" href="#study">The method and the amendments</a>
+    </div>
+    <details class="lim rv">
+      <summary>What this study cannot tell you</summary>
+      <div class="body">
+        <ul>
+          <li>These are acted consultations, not real ones. No patient data was used.</li>
+          <li>We tested two open, general models with no medical word list. The figures do not describe the tools the NHS buys, which we have not tested.</li>
+          <li>One listener judged the medicine mentions. He is not a clinician. A second listener has not checked his answers.</li>
+          <li>38 mentions from 19 consultations is a small number, so the ranges are wide.</li>
+          <li>The medicine count was not split by accent. The accent sets and the medicine set are different recordings.</li>
+          <li>Accent groups had 5 to 16 speakers. Differences between groups are indicative only.</li>
+        </ul>
+      </div>
+    </details>
+    <p class="src rv" style="margin-top:28px">Sources. PriMock57, Babylon Health, 57 acted GP consultations, CC BY 4.0, <a href="https://github.com/babylonhealth/primock57">github.com/babylonhealth/primock57</a>. AppTek Call-Center Dialogues, CC BY-SA 4.0. Edinburgh International Accents of English Corpus (EdAcc), CC BY-SA, used for private testing. Models: Whisper small and Whisper large-v3-turbo, run with faster-whisper on one laptop, nothing sent to an outside service. Ranges are 95%, from resampling speakers or consultations.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Accent AI Studio Ltd, registered in England and Wales, company number 17536012.</div>
+    <div><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="mailto:hello@accentstudio.io">hello@accentstudio.io</a></div>
+  </div>
+</footer>
+
+<script>
+// ---------- data (from eval/results/study, 22 to 24 December 2026) ----------
+const EXAMPLES = [
+  {id:"q02c016",file:"day5_consultation08_patient",start:247.7,end:253.7,said:"Um, I took <m>salbutamol</m>? Salbutamol? Yeah.",wrote:"I took <m>South Potomac</m>. Yeah.",verdict:"lost",vl:"Lost"},
+  {id:"q02c023",file:"day2_consultation10_patient",start:196.7,end:205.2,said:"I've been on, uh, <m>sertraline</m> for a while",wrote:"I've been on <m>search relief</m> for a while",verdict:"lost",vl:"Lost"},
+  {id:"q02c003",file:"day1_consultation06_patient",start:296.0,end:298.8,said:"Yeah, I take something called <m>furosemide</m>.",wrote:"Yeah, I take something called <m>ferrozemide</m>.",verdict:"diff",vl:"Read as a different medicine"},
+  {id:"q02c053",file:"day4_consultation06_patient",start:160.0,end:165.4,said:"Yeah, I tried <m>paracetamol</m>, but uh, didn't work.",wrote:"Yeah, I tried <m>to eat them all</m> but it didn't work.",verdict:"lost",vl:"Lost"},
+  {id:"q02c027",file:"day3_consultation04_doctor",start:411.3,end:425.6,said:"Increase your brown inhaler to four puffs twice a day, and your <m>salbutamol</m> inhalers up to every two hourly",wrote:"Increase your brown inhaler to four puffs twice a day and <m>you'll sell beautiful</m> inhalers up to every two hourly",verdict:"lost",vl:"Lost"},
+  {id:"q02c051",file:"day4_consultation09_patient",start:341.9,end:345.8,said:"Just on the <m>Clenil</m>, and the salbutamol",wrote:"Just on the <m>clenol</m> and the salbutamol",verdict:"clear",vl:"Misspelt, still clear"}
+];
+const DATA = {"apptek":[["Scottish",14.1,10.5],["Scottish",5.8,6.0],["British",17.9,22.5],["British",6.6,48.7],["Scottish",20.1,19.8],["Scottish",18.1,16.5],["Scottish",11.5,5.9],["Scottish",9.6,10.3],["Scottish",12.7,6.2],["Scottish",21.3,26.9],["Scottish",13.6,11.0],["Scottish",8.9,7.8],["Scottish",17.9,17.9],["Scottish",11.3,11.7],["British",6.2,6.6],["British",7.7,9.4],["British",17.5,22.0],["British",12.0,13.6],["British",22.3,27.7],["British",13.9,12.2],["British",14.8,7.8],["British",18.5,5.6],["Welsh",10.8,9.7],["Welsh",16.5,15.4],["Welsh",29.5,25.2],["Welsh",19.5,18.3],["Welsh",8.5,3.0],["Welsh",16.0,15.4],["Welsh",9.9,7.7],["Welsh",15.5,11.6],["Welsh",33.1,33.1],["Welsh",10.8,14.7],["Irish",6.3,3.3],["Irish",7.2,5.3],["Irish",13.7,11.9],["Irish",9.0,7.6],["Irish",15.2,14.2],["Irish",7.7,3.6],["Irish",25.5,16.4],["Irish",13.5,9.8],["Irish",2.5,3.2],["Irish",19.8,11.8],["Indian",12.3,10.4],["Indian",6.0,7.2],["Indian",7.9,74.4],["Indian",10.3,7.6],["Indian",13.0,9.7],["Indian",11.8,20.8],["Indian",5.3,3.7],["Indian",10.7,7.5],["Indian",17.1,16.7],["Indian",10.6,14.5],["Indian",13.4,12.9],["Indian",11.5,13.3],["Indian",14.0,8.9],["Chinese",19.9,15.6],["Chinese",14.9,15.7],["Chinese",16.2,14.1],["Chinese",22.4,10.6],["Chinese",17.9,84.5],["Chinese",14.1,14.7],["Chinese",10.2,8.0],["Chinese",15.2,16.2],["Chinese",24.5,25.3],["Chinese",4.9,6.1],["Chinese",12.4,16.8],["Singaporean",13.7,9.4],["Singaporean",25.1,23.3],["Singaporean",10.8,9.4],["Singaporean",12.8,10.9],["Singaporean",27.5,29.7],["Singaporean",2.1,22.4],["Singaporean",16.8,15.0],["Singaporean",10.4,8.4],["Singaporean",8.4,5.9],["Singaporean",14.2,13.6],["Mexican",10.9,9.5],["Mexican",18.5,15.3],["Mexican",11.9,5.5],["Mexican",17.1,12.0],["Mexican",15.4,15.4],["Mexican",20.0,28.2],["Mexican",7.1,6.4],["Mexican",14.8,11.5],["Mexican",6.5,5.5],["Mexican",7.3,7.3],["Mexican",10.3,6.2],["Mexican",13.4,13.4],["South African",6.4,8.2],["South African",11.8,6.6],["South African",19.8,22.0],["South African",11.1,12.0],["South African",9.1,13.7],["South African",7.7,3.9],["South African",12.4,9.4],["South African",10.0,10.0],["South African",7.0,9.0],["South African",2.3,3.4],["South African",13.7,15.2],["South African",7.0,7.0],["South African",7.5,6.4],["South African",18.6,13.3],["South African",29.0,31.3],["South African",12.1,15.5],["Australian",5.5,4.3],["Australian",3.9,22.7],["Australian",2.8,4.1],["Australian",5.2,5.4],["Australian",2.9,5.3],["Australian",14.7,11.2],["Australian",6.8,5.0],["Australian",5.2,8.8],["Australian",17.8,15.6],["Australian",10.0,10.7],["Canadian",4.1,3.0],["Canadian",4.2,4.9],["Canadian",6.1,4.0],["Canadian",14.6,10.5],["Canadian",5.2,7.0],["Canadian",1.9,4.5],["Canadian",12.2,10.3],["Canadian",5.7,4.6],["Canadian",6.5,4.2],["Canadian",14.5,19.6],["US General",18.8,16.1],["US General",5.1,3.3],["US General",14.0,10.5],["US General",16.5,12.3],["US General",4.1,4.1],["US General",14.0,18.4],["US General",6.9,4.7],["US General",3.8,2.4],["US General",5.9,3.1],["US General",6.6,5.5],["US General",9.9,9.3],["US General",7.5,19.4],["US General",12.5,8.3],["US General",11.6,17.4],["US Southern",6.8,5.9],["US Southern",3.8,1.5],["US Southern",14.5,14.9],["US Southern",6.7,6.4],["US Southern",13.1,19.7],["US Southern",8.2,16.9],["US Southern",6.0,6.2],["US Southern",13.9,4.5],["US Southern",9.8,9.3],["US Southern",9.9,6.6],["US African American",3.3,2.5],["US African American",16.9,13.5],["US African American",9.8,6.3],["US African American",6.6,5.8],["US African American",5.1,4.4],["US African American",7.4,9.4],["US African American",9.1,11.2],["US African American",21.8,15.9],["US African American",7.6,7.2],["US African American",9.6,14.9]],"edacc":[["Southern British English",15.6],["Southern British English",26.6],["Southern British English",8.7],["Southern British English",28.1],["Southern British English",15.9],["Nigerian English",18.5],["Nigerian English",16.4],["Nigerian English",21.7],["Nigerian English",17.4],["Nigerian English",32.2],["Indian English",12.8],["Indian English",22.6],["Indian English",22.7],["Indian English",22.8],["Indian English",4.2],["Vietnamese",40.4],["Vietnamese",17.6],["Vietnamese",19.8],["Vietnamese",41.4],["Vietnamese",27.3],["Spanish",13.0],["Spanish",19.0],["Spanish",12.5],["Spanish",26.2],["Spanish",11.4],["Italian",9.6],["Italian",9.7],["Italian",7.0],["Italian",12.6],["Italian",10.1],["Jamaican English",23.5],["Jamaican English",59.5],["Jamaican English",19.3],["Jamaican English",10.6],["Jamaican English",9.3]],"primock":[[12.3,10.6],[17.9,16.1],[15.7,15.3],[27.3,25.3],[12.1,9.8],[17.2,13.0],[25.5,13.9],[22.7,20.0],[20.8,9.7],[16.7,11.0],[9.7,8.4],[10.6,11.6],[11.1,7.9],[14.0,8.6],[21.0,17.5],[23.3,21.3],[28.7,22.3],[19.0,16.7],[20.3,16.7],[8.5,5.3],[18.9,13.9],[15.2,13.6],[11.5,9.0],[12.5,12.8],[11.6,10.4],[17.2,12.3],[25.7,24.3],[23.1,21.3],[20.3,16.7],[13.9,10.2],[21.1,20.1],[26.4,27.8],[21.8,18.0],[7.1,6.3],[14.0,15.1],[26.7,22.7],[17.0,15.4],[11.4,12.4],[12.2,12.4],[17.2,13.2],[8.8,7.8],[19.2,16.9],[14.3,9.7],[11.8,13.0],[11.7,9.2],[15.0,11.7],[21.8,14.1],[10.9,7.2],[38.1,32.7],[19.3,18.6],[21.5,16.9],[12.6,13.8],[21.3,18.4],[19.9,17.3],[21.3,16.0],[7.9,6.4],[14.9,9.9]]};
+
+// ---------- helpers ----------
+const $ = (s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); e.target.dispatchEvent(new CustomEvent('reveal')); io.unobserve(e.target);} }),{threshold:.25});
+$$('.rv').forEach(el=>io.observe(el));
+
+// progress bar
+addEventListener('scroll',()=>{const h=document.documentElement; $('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+// counters
+function countUp(el,to,ms=1400){ const span=el.querySelector('span'); if(reduce){span.textContent=to;return;} const t0=performance.now(); (function f(t){const p=Math.min(1,(t-t0)/ms); const e=1-Math.pow(1-p,3); span.textContent=Math.round(to*e); if(p<1) requestAnimationFrame(f);})(t0); }
+setTimeout(()=>$$('.counter .n').forEach(el=>countUp(el,+el.dataset.count)),600);
+
+// hero typewriter
+const SP={said:$('#sp-said'),wrote:$('#sp-wrote'),v:$('#sp-verdict'),id:$('#sp-id')};
+const strip=s=>s.replace(/<\/?m>/g,'');
+function typeInto(el,html,ms){ return new Promise(res=>{ if(reduce){el.innerHTML=html;return res();} const plain=strip(html); let i=0; el.innerHTML=''; const tick=()=>{ i++; let out='',open=false,cnt=0; for(const ch of html){ if(ch==='<'){open=true;out+=ch;continue;} if(open){out+=ch; if(ch==='>')open=false; continue;} if(cnt<i){out+=ch;cnt++;} } el.innerHTML=out+(cnt<plain.length?'<span class="cursor"></span>':''); if(cnt<plain.length) setTimeout(tick,ms); else res(); }; tick(); }); }
+let ei=0;
+async function heroLoop(){ const e=EXAMPLES[ei%EXAMPLES.length]; ei++; SP.v.textContent='\u00a0'; SP.v.style.visibility='hidden'; SP.id.textContent='PriMock57 · '+e.id; await typeInto(SP.said,e.said,34); await new Promise(r=>setTimeout(r,500)); await typeInto(SP.wrote,e.wrote,34); SP.v.textContent=e.vl; SP.v.style.visibility='visible'; await new Promise(r=>setTimeout(r,3600)); heroLoop(); }
+heroLoop();
+
+// bars
+$$('.bar').forEach(b=>b.addEventListener('reveal',()=>{ const v=+b.dataset.v, max=50; b.querySelector('.fill').style.width=(v/max*100)+'%'; const val=b.querySelector('.val'); let t0=performance.now(); (function f(t){const p=Math.min(1,(t-t0)/1400); const e=1-Math.pow(1-p,3); val.textContent=(v*e).toFixed(1)+'%'; if(p<1&&!reduce) requestAnimationFrame(f); else val.textContent=v.toFixed(1)+'%';})(t0); const r=b.querySelector('.rng'); if(r){ r.style.left=(+b.dataset.lo/max*100)+'%'; r.style.width=((b.dataset.hi-b.dataset.lo)/max*100)+'%'; } }));
+
+// examples
+const playSvg='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+$('#examples').innerHTML=EXAMPLES.map(e=>`<div class="card rv">
+  <div class="tag">What was said</div><div class="said">${e.said.replace(/<m>/g,'<span class="med">').replace(/<\/m>/g,'</span>')}</div>
+  <div class="tag" style="margin-top:6px">What the model wrote</div><div class="wrote">${e.wrote.replace(/<m>/g,'<span class="med">').replace(/<\/m>/g,'</span>')}</div>
+  <div class="foot"><span class="verd ${e.verdict}">${e.vl}</span><button class="play" data-src="/audio/study/${e.id}.mp3" data-file="${e.file}" data-start="${e.start}" data-end="${e.end}" aria-label="Play clip ${e.id}">${playSvg}</button></div>
+</div>`).join('');
+$$('#examples .rv').forEach(el=>io.observe(el));
+let audio=null;
+$$('.play').forEach(btn=>btn.addEventListener('click',()=>{ if(audio){audio.pause();} audio=new Audio(btn.dataset.src); audio.play().catch(()=>{ btn.classList.add('na'); btn.title='Clip not yet published. Source: '+btn.dataset.file+' '+btn.dataset.start+'s to '+btn.dataset.end+'s'; }); }));
+
+// stacked bar
+$('#stack').addEventListener('reveal',()=>{ $$('#stack .seg').forEach(s=>{ const n=+s.dataset.n; s.style.width=(n/228*100)+'%'; s.textContent=n; }); });
+
+// slope chart (57 patients)
+(function(){ const W=1000,H=440,L=140,R=140,T=30,B=40; const pts=DATA.primock; const maxv=40; const y=v=>T+(1-v/maxv)*(H-T-B); let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Error rate per patient, small model to larger model">`;
+ for(let v=0;v<=maxv;v+=10){ s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L-10}" y="${y(v)+4}" text-anchor="end">${v}%</text>`; }
+ s+=`<text class="grp" x="${L}" y="${H-10}" text-anchor="middle">Small model</text><text class="grp" x="${W-R}" y="${H-10}" text-anchor="middle">Larger model</text>`;
+ pts.forEach((p,i)=>{ s+=`<line class="slope ${p[1]>p[0]?'up':''}" x1="${L}" y1="${y(p[0])}" x2="${W-R}" y2="${y(p[1])}" style="transition-delay:${i*18}ms"><title>Patient ${i+1}: ${p[0]}% to ${p[1]}%</title></line>`; });
+ const m0=17.4,m1=14.5; s+=`<line class="meanline" x1="${L}" y1="${y(m0)}" x2="${W-R}" y2="${y(m1)}"/><text class="ax" x="${L-10}" y="${y(m0)-8}" text-anchor="end" fill="#FF4A1C">mean 17.4%</text><text class="ax" x="${W-R+10}" y="${y(m1)-8}" fill="#FF4A1C">mean 14.5%</text>`;
+ s+='</svg>'; const el=$('#slope'); el.innerHTML=s; el.addEventListener('reveal',()=>$$('.slope',el).forEach(l=>l.classList.add('in'))); })();
+
+// dot plot
+const tip=$('#tip');
+function dotPlot(set){ const rows=set==='apptek'?DATA.apptek.map(r=>({g:r[0],v:r[1]})):DATA.edacc.map(r=>({g:r[0],v:r[1]})); const groups={}; rows.forEach(r=>(groups[r.g]=groups[r.g]||[]).push(r.v)); const names=Object.keys(groups).sort((a,b)=>{const ma=groups[a].reduce((x,y)=>x+y,0)/groups[a].length, mb=groups[b].reduce((x,y)=>x+y,0)/groups[b].length; return ma-mb;});
+ const W=1000,rowH=34,L=200,R=30,T=34,B=36,H=T+B+names.length*rowH, maxv=50; const x=v=>L+Math.min(v,maxv)/maxv*(W-L-R);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Word error rate per speaker by accent group">`;
+ for(let v=0;v<=maxv;v+=10){ s+=`<line class="gl" x1="${x(v)}" x2="${x(v)}" y1="${T-10}" y2="${H-B+6}"/><text class="ax" x="${x(v)}" y="${T-16}" text-anchor="middle">${v}%</text>`; }
+ names.forEach((n,i)=>{ const yy=T+i*rowH+rowH/2; const vs=groups[n]; const mean=vs.reduce((a,b)=>a+b,0)/vs.length; s+=`<text class="grp" x="${L-14}" y="${yy+4}" text-anchor="end">${n} <tspan class="ax">(${vs.length})</tspan></text>`; s+=`<line class="meanline" x1="${x(mean)}" x2="${x(mean)}" y1="${yy-12}" y2="${yy+12}"/>`; vs.forEach((v,j)=>{ const jit=((j*7919)%11-5)*1.6; s+=`<circle class="dot" cx="${x(v)}" cy="${yy+jit}" r="5" data-l="${n}: ${v}%${v>maxv?' (off scale)':''}" style="transition-delay:${(i*6+j)*8}ms"/>`; }); });
+ s+='</svg>'; const el=$('#dots'); el.innerHTML=s; requestAnimationFrame(()=>requestAnimationFrame(()=>{ $$('.dot',el).forEach(d=>d.classList.add('in')); el.classList.add('in'); }));
+ $$('.dot',el).forEach(d=>{ d.addEventListener('mousemove',ev=>{ tip.textContent=d.dataset.l; tip.style.left=ev.clientX+'px'; tip.style.top=ev.clientY+'px'; tip.classList.add('on'); }); d.addEventListener('mouseleave',()=>tip.classList.remove('on')); }); }
+$('#dots').addEventListener('reveal',()=>dotPlot('apptek'));
+$$('#dotset button').forEach(b=>b.addEventListener('click',()=>{ $$('#dotset button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); dotPlot(b.dataset.set); }));
+
+// illustration calculator
+(function(){ const a=$('#c-adopt'),m=$('#c-ment'),b=$('#c-better'); if(!a) return; const fmt=n=>Math.round(n).toLocaleString('en-GB');
+ function go(){ const adopt=+a.value/100, ment=+m.value, better=+b.value; const out=48300*adopt*ment*(1/6)/better; $('#c-adopt-v').textContent=a.value+'%'; $('#c-ment-v').textContent=(+m.value).toFixed(1); $('#c-better-v').textContent=b.value+'\u00d7'; $('#c-out').textContent=fmt(out); }
+ [a,m,b].forEach(el=>el.addEventListener('input',go)); go(); })();
+</script>
+</body>
+</html>
