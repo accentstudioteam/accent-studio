@@ -120,6 +120,22 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;heig
 .play:hover{transform:scale(1.08)}
 .play svg{width:18px;height:18px;fill:currentColor}
 .play.na{background:#fff;color:var(--ink-3);border-style:dashed;cursor:default}
+.play{position:relative}
+.play::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(var(--lead) calc(var(--p,0)*1turn),#E4D8C6 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));opacity:0;transition:opacity .2s var(--ease)}
+.play.on::before,.play.paused::before{opacity:1}
+.play .eq{display:none;align-items:center;gap:3px;height:18px}
+.play .eq i{width:3px;height:100%;border-radius:2px;background:#fff;transform:scaleY(.35);animation:eq .5s ease-in-out infinite alternate}
+.play .eq i:nth-child(2){animation-delay:-.35s}
+.play .eq i:nth-child(3){animation-delay:-.15s}
+.play .pz{display:none}
+.play.on{background:var(--ink)}
+.play.on .pl{display:none}
+.play.on .eq{display:flex}
+@media (hover:hover){.play.on:hover .eq{display:none}.play.on:hover .pz{display:block}}
+.play.on:focus-visible .eq{display:none}
+.play.on:focus-visible .pz{display:block}
+@keyframes eq{to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.play.on .eq{display:none}.play.on .pz{display:block}}
 .verd{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:5px 10px}
 .verd.lost{background:var(--lead);color:#fff;border-color:var(--lead)}
 .verd.diff{background:var(--plum);color:#fff;border-color:var(--plum)}
@@ -412,10 +428,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="kick rv">08 · The serious version</div>
     <h2 class="rv" style="margin-top:18px">Read the full case study.</h2>
-    <p class="lede rv" style="margin-top:20px">Every figure from our tests comes from a results file we can show you. The NHS figures come from the published sources listed above. The case study sets out the method, the predictions we wrote down before each run, which held and which failed, and what we would need to claim more.</p>
+    <p class="lede rv" style="margin-top:20px">Every figure from our tests comes from a results file we can show you. The NHS figures come from the published sources listed above. The case study sets out the method, every finding and the limits.</p>
     <div class="cta-row rv">
-      <a class="btn" href="#study">Case study (PDF)</a>
-      <a class="btn alt" href="#study">The method and the amendments</a>
+      <a class="btn" href="/research/case-study.pdf" download="Accent-Studio-case-study-December-2026.pdf">Case study (PDF)</a>
+      <a class="btn alt" href="/research/case-study.pdf#page=2" target="_blank" rel="noopener">Read the method</a>
     </div>
     <details class="lim rv">
       <summary>What this study cannot tell you</summary>
@@ -478,15 +494,26 @@ heroLoop();
 $$('.bar').forEach(b=>b.addEventListener('reveal',()=>{ const v=+b.dataset.v, max=50; b.querySelector('.fill').style.width=(v/max*100)+'%'; const val=b.querySelector('.val'); let t0=performance.now(); (function f(t){const p=Math.min(1,(t-t0)/1400); const e=1-Math.pow(1-p,3); val.textContent=(v*e).toFixed(1)+'%'; if(p<1&&!reduce) requestAnimationFrame(f); else val.textContent=v.toFixed(1)+'%';})(t0); const r=b.querySelector('.rng'); if(r){ r.style.left=(+b.dataset.lo/max*100)+'%'; r.style.width=((b.dataset.hi-b.dataset.lo)/max*100)+'%'; } }));
 
 // examples
-const playSvg='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+const playSvg='<svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
 $('#examples').innerHTML=EXAMPLES.map(e=>`<div class="card rv">
   <div class="tag">What was said</div><div class="said">${e.said.replace(/<m>/g,'<span class="med">').replace(/<\/m>/g,'</span>')}</div>
   <div class="tag" style="margin-top:6px">What the model wrote</div><div class="wrote">${e.wrote.replace(/<m>/g,'<span class="med">').replace(/<\/m>/g,'</span>')}</div>
-  <div class="foot">${e.vl?`<span class="verd ${e.verdict}">${e.vl}</span>`:''}<button class="play" style="margin-left:auto" data-src="/audio/study/${e.id}.mp3" data-file="${e.file}" data-start="${e.start}" data-end="${e.end}" aria-label="Play clip ${e.id}">${playSvg}</button></div>
+  <div class="foot">${e.vl?`<span class="verd ${e.verdict}">${e.vl}</span>`:''}<button class="play" style="margin-left:auto" data-id="${e.id}" data-src="/audio/study/${e.id}.mp3" data-file="${e.file}" data-start="${e.start}" data-end="${e.end}" aria-label="Play clip ${e.id}">${playSvg}</button></div>
 </div>`).join('');
 $$('#examples .rv').forEach(el=>io.observe(el));
-let audio=null;
-$$('.play').forEach(btn=>btn.addEventListener('click',()=>{ if(audio){audio.pause();} audio=new Audio(btn.dataset.src); audio.play().catch(()=>{ btn.classList.add('na'); btn.title='Clip not yet published. Source: '+btn.dataset.file+' '+btn.dataset.start+'s to '+btn.dataset.end+'s'; }); }));
+// One clip at a time: press to play, again to pause, again to carry on. The ring shows how far in it is.
+let audio=null, playing=null;
+function showClip(btn,state){ btn.classList.toggle('on',state==='on'); btn.classList.toggle('paused',state==='paused'); btn.setAttribute('aria-label',(state==='on'?'Pause clip ':'Play clip ')+btn.dataset.id); if(!state) btn.style.setProperty('--p',0); }
+function stopClip(){ if(!audio) return; const a=audio, b=playing; audio=playing=null; a.pause(); showClip(b,''); }
+$$('.play').forEach(btn=>btn.addEventListener('click',()=>{
+  if(playing===btn){ if(audio.paused) audio.play().catch(()=>{}); else audio.pause(); return; }
+  stopClip();
+  const a=new Audio(btn.dataset.src), mine=()=>audio===a; audio=a; playing=btn;
+  a.addEventListener('play',()=>{ if(!mine()) return; showClip(btn,'on'); (function f(){ if(!mine()||a.paused) return; if(a.duration) btn.style.setProperty('--p',a.currentTime/a.duration); requestAnimationFrame(f); })(); });
+  a.addEventListener('pause',()=>{ if(mine()&&!a.ended) showClip(btn,'paused'); });
+  a.addEventListener('ended',()=>{ if(mine()) stopClip(); });
+  a.play().catch(err=>{ if(!mine()||err.name==='AbortError') return; stopClip(); btn.classList.add('na'); btn.title='This clip could not be played. Source: '+btn.dataset.file+' '+btn.dataset.start+'s to '+btn.dataset.end+'s'; });
+}));
 
 // stacked bar
 $('#stack').addEventListener('reveal',()=>{ $$('#stack .seg').forEach(s=>{ const n=+s.dataset.n; s.style.width=(n/228*100)+'%'; s.textContent=n; }); });

@@ -45,3 +45,6 @@ dist/
 
 # the published contributor agreement ships with the site
 !legal/*.pdf
+
+# the published case study ships with the site
+!research/*.pdf
