@@ -1,7 +1,7 @@
 import { Logo } from "@/components/Logo";
 
-/** /bvb/volunteer after recording stopped (December 2026). Old links land on this notice; nothing is recorded or saved here. */
-export function BVBVolunteerClosed() {
+/** /bvb/study and /bvb/volunteer after recording stopped (December 2026). Old links land on this notice; nothing is recorded or saved here. */
+export function BVBRecordingClosed() {
   return (
     <div className="bvb-study">
       <header className="bvb-header">

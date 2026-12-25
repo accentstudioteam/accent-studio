@@ -4,9 +4,8 @@ import { Blocked } from "@/routes/Blocked";
 import { Onboarding } from "@/routes/Onboarding";
 import { Studio } from "@/routes/Studio";
 import { Apply } from "@/routes/Apply";
-import { BVBStudy } from "@/routes/BVBStudy";
 import { BVBAdmin } from "@/routes/BVBAdmin";
-import { BVBVolunteerClosed } from "@/routes/BVBVolunteerClosed";
+import { BVBRecordingClosed } from "@/routes/BVBRecordingClosed";
 import { Join } from "@/routes/Join";
 import { Player } from "@/routes/Player";
 import { demoRole, isDemo } from "@/lib/demo";
@@ -15,14 +14,10 @@ import { LinguistDemo } from "@/routes/LinguistDemo";
 export function App() {
   const { session, profile, loading } = useAuth();
 
-  // BVB study recording tool at /bvb/study. Prolific participants only, no auth.
-  if (typeof window !== "undefined" && /\/bvb\/study\/?$/.test(window.location.pathname)) {
-    return <BVBStudy />;
-  }
-
-  // Volunteer recording at /bvb/volunteer has stopped. The route stays so old links land on a notice.
-  if (typeof window !== "undefined" && /\/bvb\/volunteer\/?$/.test(window.location.pathname)) {
-    return <BVBVolunteerClosed />;
+  // Study recording has stopped, for Prolific (/bvb/study) and volunteers (/bvb/volunteer).
+  // Both routes stay so old links land on a notice. The recording tool itself is kept, unused, in routes/BVBStudy.tsx.
+  if (typeof window !== "undefined" && /\/bvb\/(study|volunteer)\/?$/.test(window.location.pathname)) {
+    return <BVBRecordingClosed />;
   }
 
   // Public player application (the waitlist) at /apply. Vercel rewrites that
