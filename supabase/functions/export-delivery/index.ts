@@ -1,12 +1,13 @@
 // Builds a delivery bundle. Admins only. Two stages, driven by the studio:
 //   POST {delivery_id, stage: "audio", offset}  copies a batch of take files into the deliveries bucket, hashing each
-//   POST {delivery_id, stage: "meta"}           writes manifest.jsonl, alignments.jsonl, speakers.jsonl, consent_log.jsonl,
+//   POST {delivery_id, stage: "meta"}           writes manifest.jsonl, alignments.jsonl, code_switches.jsonl, speakers.jsonl, consent_log.jsonl,
 //                                               index.csv, README.md and checksums.txt, then marks the delivery ready.
 // The bundle follows the sample delivery's schema (multiling_conversational v1.1) with the async layout: one
 // audio file per turn, english_gloss with english_source kept as its alias, alignments typed, consent fingerprints.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { parquetWriteBuffer } from "npm:hyparquet-writer@0.16.10";
+import { codeSwitchSpans } from "./codeswitch.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -37,6 +38,13 @@ function redact(s: string | null, spans: { text: string; type: string }[]): stri
   if (s == null) return null;
   return spans.reduce((acc, p) => (p.text ? acc.split(p.text).join(`[REDACTED:${p.type}]`) : acc), s);
 }
+/** Word alignments can hold part of a marked phrase ("Ada" from "Ada Obi"), so any aligned span sharing a word with marked data is replaced whole. */
+function redactWords(s: string, spans: { text: string; type: string }[]): string {
+  const words = (x: string) => x.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const own = new Set(words(s));
+  const hit = spans.find((p) => (p.text && s.includes(p.text)) || words(p.text).some((w) => own.has(w)));
+  return hit ? `[REDACTED:${hit.type}]` : s;
+}
 
 /** The audio path inside the bundle for a turn. */
 const bundleAudioPath = (bundle: string, s: Session, t: Turn) => `${bundle}/audio/${s.locale}/${s.session_id}/turn-${String(t.turn_no).padStart(2, "0")}-${t.speaker_id}.${ext(t.audio_path)}`;
@@ -56,15 +64,16 @@ function manifestRow(p: Payload, s: Session, fileOf: Map<string, FileRow>) {
   const turns = s.turns.map((t) => {
     const f = fileOf.get(t.turn_id);
     const spans = (t.pii_redactions ?? []).filter((p) => p && typeof p.text === "string" && p.text.length > 0);
+    const cs = codeSwitchSpans(redact(t.verified_text, spans), s.language);
     return {
       turn_id: t.turn_no, speaker_id: t.speaker_id, channel: t.channel, audio_file: f ? f.path.slice(bundle.length + 1) : null, audio_sha256: f?.sha256 ?? null, audio_bytes: f?.bytes ?? null,
       start_ms: 0, end_ms: Math.round(Number(t.verified_seconds ?? t.seconds) * 1000), recorded_at: t.created_at, attempt: t.attempt,
       raw_stt_text: redact(t.raw_stt_text, spans), raw_stt_engine: t.raw_stt_engine, raw_stt_confidence: t.raw_stt_confidence, raw_stt_wer: t.draft_wer,
       verified_text: redact(t.verified_text, spans), english_gloss: redact(t.english_gloss, spans), english_source: redact(t.english_gloss, spans), emotion_label: t.emotion_label, editor_confidence: t.confidence, issues: t.issues ?? [],
-      inter_turn_latency_ms: 0, latency_source: s.mode === "live" ? "live_unsegmented" : "async_none", code_switches: [],
-      pii_redactions: spans.map((p) => ({ type: p.type, text_span: p.text, replaced_with: `[REDACTED:${p.type}]`, in_audio: true, note: "present in the audio; cut or mask before use" })),
+      inter_turn_latency_ms: 0, latency_source: s.mode === "live" ? "live_unsegmented" : "async_none", code_switches: cs.pairs, code_switches_tagger: cs.source,
+      pii_redactions: spans.map((p) => ({ type: p.type, replaced_with: `[REDACTED:${p.type}]`, in_audio: true, note: "present in the audio; cut or mask before use" })),
       peer_rating: t.peer_rating,
-      alignments: (t.alignments ?? []).map((a) => ({ src_span: a.src?.text ?? "", tgt_span: a.tgt?.text ?? "", type: a.type, confidence: a.confidence, reviewer_id: t.aligner ?? s.verification.editor_id ?? null })),
+      alignments: (t.alignments ?? []).map((a) => ({ src_span: redactWords(a.src?.text ?? "", spans), tgt_span: redactWords(a.tgt?.text ?? "", spans), type: a.type, confidence: a.confidence, reviewer_id: t.aligner ?? s.verification.editor_id ?? null })),
     };
   });
   const v = s.verification;
@@ -90,6 +99,7 @@ function readme(p: Payload, rows: Record<string, unknown>[], manifestSha: string
     "## Files", "",
     "- manifest.jsonl: one row per session, with every turn: raw machine transcript and engine, the linguist's verified transcript, the English gloss (english_source kept as an alias of english_gloss), emotion label, editor confidence, peer ratings, typed word alignments with the aligner's id, and the audio file per turn with its SHA-256.",
     "- alignments.jsonl: the same alignments as a flat file, one row per link (session_id, turn_id, src_span, tgt_span, type, confidence, reviewer_id).",
+    "- code_switches.jsonl: one row per switch between English and the target language (session_id, turn_id, span, from, to, char_start, char_end, tagger). The span is the run of words that starts at the switch; the offsets point into verified_text as delivered. The manifest lists the distinct pairs per turn in code_switches; PCM->PCM means tagged, no switch found.",
     "- speakers.jsonl: one row per speaker: pseudonymous speaker id, languages, country, city, age band, self-described gender, consent record fingerprint. No identity data.",
     "- consent_log.jsonl: one row per speaker per Annex A of the Contributor Agreement: agreement version and SHA-256, the two consents, signing timestamp and method, the consent record fingerprint. Present a fingerprint to Accent Studio to confirm a valid record exists.",
     "- index.csv: a denormalised turn-level index for filtering.",
@@ -100,7 +110,8 @@ function readme(p: Payload, rows: Record<string, unknown>[], manifestSha: string
     "- Async rallies are voice notes exchanged in turns, so inter_turn_latency_ms is 0 with latency_source async_none. Live scenes (modality live_scene) carry one whole-scene track per speaker, recorded on each phone (audio_layout per_speaker_tracks); turn segmentation and measured inter-turn latency are not yet produced, hence latency_source live_unsegmented.",
     "- audit_status sampled_pending marks sessions drawn for random re-audit whose audit has not run yet; audited_upheld and audited_adjusted name the outcome with the auditor's id and timestamp. An adjusted audit re-scores the session; the tier here is the audited one.",
     "- Sessions closed early because a partner stopped replying are included when the remaining takes were verified; closed_early says so.",
-    "- Personal data a linguist marked (phone, account or ID numbers, real names, addresses, emails) is replaced in every text field by [REDACTED:type] and listed per turn in pii_redactions with in_audio true: the words are still spoken in the audio, so cut or mask those spans before any use that could expose them.",
+    "- Personal data a linguist marked (phone, account or ID numbers, real names, addresses, emails) is replaced in every text field by [REDACTED:type] and listed per turn in pii_redactions by type, without the original words. in_audio true means the words are still spoken in that turn's audio file, so find and cut or mask them before any use that could expose them.",
+    "- Code switches are tagged by a word-list rule at export time, from the verified transcript, and no linguist has checked the tags (code_switches_tagger rules_v1). The rule covers Nigerian Pidgin and Swahili and will mislabel words outside its lists, so treat the tags as a starting point, not as ground truth. Turns with no verified text or in another language say not_tagged: an empty list there does not mean the turn has no switches.",
     "- Every speaker in this bundle signed the Contributor Agreement" + (a ? ` v${a.version} (document ${a.document_id}, SHA-256 ${a.sha256}, ${a.url})` : "") + ". Buyers may never identify a speaker, clone an individual voice, verify identity with it, surveil anyone, or pass the raw data on (clause 5).", "",
     `manifest.jsonl SHA-256: ${manifestSha}`, "",
   ].join("\n");
@@ -164,13 +175,17 @@ Deno.serve(async (req: Request) => {
     const rows = p.sessions.map((s) => manifestRow(p, s, fileOf));
     const manifest = rows.map((r) => JSON.stringify(r)).join("\n") + "\n";
     const alignments = rows.flatMap((r) => (r.turns as { turn_id: number; alignments: Record<string, unknown>[] }[]).flatMap((t) => t.alignments.map((a) => JSON.stringify({ session_id: r.session_id, turn_id: t.turn_id, ...a })))).join("\n") + "\n";
+    const switches = p.sessions.flatMap((s) => s.turns.flatMap((t) => {
+      const cs = codeSwitchSpans(redact(t.verified_text, (t.pii_redactions ?? []).filter((x) => x && typeof x.text === "string" && x.text.length > 0)), s.language);
+      return cs.spans.map((x) => JSON.stringify({ session_id: s.session_id, turn_id: t.turn_no, ...x, tagger: cs.source }) + "\n");
+    })).join("");
     const speakers = p.speakers.map((k) => JSON.stringify({ speaker_id: k.speaker_id, languages: k.languages, primary_language: k.primary_language, country: k.country, accent_region: [k.city, k.country].filter(Boolean).join("_") || null, age_band: k.age_band, gender: k.gender, device_class: k.device, consent_record_sha256: k.consent?.record_sha256 ?? null })).join("\n") + "\n";
     const consent = p.speakers.map((k) => JSON.stringify({ speaker_id: k.speaker_id, ...(k.consent ?? {}) })).join("\n") + "\n";
     const index = [["session_id", "locale", "scenario", "turn_id", "speaker_id", "channel", "seconds", "quality_tier", "emotion_label", "editor_confidence", "raw_stt_wer", "alignments", "verified_text", "english_gloss", "audio_file"].join(",")]
       .concat(rows.flatMap((r) => (r.turns as Record<string, unknown>[]).map((t) => [r.session_id, r.locale, r.scenario, t.turn_id, t.speaker_id, t.channel, (Number(t.end_ms) / 1000).toFixed(1), (r.verified_by_qc as { quality_tier: string }).quality_tier, t.emotion_label, t.editor_confidence, t.raw_stt_wer, (t.alignments as unknown[]).length, t.verified_text, t.english_gloss, t.audio_file].map(csvCell).join(","))))
       .join("\n") + "\n";
     const manifestSha = await sha256Hex(new TextEncoder().encode(manifest));
-    const texts: Record<string, string> = { "manifest.jsonl": manifest, "alignments.jsonl": alignments, "speakers.jsonl": speakers, "consent_log.jsonl": consent, "index.csv": index, "README.md": readme(p, rows, manifestSha) };
+    const texts: Record<string, string> = { "manifest.jsonl": manifest, "alignments.jsonl": alignments, "code_switches.jsonl": switches, "speakers.jsonl": speakers, "consent_log.jsonl": consent, "index.csv": index, "README.md": readme(p, rows, manifestSha) };
     const listed: { path: string; bytes: number; sha256: string }[] = [];
     // index.parquet: the same rows as index.csv, typed
     try {

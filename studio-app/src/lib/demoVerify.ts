@@ -549,7 +549,7 @@ export const demoVerify = {
     d.status = "ready";
     d.finished_at = now();
     d.manifest_sha256 = fakeSha(d.bundle_id);
-    d.bundle_files = ["manifest.jsonl", "alignments.jsonl", "speakers.jsonl", "consent_log.jsonl", "index.csv", "README.md", "checksums.txt"].map((n) => ({ path: `${d.bundle_id}/${n}`, bytes: 2048 + n.length * 700, sha256: fakeSha(n) }))
+    d.bundle_files = ["manifest.jsonl", "alignments.jsonl", "code_switches.jsonl", "speakers.jsonl", "consent_log.jsonl", "index.csv", "README.md", "checksums.txt"].map((n) => ({ path: `${d.bundle_id}/${n}`, bytes: 2048 + n.length * 700, sha256: fakeSha(n) }))
       .concat(Array.from({ length: d.files_total }, (_, i) => ({ path: `${d.bundle_id}/audio/pcm-NG/sess_${Math.floor(i / 6) + 1}/turn-${String((i % 6) + 1).padStart(2, "0")}.mp3`, bytes: 96_000 + (i * 7919) % 40_000, sha256: fakeSha(`audio${i}`) })));
     return { ok: true, manifest_sha256: d.manifest_sha256, files: d.bundle_files.length, sessions: d.session_count, preview: JSON.parse(await demoVerify.bundlePreview(did)) };
   },
