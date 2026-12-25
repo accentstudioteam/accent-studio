@@ -6,6 +6,7 @@ import { Studio } from "@/routes/Studio";
 import { Apply } from "@/routes/Apply";
 import { BVBStudy } from "@/routes/BVBStudy";
 import { BVBAdmin } from "@/routes/BVBAdmin";
+import { BVBVolunteerClosed } from "@/routes/BVBVolunteerClosed";
 import { Join } from "@/routes/Join";
 import { Player } from "@/routes/Player";
 import { demoRole, isDemo } from "@/lib/demo";
@@ -19,10 +20,9 @@ export function App() {
     return <BVBStudy />;
   }
 
-  // Volunteer flavour of the same flow at /bvb/volunteer: friends and case
-  // study helpers, no Prolific, a generated participant code instead.
+  // Volunteer recording at /bvb/volunteer has stopped. The route stays so old links land on a notice.
   if (typeof window !== "undefined" && /\/bvb\/volunteer\/?$/.test(window.location.pathname)) {
-    return <BVBStudy volunteer />;
+    return <BVBVolunteerClosed />;
   }
 
   // Public player application (the waitlist) at /apply. Vercel rewrites that

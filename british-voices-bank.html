@@ -93,7 +93,7 @@ a.pill,.btn,.play,.acc summary{touch-action:manipulation}
 a.pill:focus-visible,.btn:focus-visible,.play:focus-visible{background:#FFC21A;color:var(--ink)}
 .btn:focus-visible .arrow{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 
-/* ---------- Volunteer banner and cookie notice ---------- */
+/* ---------- Study banner and cookie notice ---------- */
 .announce{position:relative;z-index:81;display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 72px 8px var(--pad);background:var(--lead);color:var(--on-lead);font-size:.95rem;font-weight:600;line-height:1.35;text-align:center}
 .announce a{text-decoration-thickness:2px;text-underline-offset:3px}
 .announce .btn{position:absolute;right:16px;top:50%;translate:0 -50%;justify-content:center;width:36px;min-height:36px;padding:0}
@@ -260,6 +260,9 @@ h2.display{font-size:clamp(2.4rem,7vw,6.5rem)}
 .lock{min-height:100svh;display:grid;align-items:center;background:var(--paper);overflow:clip}
 .lock-in{position:relative;width:100%;padding-top:110px;padding-bottom:110px}
 .lock-text{font-weight:600;font-size:clamp(1.8rem,4.4vw,4rem);line-height:1.16;letter-spacing:-.015em;text-align:center;max-width:22ch;margin:0 auto}
+.gap-rest{padding-bottom:clamp(60px,8vw,120px)}
+.gap-rest .cta{margin-top:36px}
+.gap-rest .closing{max-width:24ch;font-size:clamp(2rem,4.6vw,4.4rem);margin-bottom:0}
 .word{opacity:var(--seen,1);color:color-mix(in srgb,var(--ink) var(--read,100%),var(--lead))}
 @media (max-width:759px){
   .gap-head{padding-top:110px}
@@ -395,7 +398,7 @@ h4{margin:0}
 .blocks .card .strong{margin-top:18px;color:#FFC21A}
 .source-pills{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .source-pills .pill{text-transform:none;letter-spacing:.02em}
-#results-data{margin-top:24px;padding:28px 20px;border:2px dashed var(--ink);border-radius:20px;text-align:center}
+.study-link{margin-top:36px}
 /* Links in running text: the underline redraws on hover */
 @media (hover:hover){
   .source p a,.q a,#why-now>p a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat}
@@ -545,9 +548,9 @@ h4{margin:0}
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- VOLUNTEER BANNER -->
+<!-- STUDY BANNER -->
 <div class="announce" id="announce">
-  <p>Help our case study: <a href="/bvb/volunteer">lend your voice to fairer speech recognition</a>. It takes about 12 minutes and you do not need to sign up.</p>
+  <p>The first study is out: what an accuracy score leaves out. <a href="/study">See the results</a>.</p>
   <button class="btn btn-ink" type="button" onclick="this.parentElement.remove()" aria-label="Dismiss"><span class="t">✕</span></button>
 </div>
 
@@ -598,10 +601,10 @@ h4{margin:0}
     </div>
     <div class="hero-row">
       <div class="hero-copy">
-        <p class="sub">We are finding out how speech recognition fails on British accents, dialects and second-language English when the words are clinical. That work produces a corpus and a benchmark. We will release both openly for anyone to use.</p>
+        <p class="sub">We measure where speech recognition fails on the words that matter in care, we record consented speech that covers the gap, and we release the recordings, the transcripts and the method openly. The first measurement is done. The Bank is what comes next.</p>
         <div class="cta">
-          <a class="btn btn-lead" href="#register"><span class="t">Register interest</span> <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ink" href="#how"><span class="t">How it works</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-lead" href="/study"><span class="t">See the first study</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ink" href="#register"><span class="t">Register interest</span> <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -630,12 +633,18 @@ h4{margin:0}
 <section class="gap" id="gap">
   <div class="wrap gap-head">
     <div class="label">01 · The gap</div>
-    <h2 class="display">Speech recognition in healthcare<br><span class="hl">has to work for every accent.</span></h2>
+    <h2 class="display">A note that reads well<br><span class="hl">is the dangerous kind.</span></h2>
   </div>
   <div class="lock">
     <div class="wrap lock-in">
-      <p class="lock-text">Speech recognition is moving into everyday healthcare. A single misheard word can turn "no chest pain" into "chest pain". Patients should not carry more of that risk because of how they speak.</p>
+      <p class="lock-text">A patient says "I tried paracetamol, but it didn't work." The doctor hears that and moves on. The software writes "I tried to eat them all but it didn't work."</p>
     </div>
+  </div>
+  <div class="wrap gap-rest">
+    <p class="lead fade">It reads cleanly, and to everyone who was not in the room it reads as something else. A garbled transcript is caught by anyone. A fluent one is caught by nobody who does not already know what was said.</p>
+    <p class="lead fade">In our first study, two open speech models transcribed 57 acted GP consultations. The overall accuracy looked fine. 70 of 228 medicine names came back wrong, four times the rate of other uncommon words, and by one listener's judgement one in six no longer pointed to the right medicine. No accent group was clearly worse than British speakers. The spread was between people, not groups.</p>
+    <div class="cta"><a class="btn btn-lead" href="/study#hear"><span class="t">Hear what the models wrote</span> <span class="arrow" aria-hidden="true">→</span></a></div>
+    <p class="display closing">Towards zero errors on the words that matter in care. Measured, recorded against, measured again, and published each time.</p>
   </div>
   </section>
 
@@ -644,31 +653,29 @@ h4{margin:0}
   <div class="wrap head">
     <div class="label type">02 · Method</div>
     <h2 class="display">How the work <span class="hl">is done.</span></h2>
-    <p class="lead fade">Every research question below needs speech that is recorded, checked and documented for this purpose. We produce it to a standard we will publish, in four steps.</p>
+    <p class="lead fade">The Bank runs one loop. We measure a speech system on real conversation, we record consented speech that covers what went wrong, we measure again, and we release the lot. Every step is held to a standard we publish.</p>
   </div>
   <div class="wrap">
     <ol class="path">
       <li class="stop">
         <div class="num display">01</div>
-        <h3 class="display">Consent-first <span data-icon="consent"></span></h3>
-        <p>Contributors consent explicitly to how their data will be used. We do not scrape data, and we do not collect it without consent. Contributors can withdraw at any time, and we honour it within 30 days.</p>
-        <span class="pill" style="--tilt:-3deg">Informed · specific · revocable</span>
+        <h3 class="display">Measure</h3>
+        <p>We run speech systems on conversation and score the words that change meaning, such as medicine names, doses, negations and sides, separately from ordinary words. We write the predictions down before each run and report which held and which failed. The first run is at <a href="/study">/study</a>.</p>
       </li>
       <li class="stop">
         <div class="num display">02</div>
-        <h3 class="display">Linguist <span data-icon="verify"></span> reviewed</h3>
-        <p>Trained linguists will review every batch before release. Transcriptions, dialect tags, and metadata are checked before archival. When annotators disagree, we record the disagreement, because how far they agree is our first research question.</p>
-        <span class="pill rev" style="--tilt:2deg">Same standard as commercial</span>
+        <h3 class="display">Record, consent first <span data-icon="consent"></span></h3>
+        <p>Contributors consent explicitly to how their recordings will be used. We do not scrape, and we do not collect without consent. Contributors can withdraw at any time, and we honour it within 30 days. Trained linguists check every transcript before release, and where two of them disagree we record the disagreement.</p>
       </li>
       <li class="stop">
         <div class="num display">03</div>
-        <h3 class="display">Deposited <span data-icon="deposit"></span></h3>
-        <p>A minimum of 20% of our annual commercial production, measured in verified hours, is deposited into the Bank after a twelve month embargo from first commercial delivery.</p>
+        <h3 class="display">Measure again <span data-icon="verify"></span></h3>
+        <p>The same test, the same rule, after the data is used. We publish the change, whatever it is. The claim at any moment is only the last published number.</p>
       </li>
       <li class="stop">
         <div class="num display">04</div>
-        <h3 class="display">Openly <span data-icon="open"></span> licensed</h3>
-        <p>Bank data will be released under CC BY 4.0. It will be free for any use, including commercial, with attribution. There is no approval process and there are no usage thresholds, except for sensitive content. Only approved researchers with ethics review can use sensitive content. The data will be available via API, bulk download and curated collections.</p>
+        <h3 class="display">Release openly <span data-icon="open"></span></h3>
+        <p>Bank data is released under CC BY 4.0, free for any use including commercial, with attribution. Sensitive content is for approved research with ethics review. Data comes by API, bulk download and curated collections. At least 20% of our verified hours each year are deposited into the Bank after a twelve month embargo.</p>
       </li>
     </ol>
   </div>
@@ -679,31 +686,27 @@ h4{margin:0}
   <div class="wrap head">
     <div class="label type">The research</div>
     <h2 class="display">The open <span class="hl">questions</span></h2>
-    <p class="lead fade">The Bank exists because nobody has answered these questions. We publish them before we have the answers so that people can check the work.</p>
+    <p class="lead fade">The first study answered one question and opened three. We publish them before we have the answers so that people can check the work.</p>
   </div>
   <div class="qs"><div class="wrap qs-in">
     <div class="roll display" aria-hidden="true"><span>Q1</span><span>Q2</span><span>Q3</span></div>
     <div class="pile">
       <article class="q card">
-        <div class="q-head"><div class="num display">Q1</div><h3>How does orthographic and dialectal variation affect transcription agreement?</h3></div>
+        <div class="q-head"><div class="num display">Q1</div><h3>How often do these errors happen in the tools the NHS uses?</h3></div>
         <div class="q-text">
-          <p>When two trained transcribers write down the same regional or dialect speech, they do not always produce the same text. There is no settled convention for many British dialect forms or for code-switched speech. This matters because word error rate, the standard accuracy score, treats one reference transcript as correct.</p>
-          <p>Our December study is not designed to answer this. People read its prompts from a fixed script. This makes the accent comparison valid, but it also means the words are known in advance. Only the free-speech section of each session has natural dialect. We will report what it shows as a pilot signal and not as a finding.</p>
-          <p>To answer this properly, we need unscripted conversational speech at scale across accent groups, and it must be independently transcribed more than once. A pilot cannot do that. It needs a funded programme.</p>
+          <p>Our study tested two open models with no medical word list. Nobody has measured the clinical tools on the words that matter, and the NHS guidance that asks each organisation to confirm its tool works for patients with different accents gives them no standard to do it with. The next round runs the same test on the tools in use, with their makers' agreement or on their published outputs.</p>
         </div>
       </article>
       <article class="q card">
-        <div class="q-head"><div class="num display">Q2</div><h3>At what point does an automated draft stop saving clinician time and start costing it?</h3></div>
+        <div class="q-head"><div class="num display">Q2</div><h3>Does the error rate on critical words move with accent, setting or pace?</h3></div>
         <div class="q-text">
-          <p>Ambient documentation tools are justified by the time they save per consultation. They only save time while the draft is good enough to review. Below a certain accuracy, the clinician has to rewrite the draft and the tool costs time.</p>
-          <p><a href="https://doi.org/10.1186/s12911-025-03061-0" rel="noopener" target="_blank">A 2025 systematic review in BMC Medical Informatics and Decision Making</a> covers 29 studies of AI speech recognition for clinical documentation. Word error rates ranged from 0.087 in controlled conditions to over 50% in conversational or multi-speaker encounters. Effects on time were mixed. Some studies found that post-editing often negated the gains. The review reports no accuracy threshold at which that happens.</p>
-          <p><a href="https://www.cs.cmu.edu/~fmetze/interACT/Publications_files/publications/asr_threshold_w4a.pdf" rel="noopener" target="_blank">A threshold has been measured for general transcription</a>. We have found none for clinical documentation, and no study testing whether it moves with accent, dialect or clinical setting. Without that number, nobody can know which patient groups the business case for these tools holds for.</p>
+          <p>On ordinary conversation we found no accent group clearly worse than British speakers, with groups of 5 to 16 people. We have not tested clinical speech across UK speaker groups, and we have not tested speech at the pace of an emergency department. The Bank's first recordings are designed to answer this.</p>
         </div>
       </article>
       <article class="q card">
-        <div class="q-head"><div class="num display">Q3</div><h3>Can a transcript that reads perfectly but means the opposite be detected automatically?</h3></div>
+        <div class="q-head"><div class="num display">Q3</div><h3>Can a note that reads well but means the opposite be flagged for the reader who was not in the room?</h3></div>
         <div class="q-text">
-          <p>The dangerous failure is a fluent, grammatical transcript that drops a negation, flips left for right or reverses an allergy. A human reviewer sees nothing wrong because nothing looks wrong. We have reproduced this failure on a commercial engine. A complaint about money taken from an account came back as money failing to arrive, and the transcript read perfectly. We are investigating whether semantic inversion can be detected without a reference transcript. The clinician's review is what has to catch the error, and this is the kind it misses most easily.</p>
+          <p>The dangerous failure is a fluent transcript that drops a negation, changes a dose or swaps a medicine. The clinician who heard the conversation cannot catch an error that matches what they heard. We are testing whether these errors can be flagged without a reference transcript, so a second reader knows which lines to check.</p>
         </div>
       </article>
     </div>
@@ -730,10 +733,10 @@ h4{margin:0}
   <div class="wrap head">
     <div class="label type">03 · The archive</div>
     <h2 class="display">The archive has two tiers <span class="hl">and one method.</span></h2>
-    <p class="lead fade">We built our method on Nigerian Pidgin, recording natural conversation between two people, with a review step for linguists. We are now using the same method for the voices of modern Britain.</p>
+    <p class="lead fade">We built our recording method on natural conversation between two people, with a linguist's review of every transcript. The Bank uses that method for the voices of modern Britain: English across the UK's speaker groups first, then the languages spoken in the UK, as each round is funded. The destination is the most diverse open voice bank built for the UK.</p>
   </div>
   <div class="strip" data-way="1">
-    <div class="wrap strip-head"><div class="label">Tier one</div><h3 class="display">British Voices</h3><p>The nine speaker groups in our first benchmark.</p></div>
+    <div class="wrap strip-head"><div class="label">Tier one</div><h3 class="display">British Voices</h3><p>The speaker groups the first funded round will record.</p></div>
     <div class="strip-view" tabindex="0" role="group" aria-label="British Voices">
       <ul class="track">
         <li class="who" style="--c:#BFD4FF"><div class="who-art"><div data-speaker="ssbe"></div></div><div class="who-name"><h4 class="display">Southern Standard British English</h4><span class="pill">Baseline</span></div></li>
@@ -765,7 +768,7 @@ h4{margin:0}
     </div>
   </div>
   <div class="strip" data-way="-1">
-    <div class="wrap strip-head"><div class="label">Tier two</div><h3 class="display">Commonwealth and global voices</h3><p>These are the languages the Bank opens with. Each one has multiple dialects, genders, ages and regional accents.</p></div>
+    <div class="wrap strip-head"><div class="label">Tier two</div><h3 class="display">Commonwealth and global voices</h3><p>These are the languages the Bank grows into. Each one has multiple dialects, genders, ages and regional accents.</p></div>
     <div class="strip-view" tabindex="0" role="group" aria-label="Commonwealth and global voices">
       <ul class="track">
         <li class="who" style="--c:#0E7C4A"><div class="who-art"><div data-speaker="pidgin"></div></div><div class="who-name"><h4 class="display">Nigerian Pidgin</h4></div></li>
@@ -794,6 +797,7 @@ h4{margin:0}
     <li class="card topic rise"><h3 class="display">Academic researchers</h3><p>Linguistics, AI, phonology, dialectology, model-fairness research.</p></li>
     <li class="card topic rise"><h3 class="display">Educators &amp; schools</h3><p>Language-learning tools, heritage language teaching, Saturday schools.</p></li>
     <li class="card topic rise"><h3 class="display">Independent AI developers</h3><p>If you need voice data the Bank does not hold, we produce it to commission.</p></li>
+    <li class="card topic rise"><h3 class="display">NHS organisations and suppliers</h3><p>A published test for the words that matter in care, free to use, and open data to tune and check against.</p></li>
   </ul>
 </section>
 
@@ -801,20 +805,22 @@ h4{margin:0}
 <section class="sec tint" id="benchmark">
   <div class="wrap head">
     <div class="label type">05 · The benchmark</div>
-    <h2 class="display">Does speech recognition <span class="hl">hear every accent?</span></h2>
-    <p class="lead fade">Our first Bank study measures how well speech recognition handles the accents that make up modern Britain.</p>
-    <p class="fade">We played 57 acted GP consultations to two open speech models. <a href="/study">See and hear what they got wrong</a>.</p>
+    <h2 class="display">The first study is done. <span class="hl">Here is what it found.</span></h2>
+    <p class="lead fade">In December 2026 we played 57 acted GP consultations and 158 call-centre conversations in 14 accents to two open speech models, and we read every medicine name that came back.</p>
   </div>
   <ul class="wrap topics">
-    <li class="card topic rise"><h3 class="display">NHS clinical safety</h3><p>When a patient describes symptoms and the system mishears them, there is a risk to the patient. Our benchmark tests speech recognition on medical utterances spoken by nine speaker groups: six British regional accents, a Southern Standard English baseline for comparison, and two of the UK's most-requested community languages.</p><span class="pill">Medical domain · 20 utterances per speaker</span></li>
-    <li class="card topic rise"><h3 class="display">Accent-stratified scoring</h3><p>Results are broken down by accent group, gender, age, and recording environment. If a system fails on one group and passes on another, the benchmark shows it.</p><span class="pill">Transparent reporting</span></li>
-    <li class="card topic rise"><h3 class="display">UK Sovereign AI</h3><p>The first benchmark dataset is designed to help voice technology work for everyone in the UK.</p><span class="pill">Research in the public interest</span></li>
-    <li class="card topic rise"><h3 class="display">Volunteer to help our study</h3><p>Read 19 short medical sentences aloud, then speak freely for about a minute. It takes about 12 minutes on a phone or computer with a microphone. No sign-up needed. It is unpaid, and you can stop at any point.</p><a class="btn btn-lead" href="/bvb/volunteer"><span class="t">Volunteer now</span> <span class="arrow" aria-hidden="true">→</span></a></li>
+    <li class="card topic rise"><h3 class="display">Medicine names</h3><p>70 of 228 mentions came back wrong on the better model, against 7% of other uncommon words. One listener judged that 38 no longer pointed to the right medicine.</p></li>
+    <li class="card topic rise"><h3 class="display">Accents</h3><p>No accent group was clearly worse than British speakers in either accent set. Within every group, speakers ran from near-perfect to poor.</p></li>
+    <li class="card topic rise"><h3 class="display">The stronger model</h3><p>It helped 49 of 57 patients and still got 70 medicine names wrong. On two recordings it broke down where the smaller model did not.</p></li>
+    <li class="card topic rise"><h3 class="display">What it cannot say</h3><p>Acted consultations, two open models, one listener, small groups. The limits are on the study page with the results.</p></li>
   </ul>
+  <div class="wrap study-link"><a class="btn btn-lead" href="/study"><span class="t">Read the study</span> <span class="arrow" aria-hidden="true">→</span></a></div>
   <div class="wrap blocks">
     <div id="why-now">
       <h3 class="display">Why this matters now</h3>
       <ul class="sources">
+        <li class="source"><p>In August 2026 <a href="https://www.pslhub.org/news/doctors-ai-scribes-get-names-of-drugs-and-diagnoses-wrong-nhs-watchdog-warns-r10130" rel="noopener" target="_blank">Healthwatch England, the patient watchdog, reported AI scribes in NHS use putting wrong drug names and wrong diagnoses into records</a>, including a scan summary that lost the word "null" from "null demyelination". In the documented cases the patient caught the error, not the clinician. It counted 27 scribes in use and none regulated as a medical device. (Guardian, 31 August 2026)</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.pslhub.org/news/doctors-ai-scribes-get-names-of-drugs-and-diagnoses-wrong-nhs-watchdog-warns-r10130" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">pslhub.org</a></div></li>
+        <li class="source"><p>There were 28.0 million A&amp;E attendances in England in 2025/26. <a href="https://www.nationalhealthexecutive.com/articles/leeds-teaching-hospitals-roll-out-ambient-ai-after-pilot-cuts-admin-time-61" rel="noopener" target="_blank">A pilot in the Leeds General Infirmary emergency department</a> cut documentation time with an ambient tool by 61%, and the tool is being rolled out across the department. (NHS England; National Health Executive, October 2026)</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.nationalhealthexecutive.com/articles/leeds-teaching-hospitals-roll-out-ambient-ai-after-pilot-cuts-admin-time-61" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">nationalhealthexecutive.com</a></div></li>
         <li class="source"><p>Ambient voice technology is spreading fast across the NHS: <a href="https://www.hct.nhs.uk/news-and-events/accurx-scribe-rollout-march-26-5609" rel="noopener" target="_blank">one supplier alone reports its scribe in use in more than 40 trusts</a>, and <a href="https://www.england.nhs.uk/midlands/2026/07/15/midlands-leads-the-way-on-ambient-voice-technology/" rel="noopener" target="_blank">a single Midlands procurement covers 15 trusts and over 70,000 clinicians</a>.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.hct.nhs.uk/news-and-events/accurx-scribe-rollout-march-26-5609" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">hct.nhs.uk</a><a class="pill" href="https://www.england.nhs.uk/midlands/2026/07/15/midlands-leads-the-way-on-ambient-voice-technology/" rel="noopener" target="_blank" tabindex="-1" style="--tilt:3deg">england.nhs.uk</a></div></li>
         <li class="source"><p><a href="https://www.england.nhs.uk/2026/07/nhs-accelerates-artificial-intelligence-rollout-to-cut-waiting-times-and-improve-care-for-millions/" rel="noopener" target="_blank">Four South West London trusts</a> are rolling out ambient voice technology. The supplier <a href="https://www.lyrebirdhealth.com/au/blogs/nhs-across-south-london-deploys-lyrebird-in-the-uks-largest-ambient-ai-implementation" rel="noopener" target="_blank">announced in April 2026</a> that it would support up to 20,000 clinicians over four years, and described it as the UK's largest such deployment to date.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.england.nhs.uk/2026/07/nhs-accelerates-artificial-intelligence-rollout-to-cut-waiting-times-and-improve-care-for-millions/" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">england.nhs.uk</a><a class="pill" href="https://www.lyrebirdhealth.com/au/blogs/nhs-across-south-london-deploys-lyrebird-in-the-uks-largest-ambient-ai-implementation" rel="noopener" target="_blank" tabindex="-1" style="--tilt:3deg">lyrebirdhealth.com</a></div></li>
         <li class="source"><p>In July 2026 the MHRA published <a href="https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products" rel="noopener" target="_blank">guidance on ambient voice technology</a>. Transcribing, summarising, structuring data, suggesting codes and drafting letters for a clinician to review do not have a medical purpose, so products that only do this are not medical devices.</p><div class="source-pills" aria-hidden="true"><a class="pill" href="https://www.gov.uk/government/publications/ambient-voice-technology-enabled-products/ambient-voice-technology-enabled-products" rel="noopener" target="_blank" tabindex="-1" style="--tilt:-2deg">gov.uk</a></div></li>
@@ -827,12 +833,11 @@ h4{margin:0}
     </div>
     <div class="card" id="methodology">
       <h3 class="display">The methodology we will publish</h3>
-      <p>A benchmark needs a published methodology to become a standard. Before we release results, we will publish: cohort definitions for all nine speaker groups; the utterance design and why each sentence is clinically relevant; how participants are recruited and paid; which speech recognition engines are tested; how word error rate is normalised and scored; and how clinical meaning errors are scored separately by two independent raters.</p>
+      <p>The results of the first study are at <a href="/study">/study</a>, with the datasets and the rule for scoring. The predictions we wrote before each run, and which held and which failed, will follow in the full case study. Before the Bank's first release we will publish the rest: cohort definitions for every speaker group; the utterance and scenario design and why each is clinically relevant; how participants are recruited and paid; which speech systems are tested; how word error rate is normalised and scored; and how clinical meaning errors are scored separately by two independent raters.</p>
     </div>
     <div class="card" id="results">
       <h3 class="display">Results</h3>
       <p>Word error rate by speaker group, engine by engine, with clinical meaning errors reported separately.</p>
-      <div class="label" id="results-data">Results publishing January 2027</div>
     </div>
     <div class="card dark" id="benchmark-offer">
       <h3 class="display">The benchmark is free</h3>
@@ -849,30 +854,25 @@ h4{margin:0}
   </div>
   <div class="wrap">
     <ol class="path stairs">
+      <li class="stop">
+        <span class="pill when" style="--tilt:-3deg">Done, December 2026</span>
+        <h3 class="display">First measurement</h3>
+        <p>Two open models, 57 acted GP consultations, 158 speakers in 14 accents, 35 more in 7 groups. Results and method at <a href="/study">/study</a>.</p>
+      </li>
       <li class="stop now">
-        <span class="pill when" style="--tilt:-3deg">Now</span>
-        <h3 class="display">British speech study under way</h3>
-        <p>Nine speaker groups planned. Recording has started.</p>
+        <span class="pill when" style="--tilt:3deg">Now</span>
+        <h3 class="display">Funding application</h3>
+        <p>For the first round of consented clinical recording across UK speaker groups, with the words that matter marked.</p>
       </li>
       <li class="stop">
-        <span class="pill when" style="--tilt:3deg">January 2027</span>
-        <h3 class="display">Method published</h3>
-        <p>First results follow.</p>
+        <span class="pill when" style="--tilt:-3deg">Next</span>
+        <h3 class="display">First recordings</h3>
+        <p>Linguist review, first open release.</p>
       </li>
       <li class="stop">
-        <span class="pill when" style="--tilt:-3deg">2027</span>
-        <h3 class="display">Governance board formed</h3>
-        <p>More British accents and community languages added.</p>
-      </li>
-      <li class="stop">
-        <span class="pill when" style="--tilt:3deg">After the embargo</span>
-        <h3 class="display">First deposits</h3>
-        <p>Once contributors have been notified and given thirty days to object.</p>
-      </li>
-      <li class="stop">
-        <span class="pill when" style="--tilt:-3deg">Beyond</span>
-        <h3 class="display">More languages</h3>
-        <p>More languages, from the Commonwealth and beyond.</p>
+        <span class="pill when" style="--tilt:3deg">Then</span>
+        <h3 class="display">The second measurement</h3>
+        <p>Published with the change.</p>
       </li>
     </ol>
   </div>
