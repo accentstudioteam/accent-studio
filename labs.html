@@ -413,6 +413,33 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
   .rv,.stag>*{opacity:1;transform:none}
   .grow .bar{transition:none}
 }
+
+/* ---------- The British Voices Bank card ---------- */
+@font-face{font-family:"BVB Display";font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url('/vendor/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
+@font-face{font-family:"BVB Serif";font-style:italic;font-display:swap;font-weight:100 900;src:url('/vendor/fonts/fraunces-italic-latin.woff2') format('woff2')}
+.bvbc-sec{padding:clamp(56px,8vw,110px) 0}
+.bvbc{position:relative;display:block;overflow:hidden;isolation:isolate;border-radius:clamp(22px,2.6vw,36px);background:#1A1B3A;color:#F5EEE2;min-height:clamp(480px,46vw,620px);text-decoration:none}
+.bvbc-ph{position:absolute;z-index:-3;inset:0 0 27% 0;background:url('/brand/photos/bank-street.webp') 60% 45%/cover #3D4090;background-blend-mode:luminosity;opacity:.5;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 70%);transition:scale 1.4s var(--ease)}
+.bvbc-fl{position:absolute;z-index:-2;left:0;right:0;bottom:0;height:27%;background:#111228}
+.bvbc-in{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:inherit;padding:clamp(24px,3.6vw,52px)}
+.bvbc-k{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#FFD66B;margin:0}
+.bvbc-s{font-family:"BVB Display",var(--disp);font-weight:300;font-size:clamp(1.45rem,2.9vw,2.7rem);line-height:1.1;letter-spacing:-.02em;max-width:20em;margin:14px 0 0}
+.bvbc-s em{font-family:"BVB Serif",Georgia,serif;font-style:italic;font-weight:400;color:#FFD66B}
+.bvbc-w{position:relative;margin:auto 0 0;font-family:"BVB Display",var(--disp);font-weight:800;font-stretch:75%;font-size:clamp(3.4rem,14.2vw,12rem);line-height:.8;letter-spacing:-.02em;white-space:nowrap;color:#F5EEE2}
+.bvbc-w .v{color:#FF5A2E}
+.bvbc-w small{display:block;font-size:.3em;font-weight:800;letter-spacing:-.01em;margin:0 0 .34em}
+.bvbc-w small em{font-family:"BVB Serif",Georgia,serif;font-style:italic;font-weight:500;font-stretch:100%}
+.bvbc-w .l{display:inline-block;transition:translate .5s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i)*28ms)}
+.bvbc-w .dot{display:inline-block;width:.2em;height:.2em;margin-left:.05em;border-radius:50%;background:#FF9EC0;animation:bvbcb 1.5s cubic-bezier(.3,0,.7,1) infinite alternate;transform-origin:50% 100%}
+@keyframes bvbcb{0%,8%{transform:translateY(0) scale(1.18,.8)}20%{transform:translateY(-.12em) scale(1)}100%{transform:translateY(-.62em)}}
+.bvbc-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3.4vw,44px)}
+.bvbc-b a{font-family:"BVB Display",var(--disp);font-weight:700;font-size:1.02rem;line-height:1.2;border-radius:999px;padding:15px 24px;border:2px solid #F5EEE2;color:#F5EEE2;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.bvbc-b a:first-child{background:#F5EEE2;color:#12111A}
+.bvbc-b a:hover{transform:translateY(-4px);background:#FFD66B;border-color:#FFD66B;color:#12111A}
+.bvbc-b a:focus-visible{outline:3px solid #FF9EC0;outline-offset:3px}
+@media (hover:hover){.bvbc:hover .bvbc-ph{scale:1.05}.bvbc:hover .bvbc-w .l{translate:0 -.09em}}
+@media (max-width:620px){.bvbc{min-height:560px}.bvbc-b{width:100%}.bvbc-b a{flex:1 1 100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.bvbc *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -420,7 +447,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 
 <!-- ANNOUNCEMENT BANNER -->
 <div class="announce" id="announce" style="background:#a78bfa;color:#1a1028;text-align:center;padding:10px var(--pad);font-size:.9rem;font-weight:600;position:relative;z-index:81">
-  The first study is out: what an accuracy score leaves out. <a href="/study" style="color:#1a1028;text-decoration:underline">See the results</a>.
+  The first study is out: what an accuracy score leaves out. <a href="/british-voices-bank#numbers" style="color:#1a1028;text-decoration:underline">See the results</a>.
   <button onclick="this.parentElement.remove()" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:#1d1204;font-size:1.1rem;cursor:pointer;padding:4px" aria-label="Dismiss">✕</button>
 </div>
 
@@ -449,6 +476,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <button class="menu-x" id="menuX" aria-label="Close menu">✕</button>
   </div>
   <div class="menu-links">
+    <a href="/british-voices-bank">Voices Bank</a>
     <a href="#gap">The gap <span>01</span></a>
     <a href="#hear">Hear it <span>02</span></a>
     <a href="#schema">Deliverable <span>04</span></a>
@@ -519,6 +547,21 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 </div>
 
 <!-- 01 GAP -->
+<!-- THE BRITISH VOICES BANK -->
+<section class="bvbc-sec" id="voices-bank" aria-labelledby="bvbc-t">
+  <div class="wrap">
+    <div class="bvbc">
+      <span class="bvbc-ph" aria-hidden="true"></span><span class="bvbc-fl" aria-hidden="true"></span>
+      <div class="bvbc-in">
+        <p class="bvbc-k">The first study is out</p>
+        <p class="bvbc-s">We measure where speech recognition fails on the <em>words that matter in care.</em></p>
+        <h2 class="bvbc-w" id="bvbc-t" aria-label="The British Voices Bank"><span aria-hidden="true"><small>The <em>British</em></small><span class="v"><span class="l" style="--i:0">v</span><span class="l" style="--i:1">o</span><span class="l" style="--i:2">i</span><span class="l" style="--i:3">c</span><span class="l" style="--i:4">e</span><span class="l" style="--i:5">s</span></span> <span class="l" style="--i:6">b</span><span class="l" style="--i:7">a</span><span class="l" style="--i:8">n</span><span class="l" style="--i:9">k</span><i class="dot"></i></span></h2>
+        <div class="bvbc-b"><a href="/british-voices-bank">Visit the Voices Bank</a><a href="/british-voices-bank#hear">Hear what the models wrote</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="gap">
   <span class="ghost">01</span>
   <div class="wrap">
@@ -526,7 +569,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
       <div class="eyebrow">01 · The gap</div>
       <h2>The dangerous mistake is the one that <span class="it">looks right.</span></h2>
       <p class="lead">People notice a garbled transcript. They do not notice a clean, confident one that changes the meaning. That transcript opens the wrong case, books the wrong day or records the wrong medicine, and nobody checks it.</p>
-      <p class="lead" style="margin-top:18px">We played 57 acted GP consultations to two open speech models. <a href="/study" style="color:var(--acc);text-decoration:underline;text-underline-offset:3px">See and hear what they got wrong</a>.</p>
+      <p class="lead" style="margin-top:18px">We played 57 acted GP consultations to two open speech models. <a href="/british-voices-bank#hear" style="color:var(--acc);text-decoration:underline;text-underline-offset:3px">See and hear what they got wrong</a>.</p>
     </div>
     <div class="imp-stats stag">
       <div class="imp"><p>The conversation is natural. Two people react to each other, and nobody reads from a script.</p></div>
@@ -701,7 +744,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
         <div class="chips">
           <span class="chp">Yoruba</span><span class="chp">Igbo</span><span class="chp">Hausa</span><span class="chp">Swahili · KE</span><span class="chp">Swahili · TZ</span><span class="chp">Zulu</span><span class="chp">Xhosa</span><span class="chp">Amharic</span><span class="chp">Twi</span><span class="chp">Nigerian English</span><span class="chp">Kenyan English</span>
         </div>
-        <p style="margin-top:22px;font-size:.95rem;line-height:1.55">First UK study done: see <a href="/study" style="color:var(--acc);text-decoration:underline">/study</a>. UK clinical conversation across speaker groups is the next recording round.</p>
+        <p style="margin-top:22px;font-size:.95rem;line-height:1.55">First UK study done: see <a href="/british-voices-bank#numbers" style="color:var(--acc);text-decoration:underline">the Voices Bank</a>. UK clinical conversation across speaker groups is the next recording round.</p>
         <p style="margin-top:18px;font-size:.86rem;color:var(--mut);line-height:1.55">Need a language or accent that isn't listed? <a href="#contact" style="color:var(--acc);text-decoration:underline">Tell us</a>, and we'll say whether we can do it well.</p>
       </div>
       <div class="cov-col">

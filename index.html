@@ -651,6 +651,33 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
   body::after{display:none}
   .rv,.stag>*{opacity:1;transform:none}
 }
+
+/* ---------- The British Voices Bank card ---------- */
+@font-face{font-family:"BVB Display";font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url('/vendor/fonts/bricolage-grotesque-latin.woff2') format('woff2')}
+@font-face{font-family:"BVB Serif";font-style:italic;font-display:swap;font-weight:100 900;src:url('/vendor/fonts/fraunces-italic-latin.woff2') format('woff2')}
+.bvbc-sec{padding:clamp(56px,8vw,110px) 0}
+.bvbc{position:relative;display:block;overflow:hidden;isolation:isolate;border-radius:clamp(22px,2.6vw,36px);background:#1A1B3A;color:#F5EEE2;min-height:clamp(480px,46vw,620px);text-decoration:none}
+.bvbc-ph{position:absolute;z-index:-3;inset:0 0 27% 0;background:url('/brand/photos/bank-street.webp') 60% 45%/cover #3D4090;background-blend-mode:luminosity;opacity:.5;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.25),#000 70%);transition:scale 1.4s var(--ease)}
+.bvbc-fl{position:absolute;z-index:-2;left:0;right:0;bottom:0;height:27%;background:#111228}
+.bvbc-in{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:inherit;padding:clamp(24px,3.6vw,52px)}
+.bvbc-k{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#FFD66B;margin:0}
+.bvbc-s{font-family:"BVB Display",var(--disp);font-weight:300;font-size:clamp(1.45rem,2.9vw,2.7rem);line-height:1.1;letter-spacing:-.02em;max-width:20em;margin:14px 0 0}
+.bvbc-s em{font-family:"BVB Serif",Georgia,serif;font-style:italic;font-weight:400;color:#FFD66B}
+.bvbc-w{position:relative;margin:auto 0 0;font-family:"BVB Display",var(--disp);font-weight:800;font-stretch:75%;font-size:clamp(3.4rem,14.2vw,12rem);line-height:.8;letter-spacing:-.02em;white-space:nowrap;color:#F5EEE2}
+.bvbc-w .v{color:#FF5A2E}
+.bvbc-w small{display:block;font-size:.3em;font-weight:800;letter-spacing:-.01em;margin:0 0 .34em}
+.bvbc-w small em{font-family:"BVB Serif",Georgia,serif;font-style:italic;font-weight:500;font-stretch:100%}
+.bvbc-w .l{display:inline-block;transition:translate .5s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i)*28ms)}
+.bvbc-w .dot{display:inline-block;width:.2em;height:.2em;margin-left:.05em;border-radius:50%;background:#FF9EC0;animation:bvbcb 1.5s cubic-bezier(.3,0,.7,1) infinite alternate;transform-origin:50% 100%}
+@keyframes bvbcb{0%,8%{transform:translateY(0) scale(1.18,.8)}20%{transform:translateY(-.12em) scale(1)}100%{transform:translateY(-.62em)}}
+.bvbc-b{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,3.4vw,44px)}
+.bvbc-b a{font-family:"BVB Display",var(--disp);font-weight:700;font-size:1.02rem;line-height:1.2;border-radius:999px;padding:15px 24px;border:2px solid #F5EEE2;color:#F5EEE2;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.bvbc-b a:first-child{background:#F5EEE2;color:#12111A}
+.bvbc-b a:hover{transform:translateY(-4px);background:#FFD66B;border-color:#FFD66B;color:#12111A}
+.bvbc-b a:focus-visible{outline:3px solid #FF9EC0;outline-offset:3px}
+@media (hover:hover){.bvbc:hover .bvbc-ph{scale:1.05}.bvbc:hover .bvbc-w .l{translate:0 -.09em}}
+@media (max-width:620px){.bvbc{min-height:560px}.bvbc-b{width:100%}.bvbc-b a{flex:1 1 100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.bvbc *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -658,7 +685,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 
 <!-- ANNOUNCEMENT BANNER -->
 <div class="announce" id="announce" style="background:#a78bfa;color:#1a1028;text-align:center;padding:10px var(--pad);font-size:.9rem;font-weight:600;position:relative;z-index:81">
-  The first study is out: what an accuracy score leaves out. <a href="/study" style="color:#1a1028;text-decoration:underline">See the results</a>.
+  The first study is out: what an accuracy score leaves out. <a href="/british-voices-bank#numbers" style="color:#1a1028;text-decoration:underline">See the results</a>.
   <button onclick="this.parentElement.remove()" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:#1d1204;font-size:1.1rem;cursor:pointer;padding:4px" aria-label="Dismiss">✕</button>
 </div>
 
@@ -668,6 +695,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <a class="brand" href="#top" aria-label="Accent Studio home"><img src="/brand/svg/lockup/accent-studio-lockup-dark.svg" alt="Accent Studio"></a>
     <div class="aud" role="navigation" aria-label="Audience"><a class="on" href="index.html" aria-current="page">Players</a><a href="labs.html">Labs</a></div>
     <div class="links">
+      <a href="/british-voices-bank">Voices Bank</a>
       <a href="#games">The games</a>
       <a href="#scene">Hear a scene</a>
       <a href="#earn">Earn</a>
@@ -686,6 +714,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
     <button class="menu-x" id="menuX" aria-label="Close menu">✕</button>
   </div>
   <div class="menu-links">
+    <a href="/british-voices-bank">Voices Bank</a>
     <a href="#games">The games <span>01</span></a>
     <a href="#studio">Your phone <span>02</span></a>
     <a href="#scene">Hear a scene <span>03</span></a>
@@ -946,6 +975,21 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 </section>
 
 <!-- 02 PHONES -->
+<!-- THE BRITISH VOICES BANK -->
+<section class="bvbc-sec" id="voices-bank" aria-labelledby="bvbc-t">
+  <div class="wrap">
+    <div class="bvbc">
+      <span class="bvbc-ph" aria-hidden="true"></span><span class="bvbc-fl" aria-hidden="true"></span>
+      <div class="bvbc-in">
+        <p class="bvbc-k">The first study is out</p>
+        <p class="bvbc-s">We measure where speech recognition fails on the <em>words that matter in care.</em></p>
+        <h2 class="bvbc-w" id="bvbc-t" aria-label="The British Voices Bank"><span aria-hidden="true"><small>The <em>British</em></small><span class="v"><span class="l" style="--i:0">v</span><span class="l" style="--i:1">o</span><span class="l" style="--i:2">i</span><span class="l" style="--i:3">c</span><span class="l" style="--i:4">e</span><span class="l" style="--i:5">s</span></span> <span class="l" style="--i:6">b</span><span class="l" style="--i:7">a</span><span class="l" style="--i:8">n</span><span class="l" style="--i:9">k</span><i class="dot"></i></span></h2>
+        <div class="bvbc-b"><a href="/british-voices-bank">Visit the Voices Bank</a><a href="/british-voices-bank#hear">Hear what the models wrote</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec tint phones-sec" id="studio">
   <span class="ghost">02</span>
   <div class="wrap ph-grid">

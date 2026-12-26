@@ -3,6 +3,9 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/study", "destination": "/british-voices-bank#numbers", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
