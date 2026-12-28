@@ -46,7 +46,7 @@ button.reset:hover{background:var(--acc-b)}
 <main class="wrap">
   <div class="eyebrow">Legal</div>
   <h1>Cookie Policy</h1>
-  <p class="meta">Last updated: 2026-12-28 · Version 1.1</p>
+  <p class="meta">Last updated: 2026-12-28 · Version 1.2</p>
 
   <div class="callout"><b>Short version.</b> We use one functional preference (your theme choice) and one optional record of your visits, which we keep only if you press "Accept all". We do not use advertising cookies or cross-site trackers. You can reject non-essential cookies from the banner shown on first visit, or reset your choice at the bottom of this page.</div>
 
@@ -79,7 +79,7 @@ button.reset:hover{background:var(--acc-b)}
   <button class="reset" onclick="try{localStorage.getItem('as-visitor')&&fetch('/api/visit',{method:'POST',body:JSON.stringify({forget:localStorage.getItem('as-visitor')}),keepalive:true});['as-consent','as-consent-notice','as-visitor','as-visit'].forEach(function(k){localStorage.removeItem(k);});alert('Your choice is cleared and we have asked our server to delete your visits. The banner will show again on your next visit.');}catch(e){alert('Could not access browser storage.');}">Reset cookie preference</button>
 
   <h2>6 · Contact</h2>
-  <p><a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a></p>
+  <p>Questions about your data go through our <a href="privacy-request.html">privacy request form</a>. Anything else: <a href="mailto:hello@accentstudio.io">hello@accentstudio.io</a>.</p>
 
   <div class="foot">
     <span>© 2026 Accent AI Studio Ltd, registered in England and Wales, company number 17536012. Registered office: Flat 11 Van Gogh Court, Amsterdam Road, London E14 3UY. <a href="mailto:hello@accentstudio.io">hello@accentstudio.io</a></span>

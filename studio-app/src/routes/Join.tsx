@@ -328,7 +328,7 @@ export function Join() {
           <p className="mono" style={{ wordBreak: "break-all", marginTop: 6 }}>{rec.record_sha256}</p>
           {agreement && <a className="btn btn-outline btn-sm" style={{ marginTop: 10 }} href={agreement.url}>Download the agreement you signed</a>}
         </div>
-        <p className="note-p">Changing your mind: withdraw at any time from You, or email privacy@accentstudio.io. Undelivered recordings are deleted within 30 days. Verified earnings are never cancelled.</p>
+        <p className="note-p">Changing your mind: withdraw at any time from You, or through the form at accentstudio.io/privacy-request. Undelivered recordings are deleted within 30 days. Verified earnings are never cancelled.</p>
         <button className="btn btn-mint btn-block" type="button" onClick={() => window.location.assign("/studio")}>Open your dashboard</button>
         <button className="btn btn-outline btn-block signout" type="button" onClick={() => void signOut()}>Sign out</button>
       </Page>

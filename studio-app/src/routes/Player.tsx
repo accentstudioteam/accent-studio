@@ -88,7 +88,7 @@ export function Player() {
         <div className="lab muted" style={{ marginTop: 18 }}>Clause 15</div>
         <h2 className="pg">This account is closed.</h2>
         <div className="card pad" style={{ marginTop: 14 }}>
-          <p>{me.contributor.closed_reason ? `Reason: ${me.contributor.closed_reason}. ` : "The decision and its reason were sent to your registered email. "}Verified earnings from sessions not involved in the decision are still paid on the normal schedule. You can ask for the record of the case, and you can complain to your data protection authority, by writing to privacy@accentstudio.io.</p>
+          <p>{me.contributor.closed_reason ? `Reason: ${me.contributor.closed_reason}. ` : "The decision and its reason were sent to your registered email. "}Verified earnings from sessions not involved in the decision are still paid on the normal schedule. You can ask for the record of the case, and you can complain to your data protection authority, through the form at accentstudio.io/privacy-request.</p>
         </div>
         <button className="btn btn-outline btn-block signout" type="button" onClick={() => void signOut()}>Sign out</button>
       </Page>

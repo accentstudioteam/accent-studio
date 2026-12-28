@@ -28,6 +28,7 @@ const staticFiles = [
   "privacy.html",
   "terms.html",
   "cookies.html",
+  "privacy-request.html",
   "british-voices-bank.html",
   "british-voices-bank.js",
   "favicon.ico",

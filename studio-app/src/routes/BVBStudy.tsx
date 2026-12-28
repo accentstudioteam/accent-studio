@@ -449,7 +449,7 @@ function AlreadyCompleted({ volunteer }: { volunteer: boolean }) {
       <div className="bvb-card">
         <h1>Already completed</h1>
         <p>This browser has already completed a recording session. Each person can only record once, and thank you again for helping.</p>
-        <p>If you think this is a mistake, or a different person wants to record on this device, email us at <a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a>.</p>
+        <p>If you think this is a mistake, or a different person wants to record on this device, tell us through <a href="https://accentstudio.io/privacy-request">the privacy form</a>.</p>
       </div>
     );
   }
@@ -558,9 +558,9 @@ function Consent({
         )}
         <p><strong>How long we keep it:</strong> recordings are retained for the duration of the research programme. If you withdraw, recordings not yet deposited into the Bank are deleted.</p>
         {volunteer ? (
-          <p><strong>Withdrawal:</strong> you may withdraw at any time by contacting us at <a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a> with your participant code.</p>
+          <p><strong>Withdrawal:</strong> you may withdraw at any time through <a href="https://accentstudio.io/privacy-request">the privacy form</a>, quoting your participant code.</p>
         ) : (
-          <p><strong>Withdrawal:</strong> you may withdraw at any time by contacting us at <a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a> with your Prolific ID. Withdrawing does not affect your payment.</p>
+          <p><strong>Withdrawal:</strong> you may withdraw at any time through <a href="https://accentstudio.io/privacy-request">the privacy form</a>, quoting your Prolific ID. Withdrawing does not affect your payment.</p>
         )}
         <p><strong>Data controller:</strong> Accent AI Studio Ltd (Company 17536012).</p>
       </div>
@@ -1037,7 +1037,7 @@ function Complete({ volunteer, volunteerCode }: { volunteer: boolean; volunteerC
       )}
       {volunteer && (
         <>
-          <p>If you ever want to ask about your recordings or withdraw them, quote this participant code in an email to <a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a>:</p>
+          <p>If you ever want to ask about your recordings or withdraw them, quote this participant code in <a href="https://accentstudio.io/privacy-request">the privacy form</a>:</p>
           <div className="bvb-completion-code">{volunteerCode}</div>
           <p>Know someone else with a strong accent? Send them this link: <strong>accentstudio.io/bvb/volunteer</strong></p>
           <p>You may now close this page.</p>

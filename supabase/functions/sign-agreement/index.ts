@@ -203,7 +203,7 @@ Deno.serve(async (req: Request) => {
     ${tile("Clauses you initialled", marks)}
     ${tile("Your speaker ID", `<span style="font-family:Consolas,'Courier New',monospace;color:#f4eee1">${esc(contributor.speaker_id)}</span><br>Datasets carry this identifier, never your name.`)}
     ${tile("Consent record fingerprint (SHA-256)", `<span style="font-family:Consolas,'Courier New',monospace;color:#45e0a0;word-break:break-all">${record_sha256}</span><br>This fingerprint travels inside every dataset session you record. Present it to us at any time and we will confirm the record exists.`)}
-    ${tile("Changing your mind", "Withdraw at any time under Settings in the app or by emailing privacy@accentstudio.io from this address. Undelivered recordings are deleted within 30 days. Verified earnings are never cancelled.")}
+    ${tile("Changing your mind", "Withdraw at any time under Settings in the app or through the form at accentstudio.io/privacy-request, using this address. Undelivered recordings are deleted within 30 days. Verified earnings are never cancelled.")}
     ${button(agreement.url, "Download the agreement you signed")}`;
   const text = [
     `Signed, ${legal_name.split(/\s+/)[0] || "there"}.`,
@@ -216,7 +216,7 @@ Deno.serve(async (req: Request) => {
     `Speaker ID: ${contributor.speaker_id}`,
     `Consent record fingerprint (SHA-256): ${record_sha256}`,
     "",
-    "Withdraw at any time under Settings in the app or by emailing privacy@accentstudio.io from this address.",
+    "Withdraw at any time under Settings in the app or through the form at accentstudio.io/privacy-request, using this address.",
   ].join("\n");
   const mail = await send({
     to: [email],

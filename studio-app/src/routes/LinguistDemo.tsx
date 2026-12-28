@@ -11,13 +11,14 @@ import { Projects } from "@/routes/Projects";
 import { Contributors } from "@/routes/Contributors";
 import { Team } from "@/routes/Team";
 import { Visits } from "@/routes/Visits";
+import { PrivacyRequests } from "@/routes/PrivacyRequests";
 import { Home } from "@/routes/Home";
 import { LinguistGuide, type GuideTarget } from "@/routes/LinguistGuide";
 import { demoVerify } from "@/lib/demoVerify";
 import { demoAdmin } from "@/lib/demoAdmin";
 import { overview, type Overview } from "@/lib/admin";
 
-type Tab = "guide" | "home" | "queue" | "audit" | "cases" | "payouts" | "projects" | "contributors" | "team" | "contributor" | "visits";
+type Tab = "guide" | "home" | "queue" | "audit" | "cases" | "payouts" | "projects" | "contributors" | "team" | "contributor" | "visits" | "privacy";
 
 const NOTE: Record<Tab, string> = {
   guide: "",
@@ -30,6 +31,7 @@ const NOTE: Record<Tab, string> = {
   contributors: "Founder view. Every signed contributor with their numbers; open one to pause or close the account with a reason they see, check identity photos, answer data requests.",
   team: "Founder view. Invite a linguist or an admin by email; roles switch on and off here and every change is logged.",
   visits: "Founder view. Everyone who visited the public site and accepted the notice. Linguists do not see this. These visits are made up.",
+  privacy: "Founder view. Requests from the privacy form. Most finish on their own; a gold one waits for a reply. These are made up.",
   contributor: "Signed in as the contributor who rated turn 4 (spk_pcm_ng_48213). The notice appears here once it is sent from Cases.",
 };
 
@@ -69,6 +71,7 @@ export function LinguistDemo() {
     { key: "payouts", label: "Payouts (founder only)", group: "Founder", count: 1, accent: "gold" as const },
     { key: "projects", label: "Projects (founder only)", group: "Founder" },
     { key: "visits", label: "Visits (founder only)", group: "Founder" },
+    { key: "privacy", label: "Privacy requests (founder only)", group: "Founder", count: 1, accent: "gold" as const },
     { key: "contributor", label: "The contributor's view", group: "Other side" },
   ];
   const bench = sid ? <Workbench sessionId={sid} onBack={() => setSid(null)} onCases={() => go("cases")} embedded /> : null;
@@ -102,6 +105,7 @@ export function LinguistDemo() {
           {tab === "contributors" && <Contributors onBack={() => go("queue")} embedded />}
           {tab === "team" && <Team onBack={() => go("queue")} embedded />}
           {tab === "visits" && <Visits onBack={() => go("queue")} embedded />}
+          {tab === "privacy" && <PrivacyRequests onBack={() => go("queue")} embedded />}
           {tab === "contributor" && <CaseNotice onBack={() => go("queue")} embedded />}
         </main>
       </div>

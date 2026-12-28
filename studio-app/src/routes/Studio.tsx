@@ -8,6 +8,8 @@ import { Settings } from "@/routes/Settings";
 import { Applications } from "@/routes/Applications";
 import { LabInquiries } from "@/routes/LabInquiries";
 import { Visits } from "@/routes/Visits";
+import { PrivacyRequests } from "@/routes/PrivacyRequests";
+import { privacyRequests } from "@/lib/privacy";
 import { markOwnBrowser } from "@/lib/visits";
 import { Cards } from "@/routes/Cards";
 import { Verify } from "@/routes/Verify";
@@ -22,7 +24,7 @@ import { RallyBoard } from "@/routes/RallyBoard";
 import { LinguistEarnings } from "@/routes/LinguistEarnings";
 import { LinguistGuide, guideSeen } from "@/routes/LinguistGuide";
 
-type View = "home" | "settings" | "applications" | "labs" | "visits" | "cards" | "rallies" | "verify" | "audit" | "integrity" | "payouts" | "projects" | "team" | "contributors" | "earnings" | "guide";
+type View = "home" | "settings" | "applications" | "labs" | "visits" | "privacy" | "cards" | "rallies" | "verify" | "audit" | "integrity" | "payouts" | "projects" | "team" | "contributors" | "earnings" | "guide";
 interface NavState { view: View; sessionId: string | null }
 
 /** The signed-in studio: one shell, a sidebar (or a strip on phones) with what is waiting, and the current screen inside it. */
@@ -32,6 +34,7 @@ export function Studio() {
   const [view, setView] = useState<View>(() => (profile?.is_linguist && !profile?.is_admin && !guideSeen() ? "guide" : "home"));
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [ov, setOv] = useState<Overview | null>(null);
+  const [privacyOpen, setPrivacyOpen] = useState(0);
   const admin = !!profile?.is_admin;
   useEffect(() => { if (admin) markOwnBrowser(); }, [admin]);
   const staff = admin || !!profile?.is_linguist;
@@ -68,6 +71,7 @@ export function Studio() {
   const refresh = useCallback(() => {
     if (!admin) return;
     overview().then(setOv).catch(() => setOv(null));
+    privacyRequests().then((rs) => setPrivacyOpen(rs.filter((r) => r.status === "review").length)).catch(() => undefined);
   }, [admin]);
 
   useEffect(() => {
@@ -101,6 +105,7 @@ export function Studio() {
           { key: "labs", label: "Lab inquiries", group: "Labs", count: ov?.labs.inquiries_new },
           { key: "cards", label: "Cards", group: "Labs" },
           { key: "visits", label: "Visits", group: "Website" },
+          { key: "privacy", label: "Privacy requests", group: "Website", count: privacyOpen, accent: "gold" as const },
         ]
       : []),
     { key: "settings", label: "Settings", group: "You" },
@@ -135,6 +140,9 @@ export function Studio() {
       break;
     case "labs":
       content = <LabInquiries onBack={back} />;
+      break;
+    case "privacy":
+      content = admin ? <PrivacyRequests onBack={back} embedded /> : <Home ov={ov} onGo={go} onRefresh={refresh} />;
       break;
     case "visits":
       content = admin ? <Visits onBack={back} embedded /> : <Home ov={ov} onGo={go} onRefresh={refresh} />;
