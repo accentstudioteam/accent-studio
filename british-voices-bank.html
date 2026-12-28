@@ -338,9 +338,9 @@ body.reading .hud::after{content:"";position:absolute;left:0;right:0;top:72px;he
 
 /* ---------- part two in motion ---------- */
 #ref h2 .wd>span,#ref p.display .wd>span{transform:translateY(140%);transition:transform .18s}
-#ref section.in h2 .wd>span,#ref section.in p.display .wd>span{transform:none;transition:transform .9s var(--ease);transition-delay:calc(var(--i)*40ms + 80ms)}
+#ref .never h2 .wd>span{transform:none;transition:transform .9s var(--ease);transition-delay:calc(var(--i)*40ms + 80ms)}
 #ref .up{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--k,0)*60ms)}
-#ref section.in .up{opacity:1;transform:none}
+#ref .never .up{opacity:1;transform:none}
 /* how: the loop. The line draws under the four stops and the ball hops along it. */
 #ref #how .stop::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--ra);transform-origin:0 50%;transform:scaleX(var(--w,0))}
 #ref #how .ball{position:absolute;z-index:4;width:clamp(26px,3.2vw,48px);aspect-ratio:1;border-radius:50%;background:var(--lead);left:0;top:0;opacity:0;pointer-events:none;box-shadow:0 10px 10px -6px rgba(0,0,0,.4)}
@@ -466,6 +466,44 @@ body.end .skip{opacity:0!important;pointer-events:none!important}
  #ref .calc-grid input[type=range]{height:44px;touch-action:pan-y}
 }
 .ilinks button{font:inherit;color:var(--sun);text-decoration:underline;text-underline-offset:.2em}
+
+/* ---------- scroll hint: a clear button, and a reminder if the reader stops ---------- */
+.cue{left:var(--pad);bottom:13px;translate:none;display:flex;flex-direction:row;align-items:center;gap:11px;pointer-events:none;visibility:hidden;opacity:0;font:700 15px/1 var(--disp);letter-spacing:0;text-transform:none;color:#12111A;background:var(--sun);border:0;border-radius:999px;padding:9px 18px 9px 11px;box-shadow:0 10px 26px rgba(0,0,0,.35);cursor:pointer;transition:opacity .35s,visibility .35s}
+.cue.show{opacity:1;visibility:visible;pointer-events:auto}
+.cue.again{left:50%;translate:-50% 0;bottom:max(96px,11.5vh)}
+.cue i{position:relative;flex:none;width:18px;height:28px;border:2.5px solid currentColor;border-radius:99px;background:none;transform:none;animation:none}
+.cue i::before{content:"";position:absolute;left:50%;top:4px;width:4px;height:7px;margin-left:-2px;border-radius:9px;background:currentColor;animation:cueD 1.5s var(--ease) infinite}
+@keyframes cueD{0%{transform:none;opacity:1}65%{transform:translateY(9px);opacity:0}66%{transform:none;opacity:0}100%{opacity:1}}
+.cue .ct{display:none}
+#s0 .notes{bottom:max(64px,calc(var(--fh) - 22vh))}
+@media (pointer:coarse){
+ .cue .cm{display:none}.cue .ct{display:inline}
+ .cue i{width:22px;height:26px;border:0;border-radius:0}
+ .cue i::before,.cue i::after{content:"";position:absolute;left:50%;top:auto;width:11px;height:11px;margin-left:-5.5px;border-radius:0;background:none;border-left:3px solid currentColor;border-top:3px solid currentColor;rotate:45deg;animation:cueU 1.3s var(--ease) infinite}
+ .cue i::before{bottom:2px}.cue i::after{bottom:10px;animation-delay:.12s}
+}
+@keyframes cueU{0%{transform:translate(4px,4px);opacity:0}45%{transform:none;opacity:1}75%{opacity:1}100%{transform:translate(-3px,-3px);opacity:0}}
+@media (max-width:820px){#s0 .notes{bottom:70px}}
+/* ---------- reveals: each piece starts as it enters the screen, and finishes quickly ---------- */
+#ref h2.in .wd>span,#ref p.display.in .wd>span{transform:none;transition:transform .6s var(--ease);transition-delay:calc(var(--i)*16ms)}
+#ref .up{transform:translateY(20px);transition:opacity .4s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--k,0)*35ms)}
+#ref .up.in{opacity:1;transform:none}
+.scene.in .ln.on .wd>span,.scene.in h2.on .wd>span,#s10.in h2 .wd>span{transition:transform .6s var(--ease);transition-delay:calc(var(--i)*18ms)}
+#ref .db{transition-duration:.9s;transition-delay:0s}
+#ref .dl .rg{transition:clip-path .6s var(--ease) .6s}
+#ref .sg{transition-duration:.6s}
+#ref .sg:nth-child(2){transition-delay:.08s}#ref .sg:nth-child(3){transition-delay:.16s}#ref .sg:nth-child(4){transition-delay:.24s}
+#ref #boundary .card{transition-duration:.6s}
+/* the accents: every name on screen at once, sliding in from alternate sides */
+#ref .track{flex-wrap:wrap;width:min(1400px,calc(100% - 2*var(--pad)));margin-inline:auto;padding:4px 0;gap:.35em clamp(20px,2.6vw,44px);will-change:auto}
+#ref .who h4{font-size:clamp(29px,4vw,62px)}
+#ref .who{opacity:0;transform:translateX(-46vw);transition:transform .7s var(--ease),opacity .3s;transition-delay:calc(var(--k,0)*32ms)}
+#ref .strip + .strip .who{transform:translateX(46vw)}
+#ref .strip-view.in .who{opacity:1;transform:none}
+body.still #ref .who{opacity:1;transform:none}
+/* the ball in the four steps keeps its shape when the steps stack */
+#ref #how .ball{bottom:auto;height:auto}
+@media (max-width:820px){#ref #research{padding-bottom:84px}#ref .who h4{white-space:normal;font-size:clamp(23px,6.3vw,44px)}#ref .who-name{flex-wrap:wrap}#ref #how ol.path{row-gap:62px}#ref #how .ball{width:30px}}
 
 /* ---------- photographs: Pexels, tinted to the wall ---------- */
 .scene .ph{position:absolute;z-index:0;left:0;right:0;top:0;bottom:var(--fh);overflow:hidden;opacity:calc(min(1,var(--p,0)*5)*var(--po,.5));-webkit-mask-image:linear-gradient(#000 55%,rgba(0,0,0,.35));mask-image:linear-gradient(#000 55%,rgba(0,0,0,.35))}
@@ -636,7 +674,7 @@ body.still #ref .db,body.still #ref .wave i{transform:none}body.still #ref .sg{c
 </header>
 <div class="prog" id="prog"></div>
 <nav class="rail" id="rail" aria-label="Chapters"></nav>
-<div class="cue" id="cue" aria-hidden="true">scroll<i></i></div>
+<button class="cue show" id="cue" type="button" aria-label="Go to the next part"><i aria-hidden="true"></i><span class="cm">Scroll down</span><span class="ct">Swipe up</span></button>
 <nav class="index" id="index" aria-label="Index"><button class="x" id="idxx" type="button">close</button><ol id="ilist"></ol></nav>
 <div class="grain" aria-hidden="true"></div>
 <i class="cursor" id="cursor" aria-hidden="true"></i>
@@ -1148,8 +1186,8 @@ const vis=(el,pad=0)=>{const r=el.getBoundingClientRect();return clamp((innerHei
 $$('#ref h2,#ref p.display').forEach(words);
 $$('#ref .card,#ref .stop,#ref .source,#ref ol.limits>li,#ref .group,#ref .strip>.wrap,#ref details,#ref .lead,#ref .label').forEach(e=>{if(!e.closest('.q'))e.classList.add('up');});
 $$('#ref ul.wrap,#ref .cards,#ref .sources,#ref ol.path,#ref ol.limits,#ref .group,#ref #contribute>div>div').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--k',Math.min(i,5))));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.12});
-refSecs.forEach(s=>io.observe(s));io.observe($('.reffoot'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.matches('.chart'))e.target.classList.add('go');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px 16% 0px'});
+$$('#ref h2,#ref p.display,#ref .up,#ref .dl,#ref .clip,#ref .bandrow,#ref .chart,#ref .strip-view,#boundary,.reffoot').forEach(e=>io.observe(e));$$('#archive .track').forEach(k=>[...k.children].forEach((c,i)=>c.style.setProperty('--k',i)));
 {const fn=$('#footname');split(fn);const fit=()=>{fn.style.fontSize='';const w=fn.parentElement.clientWidth,n=fn.scrollWidth;if(n>w)fn.style.fontSize=(parseFloat(getComputedStyle(fn).fontSize)*w/n*.985).toFixed(1)+'px';};fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);}
 /* how: the ball hops across the four stops */
 {const ol=$('#how ol.path');if(ol){const b=document.createElement('i');b.className='ball';ol.append(b);ol._ball=b;}}
@@ -1158,22 +1196,22 @@ refSecs.forEach(s=>io.observe(s));io.observe($('.reffoot'));
 /* calculator: the study page's own sum */
 {const a=$('#c-adopt'),m=$('#c-ment'),b=$('#c-better'),heap=$('#c-heap');let have=0;const go=()=>{const out=48300*(+a.value/100)*(+m.value)*(1/6)/(+b.value);$('#c-adopt-v').textContent=a.value+'%';$('#c-ment-v').textContent=(+m.value).toFixed(1);$('#c-better-v').textContent=b.value+'×';$('#c-out').textContent=Math.round(out).toLocaleString('en-GB');
   [a,m,b].forEach(e=>e.style.setProperty('--v',((e.value-e.min)/(e.max-e.min)*100).toFixed(1)+'%'));const n=Math.max(1,Math.round(out/100)),kids=[...heap.children].slice(0,n);let j=0;while(kids.length<n){const x=document.createElement('i');x.style.setProperty('--d',Math.min(j++,90));kids.push(x);heap.append(x);}if(have>n)heap.replaceChildren(...kids);have=n;};
- [a,m,b].forEach(e=>e.addEventListener('input',go));go();$$('#calculator .calc-grid>div').forEach(e=>e.classList.add('up'));}
+ [a,m,b].forEach(e=>e.addEventListener('input',go));go();$$('#calculator .calc-grid>div').forEach(e=>{e.classList.add('up');if(getComputedStyle(e).display==='contents')e.classList.add('in');else io.observe(e);});}
 /* index: the other pages */
 {const n=document.createElement('p');n.className='ilinks';n.innerHTML='<a href="/labs">Labs</a><a href="/">Home</a>';$('#index').append(n);}
 /* the study, merged: counters, clips, charts */
 const SD={"apptek":[["Scottish",14.1,10.5],["Scottish",5.8,6.0],["British",17.9,22.5],["British",6.6,48.7],["Scottish",20.1,19.8],["Scottish",18.1,16.5],["Scottish",11.5,5.9],["Scottish",9.6,10.3],["Scottish",12.7,6.2],["Scottish",21.3,26.9],["Scottish",13.6,11.0],["Scottish",8.9,7.8],["Scottish",17.9,17.9],["Scottish",11.3,11.7],["British",6.2,6.6],["British",7.7,9.4],["British",17.5,22.0],["British",12.0,13.6],["British",22.3,27.7],["British",13.9,12.2],["British",14.8,7.8],["British",18.5,5.6],["Welsh",10.8,9.7],["Welsh",16.5,15.4],["Welsh",29.5,25.2],["Welsh",19.5,18.3],["Welsh",8.5,3.0],["Welsh",16.0,15.4],["Welsh",9.9,7.7],["Welsh",15.5,11.6],["Welsh",33.1,33.1],["Welsh",10.8,14.7],["Irish",6.3,3.3],["Irish",7.2,5.3],["Irish",13.7,11.9],["Irish",9.0,7.6],["Irish",15.2,14.2],["Irish",7.7,3.6],["Irish",25.5,16.4],["Irish",13.5,9.8],["Irish",2.5,3.2],["Irish",19.8,11.8],["Indian",12.3,10.4],["Indian",6.0,7.2],["Indian",7.9,74.4],["Indian",10.3,7.6],["Indian",13.0,9.7],["Indian",11.8,20.8],["Indian",5.3,3.7],["Indian",10.7,7.5],["Indian",17.1,16.7],["Indian",10.6,14.5],["Indian",13.4,12.9],["Indian",11.5,13.3],["Indian",14.0,8.9],["Chinese",19.9,15.6],["Chinese",14.9,15.7],["Chinese",16.2,14.1],["Chinese",22.4,10.6],["Chinese",17.9,84.5],["Chinese",14.1,14.7],["Chinese",10.2,8.0],["Chinese",15.2,16.2],["Chinese",24.5,25.3],["Chinese",4.9,6.1],["Chinese",12.4,16.8],["Singaporean",13.7,9.4],["Singaporean",25.1,23.3],["Singaporean",10.8,9.4],["Singaporean",12.8,10.9],["Singaporean",27.5,29.7],["Singaporean",2.1,22.4],["Singaporean",16.8,15.0],["Singaporean",10.4,8.4],["Singaporean",8.4,5.9],["Singaporean",14.2,13.6],["Mexican",10.9,9.5],["Mexican",18.5,15.3],["Mexican",11.9,5.5],["Mexican",17.1,12.0],["Mexican",15.4,15.4],["Mexican",20.0,28.2],["Mexican",7.1,6.4],["Mexican",14.8,11.5],["Mexican",6.5,5.5],["Mexican",7.3,7.3],["Mexican",10.3,6.2],["Mexican",13.4,13.4],["South African",6.4,8.2],["South African",11.8,6.6],["South African",19.8,22.0],["South African",11.1,12.0],["South African",9.1,13.7],["South African",7.7,3.9],["South African",12.4,9.4],["South African",10.0,10.0],["South African",7.0,9.0],["South African",2.3,3.4],["South African",13.7,15.2],["South African",7.0,7.0],["South African",7.5,6.4],["South African",18.6,13.3],["South African",29.0,31.3],["South African",12.1,15.5],["Australian",5.5,4.3],["Australian",3.9,22.7],["Australian",2.8,4.1],["Australian",5.2,5.4],["Australian",2.9,5.3],["Australian",14.7,11.2],["Australian",6.8,5.0],["Australian",5.2,8.8],["Australian",17.8,15.6],["Australian",10.0,10.7],["Canadian",4.1,3.0],["Canadian",4.2,4.9],["Canadian",6.1,4.0],["Canadian",14.6,10.5],["Canadian",5.2,7.0],["Canadian",1.9,4.5],["Canadian",12.2,10.3],["Canadian",5.7,4.6],["Canadian",6.5,4.2],["Canadian",14.5,19.6],["US General",18.8,16.1],["US General",5.1,3.3],["US General",14.0,10.5],["US General",16.5,12.3],["US General",4.1,4.1],["US General",14.0,18.4],["US General",6.9,4.7],["US General",3.8,2.4],["US General",5.9,3.1],["US General",6.6,5.5],["US General",9.9,9.3],["US General",7.5,19.4],["US General",12.5,8.3],["US General",11.6,17.4],["US Southern",6.8,5.9],["US Southern",3.8,1.5],["US Southern",14.5,14.9],["US Southern",6.7,6.4],["US Southern",13.1,19.7],["US Southern",8.2,16.9],["US Southern",6.0,6.2],["US Southern",13.9,4.5],["US Southern",9.8,9.3],["US Southern",9.9,6.6],["US African American",3.3,2.5],["US African American",16.9,13.5],["US African American",9.8,6.3],["US African American",6.6,5.8],["US African American",5.1,4.4],["US African American",7.4,9.4],["US African American",9.1,11.2],["US African American",21.8,15.9],["US African American",7.6,7.2],["US African American",9.6,14.9]],"edacc":[["Southern British English",15.6],["Southern British English",26.6],["Southern British English",8.7],["Southern British English",28.1],["Southern British English",15.9],["Nigerian English",18.5],["Nigerian English",16.4],["Nigerian English",21.7],["Nigerian English",17.4],["Nigerian English",32.2],["Indian English",12.8],["Indian English",22.6],["Indian English",22.7],["Indian English",22.8],["Indian English",4.2],["Vietnamese",40.4],["Vietnamese",17.6],["Vietnamese",19.8],["Vietnamese",41.4],["Vietnamese",27.3],["Spanish",13.0],["Spanish",19.0],["Spanish",12.5],["Spanish",26.2],["Spanish",11.4],["Italian",9.6],["Italian",9.7],["Italian",7.0],["Italian",12.6],["Italian",10.1],["Jamaican English",23.5],["Jamaican English",59.5],["Jamaican English",19.3],["Jamaican English",10.6],["Jamaican English",9.3]],"primock":[[12.3,10.6],[17.9,16.1],[15.7,15.3],[27.3,25.3],[12.1,9.8],[17.2,13.0],[25.5,13.9],[22.7,20.0],[20.8,9.7],[16.7,11.0],[9.7,8.4],[10.6,11.6],[11.1,7.9],[14.0,8.6],[21.0,17.5],[23.3,21.3],[28.7,22.3],[19.0,16.7],[20.3,16.7],[8.5,5.3],[18.9,13.9],[15.2,13.6],[11.5,9.0],[12.5,12.8],[11.6,10.4],[17.2,12.3],[25.7,24.3],[23.1,21.3],[20.3,16.7],[13.9,10.2],[21.1,20.1],[26.4,27.8],[21.8,18.0],[7.1,6.3],[14.0,15.1],[26.7,22.7],[17.0,15.4],[11.4,12.4],[12.2,12.4],[17.2,13.2],[8.8,7.8],[19.2,16.9],[14.3,9.7],[11.8,13.0],[11.7,9.2],[15.0,11.7],[21.8,14.1],[10.9,7.2],[38.1,32.7],[19.3,18.6],[21.5,16.9],[12.6,13.8],[21.3,18.4],[19.9,17.3],[21.3,16.0],[7.9,6.4],[14.9,9.9]]};
 $$('#ref [data-cnt]').forEach(el=>{if(still)return;const n=+el.dataset.cnt,dec=(el.dataset.cnt.split('.')[1]||'').length,put=v=>el.textContent=(el.dataset.pre||'')+v.toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec})+(el.dataset.unit||'');put(0);
-  const o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();const t0=performance.now();(function f(t){const q=ease(clamp((t-t0)/1500));put(n*q);if(q<1)requestAnimationFrame(f);})(t0);},{threshold:.3});o.observe(el);});
+  const o=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;o.disconnect();const t0=performance.now();(function f(t){const q=ease(clamp((t-t0)/900));put(n*q);if(q<1)requestAnimationFrame(f);})(t0);},{threshold:0});o.observe(el);});
 const clipV=$$('#hear .pb').map(b=>{const e=ENV[b.dataset.clip]||[],w=$('.wave',b);w.innerHTML=e.map((h,i)=>`<i style="--h:${h};--n:${i}"></i>`).join('');const v={el:b,env:[],letters:[],audio:null};voices.push(v);b.addEventListener('click',()=>play(v));v.bars=[...w.children];return v;});
 {const W=1000,H=460,L=150,R=150,T=26,B=44,y=v=>T+(1-v/40)*(H-T-B);let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Error rate for each of 57 patients, small model to larger model">`;
  for(let v=0;v<=40;v+=10)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L-12}" y="${y(v)+4}" text-anchor="end">${v}%</text>`;
  s+=`<text x="${L}" y="${H-10}" text-anchor="middle">Small model</text><text x="${W-R}" y="${H-10}" text-anchor="middle">Larger model</text>`;
- SD.primock.forEach((p,i)=>{s+=`<line pathLength="1" class="sl${p[1]>p[0]?' worse':''}" x1="${L}" y1="${y(p[0])}" x2="${W-R}" y2="${y(p[1])}" style="transition-delay:${i*22}ms,0s,0s"><title>Patient ${i+1}: ${p[0]}% to ${p[1]}%</title></line>`;});
- s+=`<line pathLength="1" class="sl mean" x1="${L}" y1="${y(17.4)}" x2="${W-R}" y2="${y(14.5)}" style="transition-delay:1.4s,0s,0s"/><text class="mt" x="${W-R+12}" y="${y(14.5)+4}">mean 14.5%</text><text class="mt" x="${L-12}" y="${y(17.4)+4}" text-anchor="end">mean 17.4%</text></svg>`;$('#slope').innerHTML=s;}
+ SD.primock.forEach((p,i)=>{s+=`<line pathLength="1" class="sl${p[1]>p[0]?' worse':''}" x1="${L}" y1="${y(p[0])}" x2="${W-R}" y2="${y(p[1])}" style="transition-delay:${i*8}ms,0s,0s"><title>Patient ${i+1}: ${p[0]}% to ${p[1]}%</title></line>`;});
+ s+=`<line pathLength="1" class="sl mean" x1="${L}" y1="${y(17.4)}" x2="${W-R}" y2="${y(14.5)}" style="transition-delay:.5s,0s,0s"/><text class="mt" x="${W-R+12}" y="${y(14.5)+4}">mean 14.5%</text><text class="mt" x="${L-12}" y="${y(17.4)+4}" text-anchor="end">mean 17.4%</text></svg>`;$('#slope').innerHTML=s;}
 function dotPlot(set){const g={};SD[set].forEach(r=>(g[r[0]]=g[r[0]]||[]).push(r[1]));const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,ns=Object.keys(g).sort((a,b)=>mean(g[a])-mean(g[b])),W=1000,rh=38,L=230,R=20,T=34,H=T+20+ns.length*rh,x=v=>L+Math.min(v,50)/50*(W-L-R);
  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Word error rate for each speaker, by accent group">`;for(let v=0;v<=50;v+=10)s+=`<line class="gl" x1="${x(v)}" x2="${x(v)}" y1="${T-10}" y2="${H-10}"/><text class="ax" x="${x(v)}" y="${T-18}" text-anchor="middle">${v}%</text>`;
- ns.forEach((n,i)=>{const yy=T+i*rh+rh/2;s+=`<g class="${/British/.test(n)?'gb':''}"><text x="${L-16}" y="${yy+4}" text-anchor="end">${n} (${g[n].length})</text>`;g[n].forEach((v,j)=>{s+=`<circle class="dot" cx="${x(v).toFixed(1)}" cy="${(yy+((j*7919)%11-5)*1.5).toFixed(1)}" r="6" style="--d:${(i*5+j)*12}ms"><title>${n}: ${v}%${v>50?' (off scale)':''}</title></circle>`;});const m=x(mean(g[n]));s+=`<line class="mean" x1="${m}" x2="${m}" y1="${yy-13}" y2="${yy+13}"/></g>`;});$('#dots').innerHTML=s+'</svg>';}
+ ns.forEach((n,i)=>{const yy=T+i*rh+rh/2;s+=`<g class="${/British/.test(n)?'gb':''}"><text x="${L-16}" y="${yy+4}" text-anchor="end">${n} (${g[n].length})</text>`;g[n].forEach((v,j)=>{s+=`<circle class="dot" cx="${x(v).toFixed(1)}" cy="${(yy+((j*7919)%11-5)*1.5).toFixed(1)}" r="6" style="--d:${(i*3+j)*7}ms"><title>${n}: ${v}%${v>50?' (off scale)':''}</title></circle>`;});const m=x(mean(g[n]));s+=`<line class="mean" x1="${m}" x2="${m}" y1="${yy-13}" y2="${yy+13}"/></g>`;});$('#dots').innerHTML=s+'</svg>';}
 {const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();dotPlot('apptek');}},{threshold:0});$('#dots').style.minHeight='300px';o.observe($('#dots'));$$('#dotset button').forEach(b=>{b.setAttribute('aria-pressed',b.classList.contains('on'));b.addEventListener('click',()=>{$$('#dotset button').forEach(q=>{q.classList.toggle('on',q===b);q.setAttribute('aria-pressed',q===b);});dotPlot(b.dataset.set);});});}
 /* roadmap: put the heading and the steps on one stage */
 const rs=$('#roadmap'),rst=document.createElement('div'),rball=document.createElement('i');rst.className='rmst';rst.append(...rs.childNodes);rs.append(rst);rball.className='rb';$('ol.path',rst).append(rball);
@@ -1207,16 +1245,15 @@ function settle(){ bigs.forEach(b=>{b._done=1;const n=+b.dataset.n,dec=+b.datase
 buildLine();addEventListener('resize',()=>{buildLine();if(still)settle();});if(still)settle();
 function motion(){ clipV.forEach(v=>{const a=v.audio,q=a&&a.duration?a.currentTime/a.duration*v.bars.length:0;if(!!a!==v.el.classList.contains('on')){v.el.classList.toggle('on',!!a);v.el.setAttribute('aria-pressed',!!a);}if(q||v._q){v._q=q;v.bars.forEach((b,i)=>b.classList.toggle('p',i<q));}});
   if(still)return;roadmap();
-  const how=$('#how ol.path');if(how&&seen.has('how')){const p=vis(how,80),stops=$$('.stop',how);stops.forEach((s,i)=>s.style.setProperty('--w',ease(k(p,.1+i*.14,.3+i*.14)).toFixed(3)));
-    const f=k(p,.12,.78)*3.999,n=Math.floor(f),fr=f-n,hop=n<3&&fr>.6?(fr-.6)/.4:0,R=how.getBoundingClientRect(),a=stops[n].getBoundingClientRect(),d=stops[Math.min(3,n+1)].getBoundingClientRect(),b=how._ball;
-    const x=lerp(a.left+28,d.left+28,inout(hop))-R.left,y=-Math.sin(hop*Math.PI)*46-Math.abs(Math.sin(fr*Math.PI*2))*(hop?0:10)-b.offsetHeight-6;b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;b.style.opacity=p>.1&&p<.95?1:0;}
+  const how=$('#how ol.path');if(how&&seen.has('how')){const p=vis(how,80),stops=$$('.stop',how),q=stops.map(s=>s.getBoundingClientRect()),vh1=innerHeight,one=Math.abs(q[0].left-q[1].left)<4;stops.forEach((s,i)=>s.style.setProperty('--w',ease(one?clamp((vh1*.97-q[i].top)/(vh1*.25)):k(p,.04+i*.07,.2+i*.07)).toFixed(3)));
+    let f=k(p,.08,.6)*3.999,n=Math.floor(f),fr=f-n,hop=n<3&&fr>.6?(fr-.6)/.4:0;if(one){n=0;q.forEach((r,i)=>{if(r.top<vh1*.62)n=i;});hop=n<3?clamp((vh1*.8-q[n+1].top)/(vh1*.18)):0;fr=0;}const R=how.getBoundingClientRect(),a=q[n],d=q[Math.min(3,n+1)],b=how._ball;
+    const x=lerp(a.left+28,d.left+28,inout(hop))-R.left,y=lerp(a.top,d.top,inout(hop))-R.top-Math.sin(hop*Math.PI)*46-Math.abs(Math.sin(fr*Math.PI*2))*(hop?0:10)-b.offsetHeight-6;b.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;b.style.opacity=p>.05&&p<.97?1:0;}
   const qs=$('#research .qs');if(qs&&innerWidth>820&&seen.has('research')){const sec=$('#research'),r=sec.getBoundingClientRect(),travel=sec.offsetHeight-innerHeight,p=clamp(-r.top/Math.max(1,travel)),cards=$$('.q',qs),roll=$$('.roll span',qs);
     const stage=p<.36?0:p<.7?1:2;cards.forEach((c,i)=>{const t=i===0?1:ease(k(p,i===1?.2:.54,i===1?.36:.7));const behind=i<stage?Math.min(1,(stage-i)):0;c.style.transform=`translateY(${((1-t)*110).toFixed(2)}vh) translateY(${(-behind*14).toFixed(1)}px) scale(${(1-behind*.05).toFixed(3)})`;c.style.opacity=t>0?1-behind*.35:0;c.style.zIndex=i;});
     roll.forEach((s,i)=>{s.classList.toggle('on',i===stage);s.classList.toggle('gone',i<stage);});}
-  if(seen.has('archive'))$$('#archive .strip-view').forEach((v,i)=>{const t=$('.track',v);if(!t)return;const p=vis(v),w=t.scrollWidth-v.clientWidth;t.style.transform=`translateX(${(i?-(1-p)*w:-p*w).toFixed(1)}px)`;});
-  const bd=$('#boundary');if(bd&&seen.has('boundary')){const p=vis(bd,120),ws=$$('.card p .wd',bd),n=ws.length;ws.forEach((w,i)=>{const t=p*1.15-i/n;w.classList.toggle('lit',t>0&&t<.18);w.classList.toggle('done',t>=.18);});}
+  const bd=$('#boundary');if(bd&&seen.has('boundary')){const p=clamp((innerHeight*.95-$('.card',bd).getBoundingClientRect().top)/(innerHeight*.45)),ws=$$('.card p .wd',bd),n=ws.length;ws.forEach((w,i)=>{const t=p*1.15-i/n;w.classList.toggle('lit',t>0&&t<.18);w.classList.toggle('done',t>=.18);});}
   if(seen.has('benchmark'))bigs.forEach(b=>{if(b._done)return;const r=b.getBoundingClientRect();if(r.top<innerHeight*.9){b._done=1;const n=+b.dataset.n,dec=+b.dataset.dec,t0=performance.now();(function f(t){const q=ease(clamp((t-t0)/1400)),v=n*q;b.textContent=b.dataset.pre+v.toLocaleString('en-GB',{minimumFractionDigits:dec,maximumFractionDigits:dec})+b.dataset.unit;if(q<1)requestAnimationFrame(f);})(t0);}});
-  if(rmLine&&innerWidth<=820&&seen.has('roadmap')){const p=vis(rm,120),L=rmLine.len*ease(p);rmLine.l.style.strokeDashoffset=rmLine.len-L;
+  if(rmLine&&innerWidth<=820&&seen.has('roadmap')){const rr=rm.getBoundingClientRect(),p=clamp((innerHeight*.86-rr.top)/rr.height),L=rmLine.len*p;rmLine.l.style.strokeDashoffset=rmLine.len-L;
     rmLine.nodes.forEach((c,i)=>c.classList.toggle('on',L>=ptLen(i)));}
 }
 const _plen=[];function ptLen(i){if(_plen[i]==null){const l=rmLine.l,n=rmLine.len;let lo=0,hi=n;const [x,y]=rmLine.pts[i];for(let s=0;s<22;s++){const m=(lo+hi)/2,q=l.getPointAtLength(m);if(Math.hypot(q.x-x,q.y-y)<2||s===21){_plen[i]=m;break;}if(q.y<y||(q.y===y&&q.x<x))lo=m;else hi=m;}if(_plen[i]==null)_plen[i]=n*i/(rmLine.pts.length-1);}return _plen[i];}
@@ -1276,9 +1313,9 @@ function frame(t){ tick++;sy=still||Math.abs(scrollY-sy)<.4?scrollY:sy+(scrollY-
   if(!away||reading===false){const y=clamp(sy,0,total-.5); let i=N-1; while(i>0&&starts[i]>y)i--;
   const L=lens[i]*vh,W=i<N-1?WIPE*vh:0,local=y-starts[i],p0=clamp(local/(L-W)),w=W?clamp((local-(L-W))/W):0;
   /* a room holds its final state once reached, so a fast scroller still sees the end of every room */
-  for(let j=0;j<i;j++)S[j]._done=true; if(p0>=1)S[i]._done=true; const p=S[i]._done?1:p0;
+  for(let j=0;j<i;j++)S[j]._done=true; if(p0>=1)S[i]._done=true; const p=S[i]._done?1:clamp(p0/.8);
   if(i!==cur){cur=i;hush();}
-  S.forEach((s,j)=>{s.classList.toggle('cur',j===i);s.classList.toggle('in',j===i);s.classList.toggle('next',j===i+1&&w>0);});
+  S.forEach((s,j)=>{s.classList.toggle('cur',j===i);s.classList.toggle('in',j===i||(j===i+1&&w>.28));s.classList.toggle('next',j===i+1&&w>0);});
   const el=S[i]; ROOM[el.id]&&ROOM[el.id](p,el);el.style.setProperty('--p',still?1:p.toFixed(3));
   if(el._seed){const o=ORIGIN[el.id]?ORIGIN[el.id]():(el.dataset.o||'50,70').split(',').map((v,n)=>(n&&innerWidth<=820?Math.min(+v,79):+v)/100*(n?innerHeight:innerWidth));
     const sc=back(k(p0,.86,.985));el._seed.style.transform=`translate(${o[0].toFixed(1)}px,${o[1].toFixed(1)}px) scale(${Math.max(0,sc).toFixed(3)})`;
@@ -1286,7 +1323,7 @@ function frame(t){ tick++;sy=still||Math.abs(scrollY-sy)<.4?scrollY:sy+(scrollY-
   const f=w>.5?i+1:i; if(f!==face){face=f;const fe=S[f],light=fe._light;hud.classList.toggle('light',light);rail.classList.toggle('light',light);crumb.innerHTML='<b>##</b>'+fe.dataset.t;
     const dot=fe._dot;cursor.style.setProperty('--dot',dot);prog.style.setProperty('--dot',dot);[...rail.children].forEach((b,j)=>b.classList.toggle('on',j===f));}
   document.body.classList.toggle('end',face===N-1);}
-  prog.style.transform=`scaleX(${(scrollY/Math.max(1,docH-innerHeight)).toFixed(4)})`; cue.style.opacity=scrollY<30?1:0;
+  prog.style.transform=`scaleX(${(scrollY/Math.max(1,docH-innerHeight)).toFixed(4)})`; if(scrollY!==cue._y){cue._y=scrollY;cue._t=performance.now();}const first=scrollY<30,rest=!first&&!away&&face<N-1&&face!==7&&!(face===8&&innerWidth<=820)&&!watching&&!nowPlaying&&performance.now()-cue._t>3500;if((first||rest)!==cue._on||rest!==cue._r){cue._on=first||rest;if(cue._on)cue.classList.toggle('again',rest);cue._r=rest;cue.classList.toggle('show',cue._on);}
   if(scrollY>total-innerHeight)motion();const over=Math.max(0,scrollY-total);stageEl.style.transform=over?`translateY(${-over.toFixed(1)}px)`:'';document.body.classList.toggle('at0',face===0&&!over);document.body.classList.toggle('past',!(face===0&&!over));
   const rd=scrollY>total+innerHeight*.5;if(rd!==reading){reading=rd;refIdx=-1;document.body.classList.toggle('reading',rd);if(!rd)face=-1;}
   if(rd){let r=0;refSecs.forEach((s,j)=>{if(s.getBoundingClientRect().top<innerHeight*.45)r=j;});if(r!==refIdx||crumb.textContent!=='##'+refSecs[r].dataset.n){refIdx=r;const sec=refSecs[r],lightWall=sec.dataset.mv==='D';hud.classList.toggle('light',!lightWall);crumb.innerHTML='<b>##</b>'+sec.dataset.n;cursor.style.setProperty('--dot',getComputedStyle(document.documentElement).getPropertyValue('--lead'));prog.style.setProperty('--dot',sec.style.getPropertyValue('--ra'));
@@ -1305,6 +1342,7 @@ index.setAttribute('inert','');
 $('#idx').onclick=()=>toggle(true);$('#idxx').onclick=()=>toggle(false);$('#home').onclick=e=>{e.preventDefault();goto(0,0);};
 let watching=false,last=0;const wb=$('#watch');
 function stopWatch(){watching=false;wb.lastChild.textContent='watch';wb.setAttribute('aria-pressed','false');}
+cue.addEventListener('click',()=>goto(Math.min(N-1,face+1),.4));
 wb.onclick=()=>{watching=!watching;wb.lastChild.textContent=watching?'pause':'watch';wb.setAttribute('aria-pressed',watching);last=0;if(watching)requestAnimationFrame(function w(t){if(!watching)return;const d=Math.min(50,last?t-last:16);last=t;scrollBy(0,d*.3);if(scrollY>=total-2)stopWatch();else requestAnimationFrame(w);});};
 ['wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(watching)stopWatch();},{passive:true}));
 addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false);if(document.body.classList.contains('reading'))return;if(e.target.closest&&e.target.closest('input,textarea,select,summary'))return;
