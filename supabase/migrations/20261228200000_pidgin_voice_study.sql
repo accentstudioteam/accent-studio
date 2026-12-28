@@ -159,7 +159,7 @@ begin
     partner := case when c.a_id = p.id then c.b_id else c.a_id end;
     scenes := (select jsonb_agg(jsonb_build_object('id', s.id, 'scene_no', s.scene_no, 'scene_seconds', s.scene_seconds, 'started_at', s.started_at, 'ended_at', s.ended_at,
         'end_reason', s.end_reason, 'connected_seconds', s.connected_seconds, 'my_role', case when s.customer = side then 'customer' else 'agent' end,
-        'card', study_card_for(s.card_id, s.customer = side),
+        'card', study_card_for(s.card_id, s.customer = side, p.is_test),
         'segments', (select coalesce(jsonb_agg(jsonb_build_object('seq', g.seq, 'received', g.received_at is not null) order by g.seq), '[]'::jsonb) from study_segments g where g.scene_id = s.id and g.participant_id = p.id))
       order by s.scene_no) from study_scenes s where s.call_id = c.id);
   end if;
@@ -399,3 +399,57 @@ begin
 end $$;
 revoke all on function public.study_sweep() from public, anon, authenticated;
 select cron.schedule('study-sweep', '* * * * *', $$select public.study_sweep()$$);
+
+-- Props for the study scenes: records the company side can open (a customer record, a price list), cue cards that
+-- arrive for one side at a set moment, and events both see. Drafted by the model that writes the cards, reviewed
+-- by staff. The rally cards themselves are untouched.
+create table public.study_card_props (
+  card_id uuid primary key references public.scenario_cards(id) on delete cascade,
+  props jsonb not null default '{}'::jsonb,
+  status text not null default 'draft' check (status in ('draft', 'approved', 'rejected')),
+  model text, created_at timestamptz not null default now(), updated_at timestamptz not null default now(), approved_at timestamptz, approved_by uuid
+);
+alter table public.study_card_props enable row level security;
+revoke all on public.study_card_props from public, anon, authenticated;
+
+create or replace function public.study_props_save(p_card uuid, p_props jsonb, p_model text) returns void language sql security definer set search_path = public as $$
+  insert into study_card_props (card_id, props, model) values (p_card, replace(replace(p_props::text, ' — ', ', '), '—', ',')::jsonb, p_model)
+    on conflict (card_id) do update set props = excluded.props, model = excluded.model, status = 'draft', updated_at = now(), approved_at = null, approved_by = null;
+$$;
+
+drop function if exists public.study_card_for(uuid, boolean);
+-- One card as the page shows it, with the props for this person's role. Test and host links see draft props;
+-- participants see only approved ones.
+create or replace function public.study_card_for(p_card uuid, p_customer boolean, p_test boolean default true) returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object('title', k.title, 'situation', k.situation,
+    'persona', case when p_customer = (coalesce(e->>'customer', 'a') = 'a') then k.persona_a else k.persona_b end,
+    'partner_persona', case when p_customer = (coalesce(e->>'customer', 'a') = 'a') then k.persona_b else k.persona_a end,
+    'props', case when pr.card_id is null or (pr.status <> 'approved' and not p_test) then null else jsonb_build_object(
+      'records', (select coalesce(jsonb_agg(r), '[]'::jsonb) from jsonb_array_elements(coalesce(pr.props->'records', '[]'::jsonb)) r where r->>'for' = case when p_customer then 'customer' else 'agent' end),
+      'cues', (select coalesce(jsonb_agg(c order by (c->>'at_seconds')::int), '[]'::jsonb) from jsonb_array_elements(coalesce(pr.props->'cues', '[]'::jsonb)) c where (c->>'for') in (case when p_customer then 'customer' else 'agent' end, 'both'))) end)
+  from scenario_cards k
+  left join lateral (select e from jsonb_array_elements(study_setting('cards')) e where (e->>'id')::uuid = k.id limit 1) x on true
+  left join study_card_props pr on pr.card_id = k.id
+  where k.id = p_card;
+$$;
+
+-- Staff: the list for review, and approval.
+create or replace function public.study_admin_props() returns jsonb language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.is_staff() then raise exception 'staff only'; end if;
+  return (select coalesce(jsonb_agg(jsonb_build_object('card_id', k.id, 'title', k.title, 'situation', k.situation, 'persona_a', k.persona_a, 'persona_b', k.persona_b, 'english_note', k.english_note,
+      'customer', coalesce(e->>'customer', 'a'), 'props', pr.props, 'status', pr.status, 'model', pr.model, 'updated_at', pr.updated_at) order by k.title), '[]'::jsonb)
+    from jsonb_array_elements(study_setting('cards')) e join scenario_cards k on k.id = (e->>'id')::uuid left join study_card_props pr on pr.card_id = k.id);
+end $$;
+create or replace function public.study_admin_props_set(p_card uuid, p_status text, p_props jsonb) returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_admin() then raise exception 'admins only'; end if;
+  update study_card_props set status = coalesce(p_status, status), props = coalesce(p_props, props), updated_at = now(),
+    approved_at = case when p_status = 'approved' then now() else approved_at end, approved_by = case when p_status = 'approved' then auth.uid() else approved_by end
+    where card_id = p_card;
+end $$;
+revoke all on function public.study_props_save(uuid, jsonb, text), public.study_card_for(uuid, boolean, boolean), public.study_admin_props(), public.study_admin_props_set(uuid, text, jsonb) from public, anon, authenticated;
+grant execute on function public.study_props_save(uuid, jsonb, text), public.study_card_for(uuid, boolean, boolean) to service_role;
+grant execute on function public.study_admin_props(), public.study_admin_props_set(uuid, text, jsonb) to authenticated, service_role;
+
+-- Part 2 (studio menus, payments, emails, data promises) is in supabase/migrations/20261228220000_pidgin_voice_study_part2.sql

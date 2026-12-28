@@ -31,3 +31,18 @@
 @keyframes studyDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .ankara.study .card ul{list-style:disc;padding-left:20px;margin:6px 0}
 .ankara.study .card li{margin:4px 0;font-size:15.5px;line-height:1.45}
+.ankara.study .tools{margin:12px 0}
+.ankara.study .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ankara.study .sheet-back{position:fixed;inset:0;background:rgba(13,11,8,.55);display:flex;align-items:flex-end;z-index:50}
+.ankara.study .sheet{width:100%;max-height:82vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 28px;animation:studyUp .36s cubic-bezier(.2,.8,.2,1) both}
+@keyframes studyUp{from{transform:translateY(100%)}to{transform:none}}
+.ankara.study .sheet .eyebrow{color:var(--ink);margin-bottom:10px;font-size:13px}
+.ankara.study .sheet .kv{display:block;margin-bottom:16px}
+.ankara.study .sheet .kv-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1.5px solid var(--line-soft);font-size:16px}
+.ankara.study .sheet .kv-row b{text-align:right;font-size:17px}
+.ankara.study .cue-back{position:fixed;inset:0;background:rgba(13,11,8,.35);display:flex;align-items:flex-start;justify-content:center;padding:70px 16px 0;z-index:60}
+.ankara.study .cue{width:100%;max-width:420px;padding:18px;animation:studyDrop .55s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes studyDrop{from{transform:translateY(-48px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+.ankara.study .cue .eyebrow{color:var(--ink)}
+.ankara.study .cue h3{font-size:24px;margin:4px 0 8px}
+.ankara.study .cue p{font-size:17px;line-height:1.45;margin:0 0 14px}

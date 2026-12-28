@@ -472,6 +472,11 @@ function CallScreen({ state, refresh, flags }: { state: StudyState; refresh: () 
   const [notice, setNotice] = useState<string | null>(null);
   const [breakLeft, setBreakLeft] = useState(0);
   const [micLevel, setMicLevel] = useState<(() => number) | null>(null);
+  // The props: records to open and cues that arrive at their moment in the scene.
+  const props = current?.card?.props ?? null;
+  const [openRecord, setOpenRecord] = useState<number | null>(null);
+  const [activeCue, setActiveCue] = useState<number | null>(null);
+  const [seenCues, setSeenCues] = useState<number[]>([]);
   const micRef = useRef<ArenaMic | null>(null);
   const callRef = useRef<ArenaCall | null>(null);
   const recRef = useRef<SegmentRecorder | null>(null);
@@ -689,13 +694,24 @@ function CallScreen({ state, refresh, flags }: { state: StudyState; refresh: () 
     await refresh();
   };
 
-  const remaining = (() => {
-    if (!current) return 0;
-    if (!tick || !tick.started_at) return current.scene_seconds;
+  const connectedNow = (() => {
+    if (!tick || !tick.started_at) return 0;
     let c = Number(tick.connected_seconds);
     if (!tick.ended_at && tick.partner_connected && conn === "connected" && receiving) c += (Date.now() - lastTickAt.current) / 1000;
-    return Math.max(0, tick.scene_seconds - c);
+    return c;
   })();
+  const remaining = current ? (tick && tick.started_at ? Math.max(0, tick.scene_seconds - connectedNow) : current.scene_seconds) : 0;
+  useEffect(() => { setSeenCues([]); setActiveCue(null); setOpenRecord(null); }, [currentId]);
+  // A cue whose moment has come pops up, one at a time. After a refresh, cues older than 25 seconds are listed, not popped.
+  useEffect(() => {
+    if (!props || phase !== "live" || activeCue !== null) return;
+    const i = props.cues.findIndex((c, n) => !seenCues.includes(n) && Number(c.at_seconds) <= connectedNow);
+    if (i < 0) return;
+    if (connectedNow - Number(props.cues[i].at_seconds) > 25) { setSeenCues((s) => [...s, i]); return; }
+    setActiveCue(i);
+    try { navigator.vibrate?.(80); } catch { /* not available */ }
+  });
+  const gotIt = () => { if (activeCue !== null) setSeenCues((s) => (s.includes(activeCue) ? s : [...s, activeCue])); setActiveCue(null); };
   const paused = !!(tick && tick.started_at && !tick.ended_at && (!tick.partner_connected || conn !== "connected" || !receiving));
   const connLabel = conn === "connected" ? (receiving ? "Connected" : "Connected, no sound yet") : conn === "lost" ? "Reconnecting…" : "Connecting…";
   const nextScene = current ? scenes.find((s) => s.scene_no > current.scene_no) : null;
@@ -732,9 +748,40 @@ function CallScreen({ state, refresh, flags }: { state: StudyState; refresh: () 
               <p><b>Your partner:</b> {current.card.partner_persona}</p>
             </div>
           )}
+          {props && props.records.length > 0 && (
+            <div className="tools">
+              <div className="eyebrow">Your tools</div>
+              <div className="btn-row">{props.records.map((r, i) => <button key={i} className="btn btn-gold btn-sm" type="button" onClick={() => setOpenRecord(i)}>{r.open_label}</button>)}</div>
+            </div>
+          )}
+          {props && seenCues.length > 0 && (
+            <div className="tools">
+              <div className="eyebrow">Cues so far</div>
+              <div className="chips">{[...seenCues].sort((a, b) => a - b).map((i) => <button key={i} className="chip chip-cream" type="button" onClick={() => setActiveCue(i)}>{props.cues[i]?.title}</button>)}</div>
+            </div>
+          )}
           <Notice>Do not say real names, account numbers, phone numbers or addresses.</Notice>
           {micLevel && <Meter level={micLevel} />}
         </>
+      )}
+      {openRecord !== null && props?.records[openRecord] && (
+        <div className="sheet-back" onClick={() => setOpenRecord(null)}>
+          <div className="sheet plate" role="dialog" onClick={(e) => e.stopPropagation()}>
+            <div className="eyebrow">{props.records[openRecord].title}</div>
+            <div className="kv">{props.records[openRecord].fields.map((f, i) => <span key={`l${i}`} className="kv-row"><span>{f.label}</span><b>{f.value}</b></span>)}</div>
+            <button className="btn btn-ink btn-block" type="button" onClick={() => setOpenRecord(null)}>Close</button>
+          </div>
+        </div>
+      )}
+      {activeCue !== null && props?.cues[activeCue] && (
+        <div className="cue-back">
+          <div className="cue blk blk-gold" role="dialog">
+            <div className="eyebrow">{props.cues[activeCue].for === "both" ? "Something just happened" : "New for you"}</div>
+            <h3>{props.cues[activeCue].title}</h3>
+            <p>{props.cues[activeCue].text}</p>
+            <button className="btn btn-ink btn-block" type="button" onClick={gotIt}>Got it</button>
+          </div>
+        </div>
       )}
 
       {phase === "break" && (
@@ -828,7 +875,8 @@ function Finish({ state, refresh, onLookAgain, onEditBank, forceDone, onFinishNo
   }
   const confirmed = !!state.bank?.confirmed_at;
   return (
-    <Frame title={confirmed ? "Thank you" : "You are done"} test={p.is_test}>
+    <Frame title={p.stage === "withdrawn" ? "You have withdrawn" : confirmed ? "Thank you" : "You are done"} test={p.is_test}>
+      {p.stage === "withdrawn" && <Notice>We are deleting your recording within 30 days. We still pay you for the minutes recorded.</Notice>}
       <div className="card pad">
         <h3>{safe ? "Your recordings are safely received." : "Saving your recordings"}</h3>
         {!safe && pending !== 0 && <UploadLine upload={upload} onRetry={send} />}
@@ -859,7 +907,39 @@ function Finish({ state, refresh, onLookAgain, onEditBank, forceDone, onFinishNo
       )}
       {!state.bank && <div className="card pad"><p>We do not have your bank details yet.</p><button className="btn btn-mint btn-block" type="button" onClick={onEditBank}>Add bank details</button></div>}
       {confirmed && <div className="card pad"><p>You can close this page. We will email you a receipt when the money has been sent.</p></div>}
+      <Withdraw state={state} refresh={refresh} />
     </Frame>
+  );
+}
+
+/** Withdraw from everything, from licensing only, or from public clips only. The payment is unchanged. */
+function Withdraw({ state, refresh }: { state: StudyState; refresh: () => Promise<void> }) {
+  const [open, setOpen] = useState(false); const [kind, setKind] = useState<"withdraw_all" | "withdraw_licensing" | "withdraw_clips" | null>(null); const [busy, setBusy] = useState(false); const [done, setDone] = useState<string | null>(null); const [err, setErr] = useState<string | null>(null);
+  const p = state.participant;
+  if (p.link_type === "host") return null;
+  const go = async () => {
+    if (!kind) return;
+    setBusy(true); setErr(null);
+    try { await study("withdraw", { kind }); setDone(kind); setOpen(false); await refresh(); } catch { setErr("We could not save that. Please try again."); } finally { setBusy(false); }
+  };
+  return (
+    <div className="card pad">
+      <h3>Changed your mind?</h3>
+      {done === "withdraw_all" && <Notice>You have withdrawn. We will delete your recording within 30 days. We still pay you for the minutes recorded.</Notice>}
+      {done === "withdraw_licensing" && <Notice>Done. We will not license your recording to companies. Your payment is the same.</Notice>}
+      {done === "withdraw_clips" && <Notice>Done. We will not play clips of your voice in public. Your payment is the same.</Notice>}
+      {!done && !open && <><p>You can withdraw from the study, or only from licensing or public clips. Your payment does not change.</p><button className="btn btn-outline btn-block" type="button" onClick={() => setOpen(true)}>Withdraw</button></>}
+      {open && (
+        <div className="stack">
+          {([["withdraw_all", "Withdraw from everything. Delete my recording."], ["withdraw_licensing", "Only licensing to companies. Keep my recording in the study."], ["withdraw_clips", "Only public clips. Keep everything else."]] as const).map(([k, label]) => (
+            <label key={k} className={`tick${kind === k ? " on" : ""}`}><input type="radio" name="withdraw" checked={kind === k} onChange={() => setKind(k)} /><span>{label}</span></label>
+          ))}
+          <button className="btn btn-ink btn-block" type="button" disabled={busy || !kind} onClick={go}>Confirm</button>
+          <button className="btn btn-outline btn-block" type="button" disabled={busy} onClick={() => setOpen(false)}>Keep things as they are</button>
+          {err && <Notice tone="coral">{err}</Notice>}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -896,7 +976,10 @@ export function VoiceStudy() {
   const p = state.participant;
   const host = p.link_type === "host";
   if (p.stage === "declined" || state.consent?.kind === "decline") return <Declined />;
-  if (p.stage === "withdrawn") return <Frame title="You have withdrawn"><div className="card pad"><p>Thank you for taking part. We are deleting your recording.</p></div></Frame>;
+  if (state.link_purpose === "bank" || p.stage === "withdrawn") {
+    if (editBank || (!state.bank && p.stage !== "withdrawn")) return <BankScreen state={state} onDone={async () => { setEditBank(false); await refresh(); }} onCancel={state.bank ? () => setEditBank(false) : undefined} />;
+    return <Finish state={state} refresh={refresh} forceDone onFinishNow={() => undefined} onLookAgain={() => undefined} onEditBank={() => setEditBank(true)} />;
+  }
   if (state.call) return <CallScreen key={state.call.id} state={state} refresh={refresh} flags={flags} />;
   if (!state.consent || state.consent.kind !== "consent") {
     if (!welcomed) return <Welcome state={state} onNext={() => setWelcomed(true)} />;

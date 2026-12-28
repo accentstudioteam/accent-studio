@@ -23,8 +23,11 @@ import { Audit } from "@/routes/Audit";
 import { RallyBoard } from "@/routes/RallyBoard";
 import { LinguistEarnings } from "@/routes/LinguistEarnings";
 import { LinguistGuide, guideSeen } from "@/routes/LinguistGuide";
+import { StudySessions } from "@/routes/StudySessions";
+import { StudyPayments } from "@/routes/StudyPayments";
+import { StudyPrivacy } from "@/routes/StudyPrivacy";
 
-type View = "home" | "settings" | "applications" | "labs" | "visits" | "privacy" | "cards" | "rallies" | "verify" | "audit" | "integrity" | "payouts" | "projects" | "team" | "contributors" | "earnings" | "guide";
+type View = "study" | "study_payments" | "study_privacy" | "home" | "settings" | "applications" | "labs" | "visits" | "privacy" | "cards" | "rallies" | "verify" | "audit" | "integrity" | "payouts" | "projects" | "team" | "contributors" | "earnings" | "guide";
 interface NavState { view: View; sessionId: string | null }
 
 /** The signed-in studio: one shell, a sidebar (or a strip on phones) with what is waiting, and the current screen inside it. */
@@ -91,6 +94,8 @@ export function Studio() {
           { key: "verify", label: "Queue", group: "Cutting Room", count: ov?.cutting_room.queue },
           { key: "audit", label: "Audit", group: "Cutting Room", count: ov?.cutting_room.audit_pending },
           { key: "integrity", label: "Cases", group: "Cutting Room", count: ov?.cutting_room.cases_open, accent: "gold" as const },
+          { key: "study", label: "Sessions", group: "Pidgin study" },
+          ...(admin ? [{ key: "study_payments", label: "Payments", group: "Pidgin study" }, { key: "study_privacy", label: "Privacy", group: "Pidgin study" }] : []),
           { key: "earnings", label: "Earnings", group: "Your work" },
           ...(admin ? [] : [{ key: "guide", label: "Guide", group: "Your work" }]),
         ]
@@ -143,6 +148,15 @@ export function Studio() {
       break;
     case "privacy":
       content = admin ? <PrivacyRequests onBack={back} embedded /> : <Home ov={ov} onGo={go} onRefresh={refresh} />;
+      break;
+    case "study":
+      content = <StudySessions onBack={back} embedded />;
+      break;
+    case "study_payments":
+      content = admin ? <StudyPayments onBack={back} embedded /> : <Home ov={ov} onGo={go} onRefresh={refresh} />;
+      break;
+    case "study_privacy":
+      content = admin ? <StudyPrivacy onBack={back} embedded /> : <Home ov={ov} onGo={go} onRefresh={refresh} />;
       break;
     case "visits":
       content = admin ? <Visits onBack={back} embedded /> : <Home ov={ov} onGo={go} onRefresh={refresh} />;

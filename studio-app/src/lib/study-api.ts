@@ -4,7 +4,10 @@ import { SUPABASE_URL } from "@/lib/supabase";
 
 export const STUDY_URL = `${SUPABASE_URL}/functions/v1/study`;
 
-export interface StudyCard { title: string; situation: string; persona: string; partner_persona: string }
+export interface PropRecord { for: "customer" | "agent"; title: string; open_label: string; fields: { label: string; value: string }[]; english_note?: string }
+export interface PropCue { for: "customer" | "agent" | "both"; at_seconds: number; title: string; text: string; english_note?: string }
+export interface StudyProps { records: PropRecord[]; cues: PropCue[] }
+export interface StudyCard { title: string; situation: string; persona: string; partner_persona: string; props?: StudyProps | null }
 export interface StudyScene {
   id: string; scene_no: number; scene_seconds: number; started_at: string | null; ended_at: string | null; end_reason: string | null;
   connected_seconds: number; my_role: "customer" | "agent"; card: StudyCard | null; segments: { seq: number; received: boolean }[];
@@ -19,6 +22,7 @@ export interface StudyState {
   form: { version: string; text: string; sha256: string } | null;
   config: { scene_seconds: number; break_seconds: number; no_partner_set: boolean };
   server_now: string;
+  link_purpose?: "study" | "bank";
 }
 export interface TickResult {
   started_at: string | null; ended_at: string | null; end_reason: string | null; connected_seconds: number; scene_seconds: number;

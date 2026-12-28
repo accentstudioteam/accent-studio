@@ -124,6 +124,10 @@
       "destination": "/studio"
     },
     {
+      "source": "/voice-study/services",
+      "destination": "/voice-study-services"
+    },
+    {
       "source": "/voice-study",
       "destination": "/studio"
     }

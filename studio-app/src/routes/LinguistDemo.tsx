@@ -7,6 +7,9 @@ import { Audit } from "@/routes/Audit";
 import { Integrity } from "@/routes/Integrity";
 import { CaseNotice } from "@/routes/CaseNotice";
 import { Payouts } from "@/routes/Payouts";
+import { StudySessions } from "@/routes/StudySessions";
+import { StudyPayments } from "@/routes/StudyPayments";
+import { StudyPrivacy } from "@/routes/StudyPrivacy";
 import { Projects } from "@/routes/Projects";
 import { Contributors } from "@/routes/Contributors";
 import { Team } from "@/routes/Team";
@@ -18,9 +21,12 @@ import { demoVerify } from "@/lib/demoVerify";
 import { demoAdmin } from "@/lib/demoAdmin";
 import { overview, type Overview } from "@/lib/admin";
 
-type Tab = "guide" | "home" | "queue" | "audit" | "cases" | "payouts" | "projects" | "contributors" | "team" | "contributor" | "visits" | "privacy";
+type Tab = "study" | "study_payments" | "study_privacy" | "guide" | "home" | "queue" | "audit" | "cases" | "payouts" | "projects" | "contributors" | "team" | "contributor" | "visits" | "privacy";
 
 const NOTE: Record<Tab, string> = {
+  study: "The Pidgin voice study: people, calls with their recordings, and the scene props. Linguists see codes only. These are made up.",
+  study_payments: "Founder view. The study's payments in their groups. Press Payment sent with the bank reference. These are made up.",
+  study_privacy: "Founder view. Deletion dates, withdrawals, complaints, outside services and the study's switches. These are made up.",
   guide: "",
   home: "Founder view. The dashboard: the numbers, what is waiting on someone, and the mail. Linguists see a simpler home with the Cutting Room doors.",
   queue: "",
@@ -72,6 +78,9 @@ export function LinguistDemo() {
     { key: "projects", label: "Projects (founder only)", group: "Founder" },
     { key: "visits", label: "Visits (founder only)", group: "Founder" },
     { key: "privacy", label: "Privacy requests (founder only)", group: "Founder", count: 1, accent: "gold" as const },
+    { key: "study", label: "Sessions", group: "Pidgin study" },
+    { key: "study_payments", label: "Payments (founder only)", group: "Pidgin study" },
+    { key: "study_privacy", label: "Privacy (founder only)", group: "Pidgin study" },
     { key: "contributor", label: "The contributor's view", group: "Other side" },
   ];
   const bench = sid ? <Workbench sessionId={sid} onBack={() => setSid(null)} onCases={() => go("cases")} embedded /> : null;
@@ -106,6 +115,9 @@ export function LinguistDemo() {
           {tab === "team" && <Team onBack={() => go("queue")} embedded />}
           {tab === "visits" && <Visits onBack={() => go("queue")} embedded />}
           {tab === "privacy" && <PrivacyRequests onBack={() => go("queue")} embedded />}
+          {tab === "study" && <StudySessions onBack={() => go("queue")} embedded />}
+          {tab === "study_payments" && <StudyPayments onBack={() => go("queue")} embedded />}
+          {tab === "study_privacy" && <StudyPrivacy onBack={() => go("queue")} embedded />}
           {tab === "contributor" && <CaseNotice onBack={() => go("queue")} embedded />}
         </main>
       </div>
