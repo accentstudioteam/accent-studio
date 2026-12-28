@@ -22,6 +22,7 @@ const staticFiles = [
   "study.html",
   "brand-kit.html",
   "pay.js",
+  "visit.js",
   "robots.txt",
   "sitemap.xml",
   "privacy.html",

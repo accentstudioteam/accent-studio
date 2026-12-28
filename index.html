@@ -1374,7 +1374,7 @@ h2 .it{font-style:italic;color:var(--acc);font-weight:700}
 
 <!-- COOKIE -->
 <div class="cc" id="cc" role="dialog" aria-label="Cookie notice">
-  <p>We use minimal cookies: one preference plus optional, privacy preserving analytics. No cross site trackers. <a href="cookies.html">Cookie policy</a></p>
+  <p>If you accept, we record your visit: the pages and sections you read, how long you stay, your country and whether you come back. We never record your name. No cross site trackers. <a href="cookies.html">Cookie policy</a></p>
   <div class="btns">
     <button class="min" id="ccMin">Essential only</button>
     <button class="ok" id="ccOk">Accept all</button>
@@ -1531,9 +1531,9 @@ renderScene('bank');
 /* cookie banner */
 var cc=document.getElementById('cc');
 try{
-  if(!localStorage.getItem('as-consent')){setTimeout(function(){cc.classList.add('show');},1400);}
+  if(!localStorage.getItem('as-consent')||(localStorage.getItem('as-consent')==='all'&&localStorage.getItem('as-consent-notice')!=='2')){setTimeout(function(){cc.classList.add('show');},1400);}
 }catch(e){}
-function setConsent(v){try{localStorage.setItem('as-consent',v);}catch(e){}cc.classList.remove('show');}
+function setConsent(v){try{localStorage.setItem('as-consent',v);localStorage.setItem('as-consent-notice','2');}catch(e){}cc.classList.remove('show');dispatchEvent(new Event('as-consent'));}
 document.getElementById('ccOk').addEventListener('click',function(){setConsent('all');});
 document.getElementById('ccMin').addEventListener('click',function(){setConsent('essential');});
 })();
@@ -1960,6 +1960,7 @@ all(document,'.ank .ank-prompt').forEach(buildPrompt);
 })();
 })();
 </script>
+<script src="/visit.js" data-page="home" defer></script>
 <script src="pay.js"></script>
 <script>
 (function(){

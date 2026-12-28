@@ -680,7 +680,7 @@ body.still #ref .db,body.still #ref .wave i{transform:none}body.still #ref .sg{c
 <i class="cursor" id="cursor" aria-hidden="true"></i>
 
 <div class="cc" id="cc" role="dialog" aria-label="Cookie notice">
-  <p>We use minimal cookies: one preference plus optional, privacy preserving analytics. No cross site trackers. <a href="/cookies">Cookie policy</a></p>
+  <p>If you accept, we record your visit: the pages and sections you read, how long you stay, your country and whether you come back. We never record your name. No cross site trackers. <a href="/cookies">Cookie policy</a></p>
   <div class="btns">
     <button class="btn btn-ink" type="button" id="ccMin"><span class="t">Essential only</span></button>
     <button class="btn btn-lead" type="button" id="ccOk"><span class="t">Accept all</span></button>
@@ -1352,12 +1352,13 @@ window.__at=(id,p)=>{const i=S.findIndex(s=>s.id===id);scrollTo(0,starts[i]+(len
 window.__wipe=(id,w)=>{const i=S.findIndex(s=>s.id===id);scrollTo(0,starts[i]+(lens[i]-WIPE)*vh+WIPE*vh*w);};
 addEventListener('load',()=>setTimeout(()=>['corridor','pharmacy','street'].forEach(n=>{new Image().src='/brand/photos/bank-'+n+'.webp';}),1500));
 (function(){var cc=document.getElementById('cc');
-  try{if(!localStorage.getItem('as-consent')){setTimeout(function(){cc.classList.add('show');},1400);}}catch(e){}
-  function setConsent(v){try{localStorage.setItem('as-consent',v);}catch(e){}cc.classList.remove('show');}
+  try{if(!localStorage.getItem('as-consent')||(localStorage.getItem('as-consent')==='all'&&localStorage.getItem('as-consent-notice')!=='2')){setTimeout(function(){cc.classList.add('show');},1400);}}catch(e){}
+  function setConsent(v){try{localStorage.setItem('as-consent',v);localStorage.setItem('as-consent-notice','2');}catch(e){}cc.classList.remove('show');dispatchEvent(new Event('as-consent'));}
   document.getElementById('ccOk').addEventListener('click',function(){setConsent('all');});
   document.getElementById('ccMin').addEventListener('click',function(){setConsent('essential');});
 
   })();
 </script>
+<script src="/visit.js" data-page="bank" defer></script>
 </body>
 </html>

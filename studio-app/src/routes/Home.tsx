@@ -148,6 +148,7 @@ export function Home({ ov, onGo, onRefresh, asAdmin }: Props) {
             <div className="btn-row" style={{ flexWrap: "wrap" }}>
               <button className="pill ghost auto" onClick={() => onGo("team")}>Team</button>
               <button className="pill ghost auto" onClick={() => onGo("cards")}>Card library</button>
+              <button className="pill ghost auto" onClick={() => onGo("visits")}>Website visits</button>
               <button className="pill ghost auto" onClick={() => onGo("projects")}>Projects</button>
               <button className="pill ghost auto" onClick={() => onGo("settings")}>Settings</button>
             </div>

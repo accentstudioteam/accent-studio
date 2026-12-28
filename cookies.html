@@ -46,9 +46,9 @@ button.reset:hover{background:var(--acc-b)}
 <main class="wrap">
   <div class="eyebrow">Legal</div>
   <h1>Cookie Policy</h1>
-  <p class="meta">Last updated: 2026-08-30 · Version 1.0</p>
+  <p class="meta">Last updated: [DATE] · Version 1.1</p>
 
-  <div class="callout"><b>Short version.</b> We use one functional preference (your theme choice) and one privacy-preserving analytics cookie. We do not use advertising cookies or cross-site trackers. You can reject non-essential cookies from the banner shown on first visit, or reset your choice at the bottom of this page.</div>
+  <div class="callout"><b>Short version.</b> We use one functional preference (your theme choice) and one optional record of your visits, which we keep only if you press "Accept all". We do not use advertising cookies or cross-site trackers. You can reject non-essential cookies from the banner shown on first visit, or reset your choice at the bottom of this page.</div>
 
   <h2>1 · What is a cookie</h2>
   <p>A cookie is a small text file a website places in your browser. Some cookies are essential for the site to work; others help us understand how the site is used, or remember preferences you've set. We take the minimum-footprint approach.</p>
@@ -58,8 +58,8 @@ button.reset:hover{background:var(--acc-b)}
     <thead><tr><th>Name</th><th>Purpose</th><th>Duration</th><th>Category</th></tr></thead>
     <tbody>
       <tr><td>as-theme</td><td>Remembers whether you chose the light or dark theme</td><td>1 year (localStorage)</td><td>Essential (functional)</td></tr>
-      <tr><td>as-cookie-consent</td><td>Records your response to the cookie banner so we don't nag you again</td><td>1 year (localStorage)</td><td>Essential</td></tr>
-      <tr><td>_pk_id (Plausible / PostHog · when enabled)</td><td>Anonymous, aggregated site analytics — pages viewed, referrer, approximate country. No cross-site tracking.</td><td>Session or 30 days depending on tool</td><td>Analytics (opt-in)</td></tr>
+      <tr><td>as-consent, as-consent-notice</td><td>Records your response to the cookie banner so we don't nag you again</td><td>1 year (localStorage)</td><td>Essential</td></tr>
+      <tr><td>as-visitor, as-visit</td><td>A random number that lets us recognise the same browser when it comes back, and group the pages of one visit. No cross-site tracking.</td><td>Until you reset your choice or clear your browser (localStorage). We delete each visit after 90 days.</td><td>Analytics (opt-in)</td></tr>
     </tbody>
   </table></div>
 
@@ -72,11 +72,11 @@ button.reset:hover{background:var(--acc-b)}
   </ul>
 
   <h2>4 · Your choice</h2>
-  <p>On your first visit we show a cookie banner with two clear options: <b>Accept all</b> or <b>Essential only</b>. Selecting "Essential only" disables analytics; you can still fully use the site.</p>
+  <p>On your first visit we show a cookie banner with two clear options: <b>Accept all</b> or <b>Essential only</b>. If you choose "Accept all", we record the pages and sections you open, how long you spend on them, whether you play a clip, use the calculator, open a PDF or send a form, your country, your type of device, the site you came from and how many times you have visited. The record does not hold your name, your email, your IP address or anything you type. Selecting "Essential only" means we record none of this; you can still fully use the site.</p>
 
   <h2>5 · Reset your choice</h2>
-  <p>If you'd like to change your mind, click below to clear your saved preference. You'll see the banner again on your next visit.</p>
-  <button class="reset" onclick="try{localStorage.removeItem('as-cookie-consent');alert('Cookie preference cleared. Reload the page to see the banner again.');}catch(e){alert('Could not access browser storage.');}">Reset cookie preference</button>
+  <p>If you'd like to change your mind, click below to clear your saved preference and delete the visits recorded under this browser. You'll see the banner again on your next visit.</p>
+  <button class="reset" onclick="try{localStorage.getItem('as-visitor')&&fetch('https://uazcoxinsnkjjogfovlg.supabase.co/functions/v1/visit',{method:'POST',body:JSON.stringify({forget:localStorage.getItem('as-visitor')}),keepalive:true});['as-consent','as-consent-notice','as-visitor','as-visit'].forEach(function(k){localStorage.removeItem(k);});alert('Your choice is cleared and we have asked our server to delete your visits. The banner will show again on your next visit.');}catch(e){alert('Could not access browser storage.');}">Reset cookie preference</button>
 
   <h2>6 · Contact</h2>
   <p><a href="mailto:privacy@accentstudio.io">privacy@accentstudio.io</a></p>

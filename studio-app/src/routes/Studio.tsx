@@ -7,6 +7,8 @@ import { Home } from "@/routes/Home";
 import { Settings } from "@/routes/Settings";
 import { Applications } from "@/routes/Applications";
 import { LabInquiries } from "@/routes/LabInquiries";
+import { Visits } from "@/routes/Visits";
+import { markOwnBrowser } from "@/lib/visits";
 import { Cards } from "@/routes/Cards";
 import { Verify } from "@/routes/Verify";
 import { Workbench } from "@/routes/Workbench";
@@ -20,7 +22,7 @@ import { RallyBoard } from "@/routes/RallyBoard";
 import { LinguistEarnings } from "@/routes/LinguistEarnings";
 import { LinguistGuide, guideSeen } from "@/routes/LinguistGuide";
 
-type View = "home" | "settings" | "applications" | "labs" | "cards" | "rallies" | "verify" | "audit" | "integrity" | "payouts" | "projects" | "team" | "contributors" | "earnings" | "guide";
+type View = "home" | "settings" | "applications" | "labs" | "visits" | "cards" | "rallies" | "verify" | "audit" | "integrity" | "payouts" | "projects" | "team" | "contributors" | "earnings" | "guide";
 interface NavState { view: View; sessionId: string | null }
 
 /** The signed-in studio: one shell, a sidebar (or a strip on phones) with what is waiting, and the current screen inside it. */
@@ -31,6 +33,7 @@ export function Studio() {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [ov, setOv] = useState<Overview | null>(null);
   const admin = !!profile?.is_admin;
+  useEffect(() => { if (admin) markOwnBrowser(); }, [admin]);
   const staff = admin || !!profile?.is_linguist;
 
   // --- Browser-history integration so the OS back button navigates within the app ---
@@ -97,6 +100,7 @@ export function Studio() {
           { key: "projects", label: "Projects", group: "Labs", count: ov?.labs.deliveries_ready },
           { key: "labs", label: "Lab inquiries", group: "Labs", count: ov?.labs.inquiries_new },
           { key: "cards", label: "Cards", group: "Labs" },
+          { key: "visits", label: "Visits", group: "Website" },
         ]
       : []),
     { key: "settings", label: "Settings", group: "You" },
@@ -131,6 +135,9 @@ export function Studio() {
       break;
     case "labs":
       content = <LabInquiries onBack={back} />;
+      break;
+    case "visits":
+      content = admin ? <Visits onBack={back} embedded /> : <Home ov={ov} onGo={go} onRefresh={refresh} />;
       break;
     case "cards":
       content = <Cards onBack={back} />;
