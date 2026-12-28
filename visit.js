@@ -1,7 +1,7 @@
 /* Counts a visit, only for people who pressed "Accept all" on the current notice.
    It keeps a random number in this browser. It never reads a name, an email or anything typed. */
 (function(){
-  var URL_='https://uazcoxinsnkjjogfovlg.supabase.co/functions/v1/visit',NOTICE='2';
+  var URL_='/api/visit',NOTICE='2';
   var page=document.documentElement.dataset.visit||(document.currentScript&&document.currentScript.dataset.page);
   if(!page)return;
   var on=false,secs=0,sections={},actions={},sent=0,last=Date.now(),view,me,cur;
