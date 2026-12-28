@@ -7,7 +7,7 @@ function bvbDevRewrite(): Plugin {
     name: "bvb-dev-rewrite",
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
-        if (req.url && /^\/bvb\/(study|admin)/.test(req.url)) {
+        if (req.url && /^\/(bvb\/(study|admin)|voice-study)/.test(req.url)) {
           req.url = "/studio/";
         }
         next();

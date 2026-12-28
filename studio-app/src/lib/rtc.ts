@@ -91,9 +91,9 @@ export class ArenaCall {
   /** Remote candidates that arrived before the remote description; applied once it lands. */
   private pending: RTCIceCandidateInit[] = [];
 
-  constructor(private signal: Signal, private polite: boolean, me: string, private events: CallEvents = {}, ice: IceServer[] = DEFAULT_ICE) {
+  constructor(private signal: Signal, private polite: boolean, me: string, private events: CallEvents = {}, ice: IceServer[] = DEFAULT_ICE, policy?: RTCIceTransportPolicy) {
     this.me = me;
-    this.pc = new RTCPeerConnection({ iceServers: ice });
+    this.pc = new RTCPeerConnection(policy ? { iceServers: ice, iceTransportPolicy: policy } : { iceServers: ice });
     this.pc.onicecandidate = ({ candidate }) => {
       const c = candidate ? candidate.toJSON() : null;
       this.localCandidates.push(c);
@@ -211,6 +211,24 @@ export class ArenaCall {
 
   get state(): RTCPeerConnectionState {
     return this.pc.connectionState;
+  }
+
+  /** Whether the sound goes directly between the two phones or through the relay, from the chosen candidate pair. */
+  async connectionType(): Promise<"direct" | "relay" | null> {
+    try {
+      const stats = await this.pc.getStats();
+      const found: { pairId: string | null; pair: { localCandidateId?: string; remoteCandidateId?: string } | null } = { pairId: null, pair: null };
+      stats.forEach((s) => { if (s.type === "transport" && s.selectedCandidatePairId) found.pairId = s.selectedCandidatePairId; });
+      if (found.pairId) found.pair = stats.get(found.pairId) ?? null;
+      if (!found.pair) stats.forEach((s) => { if (!found.pair && s.type === "candidate-pair" && s.state === "succeeded" && (s.nominated || s.selected)) found.pair = s; });
+      const pair = found.pair;
+      if (!pair) return null;
+      const local = pair.localCandidateId ? (stats.get(pair.localCandidateId) as { candidateType?: string } | undefined) : undefined;
+      const remote = pair.remoteCandidateId ? (stats.get(pair.remoteCandidateId) as { candidateType?: string } | undefined) : undefined;
+      return local?.candidateType === "relay" || remote?.candidateType === "relay" ? "relay" : "direct";
+    } catch {
+      return null;
+    }
   }
 
   close() {

@@ -10,6 +10,7 @@ import { Join } from "@/routes/Join";
 import { Player } from "@/routes/Player";
 import { demoRole, isDemo } from "@/lib/demo";
 import { LinguistDemo } from "@/routes/LinguistDemo";
+import { VoiceStudy } from "@/routes/VoiceStudy";
 
 export function App() {
   const { session, profile, loading } = useAuth();
@@ -18,6 +19,11 @@ export function App() {
   // Both routes stay so old links land on a notice. The recording tool itself is kept, unused, in routes/BVBStudy.tsx.
   if (typeof window !== "undefined" && /\/bvb\/(study|volunteer)\/?$/.test(window.location.pathname)) {
     return <BVBRecordingClosed />;
+  }
+
+  // The paid Pidgin voice study at /voice-study: no account, a personal link in the URL hash does the checking.
+  if (typeof window !== "undefined" && /\/voice-study\/?$/.test(window.location.pathname)) {
+    return <VoiceStudy />;
   }
 
   // Public player application (the waitlist) at /apply. Vercel rewrites that
