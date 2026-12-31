@@ -1,12 +1,14 @@
 // Staff invite: adds a linguist or admin to the allowlist and emails a branded
 // invitation in the Ankara Blocks style. JWT-gated; the caller must be an admin.
+// A job or an operator with the notify key can resend the email alone ({resend: true}):
+// nothing is added to the allowlist on that path.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { SITE, button, esc, p, send, shell, tile } from "./mail.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-notify-key",
 };
 
 function json(body: unknown, status = 200): Response {
@@ -17,13 +19,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ error: "method not allowed" }, 405);
 
-  const auth = req.headers.get("Authorization") ?? "";
-  const url = Deno.env.get("SUPABASE_URL")!;
-  const caller = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } } });
-  const { data: who } = await caller.auth.getUser();
-  if (!who?.user) return json({ error: "sign in first" }, 401);
-
-  let body: { email?: string; role?: string; note?: string } = {};
+  let body: { email?: string; role?: string; note?: string; resend?: boolean } = {};
   try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
 
   const email = (body.email ?? "").trim().toLowerCase();
@@ -33,9 +29,25 @@ Deno.serve(async (req: Request) => {
   if (!email.includes("@")) return json({ error: "bad email" }, 400);
   if (role !== "linguist" && role !== "admin") return json({ error: "role must be linguist or admin" }, 400);
 
-  // Call the staff_invite RPC as the caller so the is_admin() check passes
-  const { data: result, error } = await caller.rpc("staff_invite", { email, role, note });
-  if (error) return json({ error: error.message }, 400);
+  const secret = Deno.env.get("NOTIFY_SECRET");
+  let result: Record<string, unknown> = {};
+  if (!!secret && req.headers.get("x-notify-key") === secret && body.resend === true) {
+    // Resend only: the person must already be on the allowlist.
+    const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { data: row } = await admin.from("email_allowlist").select("email").eq("email", email).maybeSingle();
+    if (!row) return json({ error: "not invited" }, 404);
+    result = { email, resent: true };
+  } else {
+    const auth = req.headers.get("Authorization") ?? "";
+    const url = Deno.env.get("SUPABASE_URL")!;
+    const caller = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } } });
+    const { data: who } = await caller.auth.getUser();
+    if (!who?.user) return json({ error: "sign in first" }, 401);
+    // Call the staff_invite RPC as the caller so the is_admin() check passes
+    const { data, error } = await caller.rpc("staff_invite", { email, role, note });
+    if (error) return json({ error: error.message }, 400);
+    result = (data as Record<string, unknown>) ?? {};
+  }
 
   // Send branded invitation email
   const roleName = role === "admin" ? "an admin" : "a linguist";
@@ -46,6 +58,7 @@ Deno.serve(async (req: Request) => {
       : "Full access to the studio: manage contributors, review payouts, run projects, and oversee quality."
     )}
     ${tile("How to get in", `Go to <a href="${SITE}/studio" style="color:#0B6B47">${esc(SITE.replace("https://", ""))}/studio</a> and sign in with the magic link sent to this email address. Your ${esc(role)} role is already on.`)}
+    ${tile("One thing to know", `Ask for the link on the device you will work on, and open it on that same device, in the same browser. A link asked for on a laptop does not work on a phone, and the other way round.`)}
     ${button(SITE + "/studio", "Open the studio")}`;
 
   const text = [
@@ -58,6 +71,7 @@ Deno.serve(async (req: Request) => {
       : "Full access to the studio: manage contributors, review payouts, run projects, and oversee quality.",
     "",
     `Sign in at ${SITE}/studio using the magic link sent to this email. Your ${role} role is already on.`,
+    "Ask for the link on the device you will work on, and open it on that same device, in the same browser.",
   ].join("\n");
 
   const mail = await send({
@@ -73,5 +87,5 @@ Deno.serve(async (req: Request) => {
   });
   if (!mail.ok) console.error("staff invite mail failed", mail.status, mail.body);
 
-  return json({ ...(result as Record<string, unknown>), mailed: mail.ok });
+  return json({ ...result, mailed: mail.ok });
 });
