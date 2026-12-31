@@ -27,23 +27,46 @@ async function rpc<T = Record<string, unknown>>(fn: string, args: Record<string,
   return data as T;
 }
 
-// Relay credentials come from the server and live for two hours; the browser never sees the API key.
+// Relay credentials come from the server; the browser never sees a key. Three shapes are understood, in
+// game_config: turn_static {app, username, credential, urls?} (a fixed credential from the Metered dashboard),
+// metered_turn {app, secret} (a secret key, which makes a credential that dies after two hours), and the old
+// metered_turn {app, key} (a credential's own API key, which fetches the server list).
+const STUN = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
+const METERED_URLS = ["turn:global.relay.metered.ca:80", "turn:global.relay.metered.ca:80?transport=tcp", "turn:global.relay.metered.ca:443", "turns:global.relay.metered.ca:443?transport=tcp"];
 let iceCache: { at: number; servers: unknown[] } | null = null;
 async function iceServers(): Promise<unknown[]> {
   if (iceCache && Date.now() - iceCache.at < 30 * 60_000) return iceCache.servers;
-  const stun = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
   try {
-    const m = await rpc<{ app?: string; key?: string } | null>("game_setting", { k: "metered_turn" });
-    if (!m?.app || !m?.key) return stun;
-    const r = await fetch(`https://${m.app}.metered.live/api/v1/turn/credentials?apiKey=${encodeURIComponent(m.key)}&expiryInSeconds=7200`);
-    if (!r.ok) { console.warn("turn credentials", r.status, (await r.text()).slice(0, 200)); return stun; }
+    const fixed = await rpc<{ app?: string; username?: string; credential?: string; urls?: string[] } | null>("game_setting", { k: "turn_static" }).catch(() => null);
+    if (fixed?.username && fixed?.credential) {
+      const urls = Array.isArray(fixed.urls) && fixed.urls.length ? fixed.urls : METERED_URLS;
+      iceCache = { at: Date.now(), servers: [...STUN, { urls: "stun:stun.relay.metered.ca:80" }, ...urls.map((u) => ({ urls: u, username: fixed.username, credential: fixed.credential }))] };
+      return iceCache.servers;
+    }
+    const m = await rpc<{ app?: string; key?: string; secret?: string } | null>("game_setting", { k: "metered_turn" });
+    if (!m?.app) return STUN;
+    let apiKey = m.key ?? null;
+    if (m.secret) {
+      // A fresh credential that expires: the browser only ever holds something short-lived.
+      const c = await fetch(`https://${m.app}.metered.live/api/v1/turn/credential?secretKey=${encodeURIComponent(m.secret)}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ expiryInSeconds: 7200, label: "voice-study" }) });
+      if (!c.ok) { console.warn("turn credential", c.status, (await c.text()).slice(0, 200)); return STUN; }
+      const made = (await c.json()) as { apiKey?: string; username?: string; password?: string };
+      if (made.username && made.password) {
+        iceCache = { at: Date.now(), servers: [...STUN, { urls: "stun:stun.relay.metered.ca:80" }, ...METERED_URLS.map((u) => ({ urls: u, username: made.username, credential: made.password }))] };
+        return iceCache.servers;
+      }
+      apiKey = made.apiKey ?? null;
+    }
+    if (!apiKey) return STUN;
+    const r = await fetch(`https://${m.app}.metered.live/api/v1/turn/credentials?apiKey=${encodeURIComponent(apiKey)}&expiryInSeconds=7200`);
+    if (!r.ok) { console.warn("turn credentials", r.status, (await r.text()).slice(0, 200)); return STUN; }
     const servers = (await r.json()) as unknown;
-    if (!Array.isArray(servers)) { console.warn("turn credentials: unexpected answer", JSON.stringify(servers).slice(0, 200)); return stun; }
-    iceCache = { at: Date.now(), servers: [...stun, ...servers] };
+    if (!Array.isArray(servers)) { console.warn("turn credentials: unexpected answer", JSON.stringify(servers).slice(0, 200)); return STUN; }
+    iceCache = { at: Date.now(), servers: [...STUN, ...servers] };
     return iceCache.servers;
   } catch (e) {
     console.warn("turn credentials", e instanceof Error ? e.message : e);
-    return stun;
+    return STUN;
   }
 }
 
