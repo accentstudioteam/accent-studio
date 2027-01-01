@@ -42,3 +42,33 @@ type RpcArgs = Parameters<typeof rawRpc>;
     }).then(ok, bad);
   return builder;
 };
+
+// The renewal itself is also timed by the server's clock, not the device's. On load, and whenever the page comes
+// back into view, the app asks the server for the time, works out how far the device clock is off, and books the
+// next renewal for ninety seconds before the token really ends. A laptop that is hours wrong behaves like one that
+// is right.
+let clockSkewMs = 0;
+let renewTimer: number | null = null;
+async function readServerClock(): Promise<void> {
+  try {
+    const { data } = await rawRpc("server_now");
+    if (typeof data === "string") clockSkewMs = new Date(data).getTime() - Date.now();
+  } catch { /* the device clock stands until the next try */ }
+}
+async function bookRenewal(): Promise<void> {
+  if (renewTimer) { clearTimeout(renewTimer); renewTimer = null; }
+  const { data } = await supabase.auth.getSession();
+  const exp = data.session?.expires_at;
+  if (!exp) return;
+  const serverNow = Date.now() + clockSkewMs;
+  const wait = Math.max(5_000, exp * 1000 - serverNow - 90_000);
+  renewTimer = window.setTimeout(async () => {
+    renewTimer = null;
+    await supabase.auth.refreshSession();
+  }, Math.min(wait, 2_147_000_000));
+}
+if (typeof window !== "undefined") {
+  void readServerClock().then(bookRenewal);
+  supabase.auth.onAuthStateChange((event) => { if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") void bookRenewal(); if (event === "SIGNED_OUT" && renewTimer) { clearTimeout(renewTimer); renewTimer = null; } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") void readServerClock().then(bookRenewal); });
+}
